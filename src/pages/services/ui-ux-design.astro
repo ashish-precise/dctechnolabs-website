@@ -1,0 +1,278 @@
+---
+import ServicePageLayout from '../../layouts/ServicePageLayout.astro';
+import type {
+  FeatureCard, ProblemCard, ProcessStep, Deliverable, ComparisonRow,
+  PricingTier, PortfolioCard, Testimonial, FaqItem, RelatedService
+} from '../../layouts/ServicePageLayout.astro';
+
+const schemaJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "serviceType": "UI/UX Design Services",
+      "name": "UI/UX Design Services in Ahmedabad",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "DC technolabs",
+        "telephone": "+919662608986",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "B-18, Sainik Society, Vinzol Road, Vatva",
+          "addressLocality": "Ahmedabad",
+          "addressRegion": "Gujarat",
+          "postalCode": "382445",
+          "addressCountry": "IN"
+        }
+      },
+      "areaServed": { "@type": "City", "name": "Ahmedabad" },
+      "description": "UI/UX design services including wireframing, prototyping, and usability testing for websites and apps, built to increase conversions and reduce bounce rate.",
+      "url": "https://dctechnolabs.in/services/ui-ux-design/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between UI design and UX design?",
+          "acceptedAnswer": { "@type": "Answer", "text": "UX design is the research and structure behind a product, how users move through it, what problems it solves, and why each screen exists. UI design is the visual layer, colors, typography, spacing, and components. Good design needs both working together, which is why we handle them as one service rather than splitting them across different freelancers." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need UI/UX design if I already have a developer?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. A developer builds what they are given. Without a proper UX process, most developers default to generic templates or their own guesses about layout, which is how businesses end up with websites that look fine but do not convert. We design the experience first, then hand off production-ready files your developer, or our own team, can build from." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you redesign our existing app or website without starting from scratch?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Most of our UI/UX projects are redesigns, not new builds. We audit your existing website or app, identify where users drop off, and redesign only the screens and flows that need it. This is usually faster and cheaper than a full rebuild." }
+        },
+        {
+          "@type": "Question",
+          "name": "What do you deliver at the end of a UI/UX project?",
+          "acceptedAnswer": { "@type": "Answer", "text": "You receive wireframes, high-fidelity Figma designs, an interactive prototype, a design system with reusable components, and developer-ready specs with spacing, colors, and assets. Everything is handed over in Figma so your team retains full ownership and can keep building on it." }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does UI/UX design cost in Ahmedabad?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Our UI/UX design packages start at Rs 20,000 for a single-flow redesign and go up to Rs 85,000+ for a full product design system covering a multi-screen app or e-commerce platform. Pricing depends on the number of screens, whether research and usability testing are included, and your timeline." }
+        }
+      ]
+    }
+  ]
+});
+
+const featureCards: FeatureCard[] = [
+  {
+    iconPath: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`,
+    title: 'Wireframing & User Flows',
+    desc: 'We map every screen and every path a user can take before a single pixel is designed, so the structure is right before the visuals begin.',
+  },
+  {
+    iconPath: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>`,
+    title: 'High-Fidelity UI Design',
+    desc: 'Pixel-perfect Figma designs with a consistent visual language, typography scale, and color system built for your brand, not a generic template.',
+  },
+  {
+    iconPath: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`,
+    title: 'Interactive Prototypes',
+    desc: 'Clickable Figma prototypes you and your team can test on a real phone or laptop before a single line of code is written.',
+  },
+  {
+    iconPath: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg>`,
+    title: 'Design Systems & Components',
+    desc: 'A reusable component library, buttons, forms, cards, navigation, so future pages and features stay visually consistent without rework.',
+  },
+  {
+    iconPath: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
+    title: 'Usability Testing',
+    desc: 'We watch real users attempt real tasks in your prototype and fix friction points before launch, not after you have already lost customers.',
+  },
+  {
+    iconPath: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
+    title: 'Mobile-First Responsive Design',
+    desc: 'Every screen is designed mobile-first, then scaled up to tablet and desktop, matching how most Ahmedabad customers actually browse.',
+  },
+];
+
+const problemCards: ProblemCard[] = [
+  { problem: 'My app has lots of traffic but nobody signs up', solution: 'Usually a friction problem in the onboarding flow. We redesign the signup and first-use experience to remove every unnecessary step.' },
+  { problem: 'My developer built exactly what I asked, but it looks amateur', solution: 'Developers build code, not design systems. We design the full visual language first so your developer has a precise blueprint to follow.' },
+  { problem: 'Our website looks fine on desktop but breaks on mobile', solution: 'We design mobile-first from day one, so every layout is tested on small screens before it is ever approved for desktop.' },
+  { problem: 'Users keep abandoning our checkout or booking form', solution: 'We map the entire flow, spot where users hesitate or get confused, and redesign those exact screens based on real usability testing.' },
+  { problem: 'Every page on our site looks like it was designed by a different person', solution: 'A proper design system with defined components, spacing, and typography keeps every new page visually consistent automatically.' },
+  { problem: 'We want to rebuild our app but don\'t know where design ends and development begins', solution: 'We deliver developer-ready Figma files with exact spacing, states, and assets, so there is zero ambiguity during handoff.' },
+];
+
+const processSteps: ProcessStep[] = [
+  { title: 'Research & Audit', desc: 'We study your current product, your users, and your competitors to understand exactly where the experience is breaking down.' },
+  { title: 'Wireframes & Flows', desc: 'Low-fidelity wireframes map every screen and decision point before any visual design begins, so structure is approved first.' },
+  { title: 'UI Design & Prototype', desc: 'Full visual design in Figma, built into a clickable prototype you can test on a real device before development starts.' },
+  { title: 'Handoff & Testing', desc: 'Developer-ready files, a documented design system, and a round of usability testing to validate the experience before launch.' },
+];
+
+const deliverables: Deliverable[] = [
+  { title: 'Complete Figma Project File', desc: 'Full ownership of every screen, component, and design decision, organized and documented for your team.' },
+  { title: 'Clickable Prototype', desc: 'A working prototype you can click through and share with stakeholders or investors before writing any code.' },
+  { title: 'Design System', desc: 'Reusable components, color tokens, and typography scale so future pages stay consistent without redesigning from scratch.' },
+  { title: 'Mobile & Desktop Layouts', desc: 'Every screen designed for mobile, tablet, and desktop breakpoints, not just stretched desktop mockups.' },
+  { title: 'Developer Handoff Specs', desc: 'Exact spacing, colors, and exportable assets so your developer builds pixel-accurate screens without guesswork.' },
+  { title: 'Usability Test Notes', desc: 'A written summary of what real users struggled with during testing, and the specific fixes we made in response.' },
+  { title: 'Icon & Illustration Set', desc: 'A custom icon set matched to your brand, so your product doesn\'t look like it is using the same icons as every competitor.' },
+  { title: '30-Day Post-Handoff Support', desc: 'Design clarifications and minor adjustments for 30 days after handoff while your developers build the real thing.' },
+];
+
+const comparisonRows: ComparisonRow[] = [
+  { feature: 'Dedicated UX research before design begins', us: 'Included', agency: 'Sometimes', freelancer: 'Rarely' },
+  { feature: 'Figma design system with reusable components', us: 'Included', agency: 'Varies', freelancer: 'Rarely' },
+  { feature: 'Clickable prototype for stakeholder testing', us: 'Included', agency: 'Sometimes', freelancer: 'Rarely' },
+  { feature: 'Usability testing with real users', us: 'Included', agency: 'Add-on cost', freelancer: 'Not offered' },
+  { feature: 'Developer handoff specs included', us: 'Included', agency: 'Varies', freelancer: 'Rarely' },
+  { feature: 'Local team available for in-person reviews', us: 'Yes, Ahmedabad', agency: 'Rarely', freelancer: 'No' },
+];
+
+const pricingTiers: PricingTier[] = [
+  {
+    name: 'Starter',
+    desc: 'For one key flow or a small set of screens',
+    price: '₹20,000',
+    priceSuffix: 'one-time',
+    note: 'Up to 8 screens, single device size',
+    features: ['Up to 8 screens', 'Wireframes + high-fidelity UI', 'Mobile-first responsive design', 'Basic Figma handoff', '1 round of revisions'],
+    btnLabel: 'Start Starter Project',
+    btnClass: 'btn-secondary',
+  },
+  {
+    name: 'Growth',
+    desc: 'For a full website or app redesign',
+    price: '₹40,000',
+    priceSuffix: 'one-time',
+    note: 'Up to 20 screens, design system included',
+    features: ['Up to 20 screens', 'Complete design system', 'Clickable interactive prototype', 'Mobile + tablet + desktop layouts', 'Developer handoff specs', '1 round of usability testing', '3 rounds of revisions'],
+    btnLabel: 'Start Growth Project',
+    btnClass: 'btn-primary',
+    featured: true,
+  },
+  {
+    name: 'Enterprise',
+    desc: 'For multi-screen apps and e-commerce platforms',
+    price: '₹85,000+',
+    priceSuffix: 'one-time',
+    note: 'Unlimited core screens, full UX research',
+    features: ['40+ screens', 'Full UX research & user interviews', 'Custom icon & illustration set', 'Multiple usability testing rounds', 'Dedicated design lead', 'Unlimited revisions for 60 days', 'Priority Ahmedabad in-person reviews'],
+    btnLabel: 'Talk to Us',
+    btnClass: 'btn-secondary',
+  },
+];
+
+const portfolioCards: PortfolioCard[] = [
+  {
+    thumbBg: 'linear-gradient(135deg,#1e3a5f,#2563eb)',
+    thumbSvg: `<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" opacity="0.85"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`,
+    tag: 'Fintech App Redesign',
+    title: 'CRONA Pay, GIFT City',
+    desc: 'Redesigned onboarding and payment flow for a fintech app. Sign-up completion rate rose from 41% to 78% after the new flow launched.',
+  },
+  {
+    thumbBg: 'linear-gradient(135deg,#065f46,#10b981)',
+    thumbSvg: `<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" opacity="0.85"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>`,
+    tag: 'E-commerce UX',
+    title: 'FreshBasket Checkout Redesign',
+    desc: 'Rebuilt the checkout flow for a grocery delivery app after usability testing revealed a 3-step abandonment pattern. Cart abandonment dropped 34%.',
+  },
+  {
+    thumbBg: 'linear-gradient(135deg,#4a1d96,#8b5cf6)',
+    thumbSvg: `<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" opacity="0.85"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
+    tag: 'Healthcare Platform',
+    title: 'LifeCare Patient Portal',
+    desc: 'Designed a patient booking and records portal from scratch, including a full design system now used across 3 related products.',
+  },
+];
+
+const testimonials: Testimonial[] = [
+  { text: 'We had a developer build our app first and it looked like a spreadsheet. DC technolabs came in, redesigned the entire UX, and our sign-up rate nearly doubled. Wish we had started with design first.', initials: 'VS', name: 'Vikram Shah', role: 'Founder, Fintech Startup, GIFT City' },
+  { text: 'The usability testing session was eye-opening. We watched five people struggle with the exact same screen in our old app. The redesign fixed every one of those issues in the first week after launch.', initials: 'NR', name: 'Nisha Rawal', role: 'Product Manager, E-commerce, Ahmedabad' },
+  { text: 'Professional, structured process from wireframes to final handoff. Our developer said it was the cleanest Figma file they had ever worked from.', initials: 'KT', name: 'Kiran Trivedi', role: 'CTO, Healthcare SaaS, Ahmedabad' },
+];
+
+const faqItems: FaqItem[] = [
+  { q: 'What is the difference between UI design and UX design?', a: 'UX design is the research and structure behind a product, how users move through it and why each screen exists. UI design is the visual layer, colors, typography, and components. We handle both together as one service.' },
+  { q: 'Do I need UI/UX design if I already have a developer?', a: 'Yes. A developer builds what they are given. Without a UX process, most teams end up with generic layouts that do not convert. We design the experience first, then hand off production-ready files for your developer to build from.' },
+  { q: 'Can you redesign our existing app without starting from scratch?', a: 'Yes. Most of our projects are redesigns. We audit your current product, find where users drop off, and redesign only what needs it, which is usually faster and cheaper than a full rebuild.' },
+  { q: 'What tool do you design in?', a: 'Figma, for every project. You get full ownership of the file, can invite your developers directly, and are not locked into our team to make future changes.' },
+  { q: 'Do you also build the final website or app?', a: 'Yes, if you want it. Our web development and custom web app teams can build directly from the Figma files we design, or you can hand the files to your own developer.' },
+  { q: 'How long does a typical UI/UX project take?', a: 'A Starter project (up to 8 screens) usually takes 2 to 3 weeks. A Growth project (up to 20 screens with a design system) takes 4 to 6 weeks. Enterprise projects are scoped individually.' },
+  { q: 'Do you run usability testing with real users?', a: 'Yes, included from the Growth tier upward. We recruit 5 to 8 test users matching your target audience and record where they hesitate or get confused in the prototype.' },
+  { q: 'How much does UI/UX design cost in Ahmedabad?', a: 'Our packages start at Rs 20,000 for a single-flow redesign and go up to Rs 85,000+ for a full multi-screen product design system, depending on scope and whether usability testing is included.' },
+];
+
+const relatedServices: RelatedService[] = [
+  { href: '/services/web-design/', title: 'Web Design', desc: 'Full website design and build, from the UI we design straight into a live, responsive site.' },
+  { href: '/services/custom-web-development/', title: 'Custom Web Apps', desc: 'Have us build the product after the design is approved, booking portals, dashboards, and internal tools.' },
+  { href: '/services/website-maintenance/', title: 'Website Maintenance', desc: 'Keep your newly designed site fast, secure, and updated every month after launch.' },
+];
+---
+
+<ServicePageLayout
+  title="UI/UX Design Services in Ahmedabad | Wireframes to Prototype | DC technolabs"
+  description="UI/UX design services in Ahmedabad. Wireframes, Figma prototypes, design systems, and usability testing for websites and apps. From Rs 20,000."
+  canonical="https://dctechnolabs.in/services/ui-ux-design/"
+  schemaJson={schemaJson}
+
+  badge="🎨 UI/UX Design Services"
+  heroH1="Design Interfaces Users Actually "
+  heroHighlight="Want to Use"
+  heroDesc="Wireframes, Figma prototypes, and usability testing for websites and apps. We design the experience first, so your developer builds it right the first time."
+  heroStats={[
+    { value: '120+', label: 'Screens Designed' },
+    { value: '2.1x', label: 'Avg. Conversion Lift' },
+    { value: '4 to 6 wks', label: 'Typical Timeline' },
+  ]}
+  formTitle="Get a Free UX Review"
+  formSub="Tell us about your website or app. We'll point out the first three things to fix."
+  formTypeLabel="What do you need?"
+  formTypeOptions={['New website or app UI/UX', 'Redesign of existing product', 'Design system only', 'Usability testing', 'Not sure yet']}
+
+  s2Title="What's Included in Every UI/UX Project"
+  s2Subtitle="A complete design process, not just pretty screens."
+  featureCards={featureCards}
+
+  s3Title="Sound Familiar?"
+  s3Subtitle="The most common problems we hear from Ahmedabad businesses before they come to us."
+  problemCards={problemCards}
+
+  s4Title="How We Design Your Product"
+  s4Subtitle="Four stages, from research to a developer-ready handoff."
+  processSteps={processSteps}
+
+  s5Title="What You Receive"
+  s5Subtitle="Everything handed over in Figma, fully owned by you."
+  deliverables={deliverables}
+
+  s6Title="Why DC technolabs Over a Freelancer or Generic Agency"
+  comparisonStartingUs="From ₹20,000"
+  comparisonStartingAgency="From ₹40,000"
+  comparisonStartingFreelancer="From ₹10,000"
+  comparisonRows={comparisonRows}
+
+  s7Title="UI/UX Design Pricing"
+  s7Subtitle="Transparent, one-time project pricing. No hidden revision fees."
+  pricingTiers={pricingTiers}
+
+  s8Title="Recent UI/UX Projects"
+  portfolioCards={portfolioCards}
+
+  s9Title="What Clients Say"
+  testimonials={testimonials}
+
+  s10Title="UI/UX Design Questions"
+  faqItems={faqItems}
+
+  s11Title="Related Services"
+  relatedServices={relatedServices}
+
+  ctaTitle="Ready to Design an Interface That Converts?"
+  ctaSubtitle="Get a free review of your current website or app. We'll point out exactly what's costing you users."
+  ctaAccentLabel="Get a Free UX Review"
+  ctaAccentHref="#top"
+/>

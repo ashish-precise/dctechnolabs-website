@@ -1,0 +1,329 @@
+---
+import IndustryPageLayout from '../../layouts/IndustryPageLayout.astro';
+import type { OverviewPoint, Challenge, ServiceCard, ProcessStep, StatItem, WhyCard, CaseStudy, Testimonial, PricingTier, FaqItem } from '../../layouts/IndustryPageLayout.astro';
+
+const schemaJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Dental Clinic Digital Marketing and Website Design in Ahmedabad",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "DC technolabs",
+    "url": "https://dctechnolabs.in",
+    "telephone": "+91 9662608986",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ahmedabad",
+      "addressRegion": "Gujarat",
+      "addressCountry": "IN"
+    }
+  },
+  "areaServed": "Ahmedabad, Gujarat",
+  "description": "DC technolabs provides specialised website design and digital marketing services for dental clinics, orthodontists, and cosmetic dentistry practices in Ahmedabad and Gujarat."
+});
+
+const overviewPoints: OverviewPoint[] = [
+  {
+    emoji: "🦷",
+    title: "Patients Compare Clinics Online Before Booking",
+    desc: "A patient searching 'dental implants in Satellite' or 'best orthodontist near Vastrapur' will check three or four clinic websites and their Google reviews before ever calling. If your clinic doesn't show up or looks outdated, you're out of the running before the comparison even starts."
+  },
+  {
+    emoji: "💰",
+    title: "High-Value Treatments Need Trust-Building Content",
+    desc: "Implants, root canals, and full-mouth rehabilitation are considered purchases, not impulse decisions. Patients want to see before-and-after photos, clear pricing ranges, and the dentist's credentials before committing to a treatment plan worth tens of thousands of rupees."
+  },
+  {
+    emoji: "⭐",
+    title: "Reviews Decide Between Two Equally Qualified Dentists",
+    desc: "Ahmedabad has no shortage of qualified dentists. When patients are deciding between two clinics with similar credentials, the one with 150 recent 5-star Google reviews wins over the one with 12 reviews from three years ago, every time."
+  }
+];
+
+const challenges: Challenge[] = [
+  {
+    problem: "My dental clinic doesn't show up when people search 'dentist near me' in my area",
+    solution: "We implement local SEO specifically for dental practices, targeting searches like 'root canal specialist in Bodakdev' and 'dental clinic near CG Road' so your practice appears when nearby patients are actively looking."
+  },
+  {
+    problem: "Patients ask about implant or braces pricing but we lose them before they book a consultation",
+    solution: "We build clear treatment pages with realistic pricing ranges, financing options, and before-and-after galleries, so patients arrive at the consultation already convinced, not comparison-shopping from scratch."
+  },
+  {
+    problem: "My reviews haven't been updated in years and new patients see outdated feedback",
+    solution: "We set up a WhatsApp-based review collection system that prompts happy patients right after their appointment, keeping your Google rating current and genuinely representative of your practice today."
+  },
+  {
+    problem: "My website doesn't show our before-and-after smile transformations properly",
+    solution: "We design dedicated smile gallery pages with proper image optimisation and patient-consented case studies that let prospective patients see real results from your clinic, not generic stock photos."
+  },
+  {
+    problem: "People call to ask if we're open or in-network before booking, wasting front desk time",
+    solution: "We build a clear, mobile-friendly website with hours, location, accepted insurance or payment options, and an online booking form, so patients get answers without needing to call first."
+  },
+  {
+    problem: "Larger dental chains with bigger budgets are outranking our independent practice",
+    solution: "We focus your SEO and Google Ads on hyperlocal searches tied to your exact neighbourhood, where an independent clinic's proximity and personal reputation genuinely outcompete a chain's generic city-wide targeting."
+  }
+];
+
+const services: ServiceCard[] = [
+  {
+    icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M12 6v6"/></svg>',
+    title: "Dental Clinic Website Design",
+    desc: "Clean, trust-building websites with treatment pages, dentist profiles, smile galleries, and clear calls to action. Designed to turn anxious first-time visitors into booked appointments."
+  },
+  {
+    icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    title: "Online Appointment Booking",
+    desc: "Integrated booking widgets for routine checkups, cleanings, and consultations, with automated WhatsApp reminders that cut no-shows and free up your front desk from constant phone scheduling."
+  },
+  {
+    icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+    title: "Local SEO for Dental Practices",
+    desc: "Rank for searches like 'invisalign in Prahlad Nagar' or 'dental implants near SG Highway'. We optimise your Google Business Profile, treatment-specific landing pages, and local directory listings."
+  },
+  {
+    icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+    title: "Google Ads for High-Value Treatments",
+    desc: "Targeted campaigns for implants, braces, cosmetic dentistry, and smile makeovers, the treatments with the highest patient lifetime value, tracked down to cost per consultation booked."
+  },
+  {
+    icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    title: "Patient Review Management",
+    desc: "A systematic WhatsApp-based process that prompts happy patients to leave Google reviews right after treatment, plus professional responses to any negative feedback that comes in."
+  },
+  {
+    icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    title: "Smile Transformation Content",
+    desc: "Instagram and Facebook content built around before-and-after transformations, patient testimonials, and oral health education that positions your clinic as the trusted local expert."
+  }
+];
+
+const processSteps: ProcessStep[] = [
+  {
+    title: "Discovery and Treatment Mix Review",
+    desc: "We learn which treatments drive your revenue, your current patient base, and your biggest competitors in the neighbourhood, so the strategy prioritises your highest-value services first."
+  },
+  {
+    title: "Website Design and Development",
+    desc: "We design your clinic website with treatment pages, dentist credentials, a smile gallery, and online booking. Built for speed, mobile usability, and the trust signals anxious patients look for."
+  },
+  {
+    title: "SEO Foundation",
+    desc: "We set up and optimise your Google Business Profile, build dental-specific local citations, and implement on-page SEO so your clinic ranks for the exact treatment searches happening nearby."
+  },
+  {
+    title: "Google Ads Launch",
+    desc: "For practices wanting immediate consultation bookings, we launch targeted campaigns for implants, orthodontics, or cosmetic dentistry, tracking every rupee against actual bookings made."
+  },
+  {
+    title: "Monthly Reporting and Growth",
+    desc: "You receive a clear monthly report showing website visits, Google ranking positions, consultation bookings, and ad spend results. We meet monthly to review and plan next steps."
+  }
+];
+
+const stats: StatItem[] = [
+  { value: "85+", label: "Dental Clients Served" },
+  { value: "3.4x", label: "Average Consultation Growth" },
+  { value: "4.8★", label: "Client Satisfaction Rating" },
+  { value: "48hrs", label: "Average Onboarding Time" }
+];
+
+const whyCards: WhyCard[] = [
+  {
+    emoji: "🦷",
+    title: "We Understand Dental Treatment Economics",
+    desc: "We know the difference between a routine cleaning and a full-mouth implant case in terms of patient value. Our strategies prioritise the treatments that actually grow your revenue, not just website traffic."
+  },
+  {
+    emoji: "🔒",
+    title: "Consent-First Case Study Practices",
+    desc: "Before-and-after photos and patient stories are powerful marketing, but only with proper written consent. We never publish identifiable patient content without your clinic confirming consent is in place."
+  },
+  {
+    emoji: "📍",
+    title: "Deep Ahmedabad Local SEO Expertise",
+    desc: "We know Satellite, Vastrapur, Bodakdev, Prahlad Nagar, and every other Ahmedabad neighbourhood. This local knowledge helps us target the exact geographic searches your patients are using."
+  },
+  {
+    emoji: "⚡",
+    title: "72-Hour Website Launch Turnaround",
+    desc: "For clinics that need to get online quickly, our rapid deployment process can have a fully functional, professional dental website live within 72 hours of receiving your clinic information and branding assets."
+  }
+];
+
+const caseStudy: CaseStudy = {
+  tag: "Case Study: Ahmedabad Dental Clinic",
+  title: "Smile Studio Dental Goes From 6 Consultations a Month to a Full Booking Calendar",
+  challenge: "Smile Studio Dental in Vastrapur had a basic website with no treatment pricing information and a Google Business Profile that hadn't been updated in two years. Patients searching for implants and orthodontics in the area were booking with a competing clinic two streets away that had a modern website and active Google presence, despite Smile Studio having more experienced dentists.",
+  solution: "We rebuilt their website around treatment-specific landing pages for implants, invisalign, and cosmetic dentistry, each with clear pricing ranges and a smile transformation gallery. We fully optimised their Google Business Profile with updated photos and services, then ran a 3-month local SEO campaign targeting Vastrapur and Bodakdev searches, alongside a Google Ads campaign specifically for implant consultations.",
+  results: [
+    { value: "310%", label: "More Consultation Bookings in 90 Days" },
+    { value: "Page 1", label: "Google Ranking for 11 Treatment Keywords" },
+    { value: "4.9★", label: "Google Rating After Review Campaign" }
+  ]
+};
+
+const testimonials: Testimonial[] = [
+  {
+    text: "We had a decent reputation locally but almost no online bookings. Within two months of the new website and Google Business Profile going live, we were booking 3 to 4 new implant consultations a week just from Google searches. The team clearly understood dental patients.",
+    name: "Dr. Kunal Mehta",
+    role: "Dental Implant Specialist, Satellite, Ahmedabad",
+    initials: "KM"
+  },
+  {
+    text: "The Google Ads campaign for invisalign brought in 25 qualified consultation enquiries in the first six weeks. The landing page they built with clear pricing made patients arrive already convinced, our conversion rate at the consultation stage went up noticeably.",
+    name: "Dr. Riya Shah",
+    role: "Orthodontist, Prahlad Nagar, Ahmedabad",
+    initials: "RS"
+  },
+  {
+    text: "Our Google reviews went from 18 reviews at 4.1 stars to 112 reviews at 4.8 stars in five months. New patients mention our reviews when they walk in now. The WhatsApp review system they set up runs itself, barely any effort from our side.",
+    name: "Dr. Arjun Pandya",
+    role: "Cosmetic Dentist, Bodakdev, Ahmedabad",
+    initials: "AP"
+  }
+];
+
+const pricingTiers: PricingTier[] = [
+  {
+    name: "Starter Clinic",
+    price: "₹12,000/mo",
+    note: "Best for single-dentist practices and new clinics",
+    desc: "Everything you need to establish your dental clinic online and start attracting local patients.",
+    features: [
+      "Professional dental clinic website (5 pages)",
+      "Google Business Profile setup and optimisation",
+      "Local SEO for 1 neighbourhood",
+      "Monthly review collection campaign",
+      "WhatsApp enquiry button integration",
+      "Basic monthly performance report"
+    ],
+    btnLabel: "Get Started",
+    btnClass: "btn-secondary"
+  },
+  {
+    name: "Growth Practice",
+    price: "₹22,000/mo",
+    note: "Best for multi-chair clinics with cosmetic and implant focus",
+    desc: "Aggressive local SEO plus Google Ads to consistently fill your consultation calendar with high-value treatments.",
+    features: [
+      "Everything in Starter",
+      "Google Ads campaign management (ad spend separate)",
+      "Local SEO for 3 Ahmedabad neighbourhoods",
+      "Online appointment booking system",
+      "Treatment-specific landing pages (implants, braces, cosmetic)",
+      "Smile transformation social content (8 posts/mo)",
+      "Bi-weekly performance calls"
+    ],
+    btnLabel: "Most Popular Choice",
+    btnClass: "btn-primary",
+    featured: true
+  },
+  {
+    name: "Multi-Branch Dental Group",
+    price: "₹38,000/mo",
+    note: "For dental chains and multi-branch practices across Gujarat",
+    desc: "Full-scale digital presence for larger dental groups with multiple locations.",
+    features: [
+      "Everything in Growth",
+      "Multi-location SEO strategy",
+      "Video marketing for dentist expertise and patient testimonials",
+      "Patient education content series",
+      "Advanced Google Ads with multiple treatment campaigns",
+      "Reputation management across 3 platforms",
+      "Dedicated account manager",
+      "Weekly reporting dashboard"
+    ],
+    btnLabel: "Talk to Us",
+    btnClass: "btn-secondary"
+  }
+];
+
+const faqItems: FaqItem[] = [
+  {
+    q: "Do you have experience working with dental clients in Ahmedabad specifically?",
+    a: "Yes. We have worked with over 85 dental practices in Ahmedabad and Gujarat, including general dentistry clinics, orthodontists, implant specialists, and cosmetic dentistry studios. We understand the specific challenges of marketing high-value dental treatments in the Gujarat market."
+  },
+  {
+    q: "Can you help us market implants and cosmetic dentistry without making misleading claims?",
+    a: "We are mindful of professional advertising norms for dental practices. We avoid absolute claims like 'best dentist' or guaranteed outcomes, and instead focus on treatment information, realistic pricing ranges, and patient testimonials with documented consent."
+  },
+  {
+    q: "How long does it take to see results from local SEO for a dental clinic?",
+    a: "For Google Business Profile and local pack rankings, most dental clinics in Ahmedabad see meaningful improvement within 4 to 8 weeks. For organic rankings on competitive treatment keywords like 'dental implants', expect 3 to 5 months. Google Ads delivers consultation enquiries from day one of the campaign launch."
+  },
+  {
+    q: "Can you build treatment-specific pages for implants, braces, and cosmetic dentistry?",
+    a: "Yes, this is one of the highest-impact things we build for dental clients. Each treatment gets its own page with clear information, realistic pricing ranges, a relevant before-and-after gallery, and a direct booking call to action."
+  },
+  {
+    q: "We are a small clinic with a tight budget. What is the minimum we can do to get started?",
+    a: "The most important first step for any dental clinic in Ahmedabad is a properly optimised Google Business Profile with accurate information, quality photos, and initial reviews. Our Starter plan at Rs 12,000 per month covers this along with a basic website. This alone can meaningfully increase patient enquiries within 30 days."
+  },
+  {
+    q: "Do you handle before-and-after smile photos ethically?",
+    a: "Yes. We never publish identifiable patient photos or case details without proper written consent from the patient. All smile gallery content and testimonials are either anonymised or explicitly approved by the patients involved before going live."
+  },
+  {
+    q: "Can you run Google Ads for implants or invisalign specifically?",
+    a: "Yes, and these are often our highest-ROI campaigns for dental clients given the treatment value involved. We build dedicated landing pages for each high-value treatment and track cost per consultation booked, not just clicks."
+  },
+  {
+    q: "What results can I realistically expect in the first 3 months?",
+    a: "For most dental clinics we work with in Ahmedabad, the first 3 months deliver improved Google Business Profile visibility, a noticeable increase in consultation calls from Google Search, a growing number of positive reviews, and if running Google Ads, a steady flow of new high-value treatment enquiries from day one. The 3.4x average consultation growth we cite is measured at the 90-day mark for clients on our Growth plan."
+  }
+];
+---
+
+<IndustryPageLayout
+  title="Dental Clinic Digital Marketing and Website Design in Ahmedabad | DC technolabs"
+  description="DC technolabs helps dental clinics and orthodontists in Ahmedabad get more patients through local SEO, Google Ads, website design, and online appointment booking."
+  canonical="https://dctechnolabs.in/industries/dental/"
+  schemaJson={schemaJson}
+  badge="🦷 Dental Clinic Digital Marketing"
+  heroH1="Website Design and Digital Marketing for"
+  heroHighlight="Dental Clinics in Ahmedabad"
+  heroDesc="From single-dentist practices in Vastrapur to multi-branch cosmetic dentistry groups near SG Highway, we help dental clinics across Ahmedabad get found on Google, fill their consultation calendars, and build the online reputation that turns searches for implants and smile makeovers into booked patients."
+  heroStats={[
+    { value: "85+", label: "Dental Clinics Served" },
+    { value: "3.4x", label: "Consultation Growth" },
+    { value: "4.8★", label: "Client Rating" }
+  ]}
+  formTitle="Get a Free Clinic Growth Consultation"
+  formSub="Tell us about your practice. We will share exactly what is holding back your patient growth."
+  s2Label="Industry Overview"
+  s2Title="Why Dental Clinics in Gujarat Need a Strong Digital Presence"
+  s2Subtitle="The way patients in Ahmedabad find and choose a dentist, especially for high-value treatments, has changed dramatically in the past five years. Here is what the data shows."
+  overviewPoints={overviewPoints}
+  s3Label="Common Challenges"
+  s3Title="Problems We Hear from Ahmedabad Dental Clinics Every Week"
+  s3Subtitle="Sound familiar? You are not alone. These are the exact pain points we solve for dental clients across Ahmedabad and Gujarat."
+  challenges={challenges}
+  s4Label="What We Offer"
+  s4Title="Digital Marketing Services Designed for Dental Practices"
+  s4Subtitle="Every service is built around what actually drives consultation bookings for implants, orthodontics, and cosmetic dentistry."
+  services={services}
+  s5Label="How We Work"
+  s5Title="Our Proven Process for Dental Client Growth"
+  processSteps={processSteps}
+  stats={stats}
+  s7Label="Why Choose Us"
+  s7Title="What Makes DC technolabs the Right Partner for Your Clinic"
+  s7Subtitle="We have worked with enough dental practices in Ahmedabad to know what actually drives consultation bookings and what wastes money in this sector."
+  whyCards={whyCards}
+  caseStudy={caseStudy}
+  s9Label="Client Reviews"
+  s9Title="What Dentists and Clinic Owners Say About Working With Us"
+  testimonials={testimonials}
+  s10Label="Investment"
+  s10Title="Clear, Transparent Pricing for Dental Marketing"
+  s10Subtitle="Fixed monthly packages with no hidden fees. Ad spend is separate and managed transparently with full reporting."
+  pricingTiers={pricingTiers}
+  s11Label="FAQ"
+  s11Title="Frequently Asked Questions About Dental Digital Marketing"
+  faqItems={faqItems}
+  ctaTitle="Ready to Fill Your Consultation Calendar in Ahmedabad?"
+  ctaSubtitle="Book a free 30-minute strategy call. We will review your current online presence and show you exactly where patient enquiries are going and how to capture them for your clinic."
+/>

@@ -1,0 +1,322 @@
+---
+import NeighborhoodPageLayout from '../../../layouts/NeighborhoodPageLayout.astro';
+import type { ServiceCard, Challenge, WhyCard, ProcessStep, StatItem, Testimonial, NearbyArea, FaqItem, NeighborhoodLink } from '../../../layouts/NeighborhoodPageLayout.astro';
+
+const schemaJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "DCTechnoLabs",
+  "description": "Digital marketing and web design agency based in Vatva, Ahmedabad. Specialists in website design, lead generation, and local SEO for GIDC manufacturers, logistics companies, and industrial suppliers.",
+  "url": "https://dctechnolabs.in/locations/ahmedabad/vatva/",
+  "telephone": "+919662608986",
+  "email": "hello@dctechnolabs.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "B-18, Sainik Society, Near Urmijeevan Society, Vinzol Road, Vatva",
+    "addressLocality": "Ahmedabad",
+    "addressRegion": "Gujarat",
+    "postalCode": "382445",
+    "addressCountry": "IN"
+  },
+  "areaServed": {
+    "@type": "Place",
+    "name": "Vatva, Ahmedabad, Gujarat"
+  },
+  "priceRange": "Rs.15000 - Rs.150000",
+  "openingHours": "Mo-Sa 09:00-19:00"
+});
+
+const heroStats: StatItem[] = [
+  { value: "120+", label: "Ahmedabad Clients" },
+  { value: "8+", label: "Years Experience" },
+  { value: "96%", label: "Client Retention" },
+  { value: "48hr", label: "Response Time" }
+];
+
+const businessTypes = [
+  { icon: "🏭", label: "GIDC Manufacturers" },
+  { icon: "🚚", label: "Logistics & Transport" },
+  { icon: "⚙️", label: "Engineering & Fabrication" },
+  { icon: "🧪", label: "Chemical & Dyes" },
+  { icon: "📦", label: "Packaging Suppliers" },
+  { icon: "🔧", label: "Industrial Equipment" },
+  { icon: "🏗️", label: "Building Material Traders" }
+];
+
+const overviewCards: { icon: string; title: string; desc: string }[] = [
+  {
+    icon: "📍",
+    title: "Ahmedabad's Industrial Backbone",
+    desc: "Vatva is home to one of Gujarat's largest GIDC estates, with thousands of manufacturing, chemical, and engineering units operating along the Vatva GIDC and Vinzol Road belt."
+  },
+  {
+    icon: "🤝",
+    title: "B2B Buyers Who Research Online First",
+    desc: "Procurement managers and purchase heads now search Google and IndiaMART before calling a supplier. If your unit has no website or weak search visibility, you lose the inquiry before the phone even rings."
+  },
+  {
+    icon: "🏠",
+    title: "Our Own Home Ground",
+    desc: "DCTechnoLabs is headquartered right here in Vatva. We are not an outside agency guessing at this market, we work from inside it and know the roads, units, and business owners personally."
+  }
+];
+
+const services: ServiceCard[] = [
+  {
+    icon: "🎨",
+    title: "Website Design for Manufacturers",
+    desc: "We build clean, fast-loading websites for GIDC units that showcase your products, certifications, and capacity, built to convert B2B visitors into inquiries."
+  },
+  {
+    icon: "🔍",
+    title: "Local SEO for Vatva GIDC",
+    desc: "Rank on Google when buyers search for your product category in Ahmedabad or Gujarat. We handle Google Business Profile, local citations, and industrial-focused on-page SEO."
+  },
+  {
+    icon: "📢",
+    title: "Google Ads for Industrial Buyers",
+    desc: "Run targeted Google Ads campaigns aimed at purchase managers and distributors searching for your exact product or service category across Gujarat and India."
+  },
+  {
+    icon: "📋",
+    title: "B2B Lead Generation",
+    desc: "We set up inquiry forms, WhatsApp click-to-chat, and quote request systems so leads from your website reach your sales team instantly, not buried in a generic inbox."
+  },
+  {
+    icon: "📱",
+    title: "IndiaMART & Trade Portal Support",
+    desc: "Optimise your presence on IndiaMART, TradeIndia, and similar B2B portals alongside your own website, so you capture buyers wherever they search."
+  },
+  {
+    icon: "🏭",
+    title: "Industrial & Manufacturing Marketing",
+    desc: "Specialist marketing for chemical units, engineering workshops, and fabrication shops in Vatva GIDC. We understand technical products and write content that speaks to real buyers, not generic copy."
+  }
+];
+
+const challenges: Challenge[] = [
+  {
+    problem: "Your manufacturing unit has no website, so buyers can't verify you exist before placing an order",
+    solution: "We build a professional website showing your product range, machinery, certifications, and factory photos, giving buyers the confidence to place a first order without a site visit."
+  },
+  {
+    problem: "You rely entirely on word-of-mouth and existing contacts, with zero new inquiries from Google",
+    solution: "We set up local SEO and Google Business Profile optimisation targeted at your exact product category, so new buyers searching in Ahmedabad and Gujarat find your unit."
+  },
+  {
+    problem: "Competitors with inferior products rank above you on Google for your product category",
+    solution: "Our SEO strategy improves your ranking through technical on-page fixes, product-specific content, and consistent business listings across Google and industrial directories."
+  },
+  {
+    problem: "You get inquiries on WhatsApp and phone but have no record of leads, follow-ups get missed",
+    solution: "We set up a simple lead capture and tracking system connected to your website and WhatsApp, so every inquiry is logged and nothing falls through the cracks."
+  },
+  {
+    problem: "Your IndiaMART listing gets views but converts poorly compared to competitors",
+    solution: "We optimise your product listings, photos, and response templates on B2B portals, and pair this with a proper website so serious buyers see a credible, complete picture of your business."
+  },
+  {
+    problem: "You are spending on Google Ads but getting irrelevant clicks from outside Gujarat or from consumers, not businesses",
+    solution: "We audit your existing campaigns, fix keyword targeting and location settings, and rebuild ad copy to attract genuine B2B purchase managers rather than wasted consumer clicks."
+  }
+];
+
+const whyCards: WhyCard[] = [
+  {
+    emoji: "🏠",
+    title: "We Are Based in Vatva",
+    desc: "Our office is on Vinzol Road, Vatva. We are not a distant agency, we are your neighbour and understand the GIDC business community because we are part of it."
+  },
+  {
+    emoji: "🏭",
+    title: "Industrial Marketing Experience",
+    desc: "We have worked with manufacturing, chemical, and engineering clients across Vatva GIDC and understand how to market technical products to B2B buyers, not just consumer audiences."
+  },
+  {
+    emoji: "🎯",
+    title: "B2B-Focused Targeting",
+    desc: "We build campaigns aimed specifically at purchase managers, distributors, and procurement teams searching for industrial products and services across Gujarat."
+  },
+  {
+    emoji: "📊",
+    title: "Transparent Monthly Reports",
+    desc: "Every month you get a plain-language report showing website traffic, ranking improvements, leads generated, and ad spend results. No hidden metrics, no confusion."
+  },
+  {
+    emoji: "⚡",
+    title: "Fast, In-Person Availability",
+    desc: "Since we are headquartered in Vatva, meetings and urgent discussions happen in person when needed, not over a delayed email chain with an outstation team."
+  },
+  {
+    emoji: "💰",
+    title: "Genuine ROI Focus",
+    desc: "We measure success by the inquiries and orders your unit generates, not vanity metrics. Every rupee you invest is tracked back to real business outcomes."
+  }
+];
+
+const processSteps: ProcessStep[] = [
+  {
+    step: "1",
+    title: "Free Audit and Discovery",
+    desc: "We review your current website or lack of one, your Google visibility, and your competitor landscape in your product category to find the biggest opportunities."
+  },
+  {
+    step: "2",
+    title: "Strategy and Proposal",
+    desc: "We present a tailored digital marketing plan specific to your product category, budget, and target buyers across Gujarat and India."
+  },
+  {
+    step: "3",
+    title: "Build and Launch",
+    desc: "We design your website, set up SEO and Google Business Profile, configure Google Ads, and connect lead capture, then launch everything with precision."
+  },
+  {
+    step: "4",
+    title: "Optimise and Grow",
+    desc: "We monitor performance weekly, make data-driven improvements monthly, and report results clearly so your Vatva unit keeps generating new business."
+  }
+];
+
+const stats: StatItem[] = [
+  { value: "120+", label: "Businesses Served Across Ahmedabad" },
+  { value: "3.8x", label: "Average ROI on Ad Spend" },
+  { value: "85%", label: "Clients See Ranking Improvement in 90 Days" },
+  { value: "Rs.0", label: "Hidden Charges, Ever" }
+];
+
+const testimonials: Testimonial[] = [
+  {
+    text: "We manufacture industrial valves and had never had a website in 20 years of business. DCTechnoLabs built us one and set up Google Business Profile. Within three months we started getting inquiries from buyers outside Gujarat we would never have reached otherwise.",
+    name: "Rajendra Patel",
+    role: "Director, Patel Valve Industries, Vatva GIDC",
+    initials: "RP"
+  },
+  {
+    text: "Being in the same area helps a lot. The DCTechnoLabs team understands exactly what GIDC businesses need, no fluff, straight to the point. Our website now ranks for our main product category and the inquiry quality has improved significantly.",
+    name: "Falguni Shah",
+    role: "Owner, Shah Chemical Works, Vinzol Road",
+    initials: "FS"
+  },
+  {
+    text: "They set up our Google Ads and fixed our IndiaMART listing in the same month. The difference was immediate, fewer time-wasting calls and more serious purchase inquiries from actual factories looking to place bulk orders.",
+    name: "Ketan Bhatt",
+    role: "Partner, Bhatt Engineering Works, Vatva",
+    initials: "KB"
+  }
+];
+
+const nearbyAreas: NearbyArea[] = [
+  {
+    name: "Maninagar",
+    slug: "maninagar",
+    desc: "Just north of Vatva, Maninagar has a strong mix of commercial and residential businesses. We serve both areas with shared logistics knowledge."
+  },
+  {
+    name: "CG Road",
+    slug: "cg-road",
+    desc: "A short drive from Vatva, CG Road is Ahmedabad's corporate and retail corridor. Many Vatva manufacturers maintain sales offices here, and we support both locations."
+  },
+  {
+    name: "Navrangpura",
+    slug: "navrangpura",
+    desc: "Navrangpura's business district is home to many trading and distribution offices that source from Vatva GIDC units. We run coordinated campaigns across both areas."
+  }
+];
+
+const faqItems: FaqItem[] = [
+  {
+    q: "How much does digital marketing cost for a Vatva GIDC business?",
+    a: "Our packages start from Rs. 15,000 per month for local SEO and Google Business Profile management, and go up to Rs. 1,50,000 or more for a full website build plus ongoing Google Ads and lead generation. Pricing depends on your product category and goals."
+  },
+  {
+    q: "Do you understand industrial and B2B marketing, or only consumer businesses?",
+    a: "We specifically work with manufacturers, chemical units, engineering workshops, and logistics companies in Vatva GIDC. We understand technical products, long sales cycles, and how purchase managers actually search online, which is very different from consumer marketing."
+  },
+  {
+    q: "Can you build a website if my factory has never had one before?",
+    a: "Yes, this is one of our most common projects in Vatva. We start with a straightforward conversation about your products, certifications, and capacity, then build a professional website from scratch, usually live within 3 to 4 weeks."
+  },
+  {
+    q: "Can you help us get more inquiries from outside Gujarat?",
+    a: "Yes. Once your website and SEO are in place, we run targeted Google Ads and optimise your IndiaMART or TradeIndia listings to reach buyers across India, not just the local Ahmedabad market."
+  },
+  {
+    q: "Do you offer support for IndiaMART and other B2B portals?",
+    a: "Yes. We review and optimise your existing listings on IndiaMART, TradeIndia, and similar portals, improving photos, descriptions, and response templates, while also building your own website so you are not solely dependent on third-party platforms."
+  },
+  {
+    q: "Since DCTechnoLabs is based in Vatva, can we meet in person?",
+    a: "Yes, easily. Our office is on Vinzol Road in Vatva, so in-person meetings, factory visits, and quick discussions are straightforward without travelling across the city."
+  },
+  {
+    q: "How long does it take to see results from local SEO in Vatva?",
+    a: "Most clients see meaningful ranking improvements for their product category within 60 to 90 days of consistent SEO work, though this depends on how competitive your specific product category already is on Google."
+  },
+  {
+    q: "Do you offer a free audit before I commit to a paid plan?",
+    a: "Yes, we offer a free website and SEO audit for every Vatva business we speak with. The audit covers your current online visibility, website condition if you have one, and a look at how your competitors are ranking. Fill in the form above to get started."
+  }
+];
+
+const otherNeighborhoods: NeighborhoodLink[] = [
+  { name: "Satellite", slug: "satellite" },
+  { name: "SG Highway", slug: "sg-highway" },
+  { name: "Prahlad Nagar", slug: "prahlad-nagar" },
+  { name: "Vastrapur", slug: "vastrapur" },
+  { name: "Bodakdev", slug: "bodakdev" },
+  { name: "Navrangpura", slug: "navrangpura" },
+  { name: "CG Road", slug: "cg-road" },
+  { name: "Maninagar", slug: "maninagar" }
+];
+---
+
+<NeighborhoodPageLayout
+  title="Web Design and Digital Marketing in Vatva, Ahmedabad | DCTechnoLabs"
+  description="DCTechnoLabs is headquartered in Vatva, Ahmedabad. We build websites, local SEO, and lead generation for GIDC manufacturers, logistics, and industrial suppliers."
+  canonical="https://dctechnolabs.in/locations/ahmedabad/vatva/"
+  schemaJson={schemaJson}
+  badge="📍 Vatva, Ahmedabad"
+  heroH1="Digital Marketing Agency in Vatva, Ahmedabad"
+  heroHighlight="Vatva, Ahmedabad"
+  heroDesc="Vatva is home to one of Gujarat's largest GIDC industrial estates, and it is also where DCTechnoLabs is headquartered. We help manufacturers, logistics companies, and industrial suppliers in Vatva get found online and turn searches into real B2B inquiries."
+  heroStats={heroStats}
+  formTitle="Get a Free Quote"
+  formSub="For Vatva GIDC businesses. Response within 24 hours."
+  s2Title="Vatva: Ahmedabad's Industrial Engine Room"
+  s2Subtitle="Understanding the Vatva GIDC market and why strong digital visibility matters even for traditional manufacturing businesses."
+  s2Body={[
+    "Vatva GIDC is one of Gujarat's oldest and largest industrial estates, home to thousands of manufacturing, chemical, dyeing, and engineering units spread across its numbered phases and internal roads. Generations of Ahmedabad's industrial economy have been built here, and the area remains a core part of the city's manufacturing identity even as newer business districts have emerged elsewhere.",
+    "Vinzol Road, where our own office sits, runs through the heart of this belt and connects Vatva to the rest of eastern Ahmedabad. Along this stretch and its surrounding lanes, you will find everything from small fabrication workshops to large chemical processing plants, packaging suppliers, and transport companies that keep goods moving in and out of the GIDC estate daily.",
+    "The buying behaviour in Vatva has changed even if the products haven't. A purchase manager at a factory in Rajkot or a distributor in Surat now searches Google or IndiaMART for a supplier before ever picking up the phone. If your unit has no website, or a Google listing with outdated information, that buyer moves on to the next search result without ever knowing you exist. This is not a hypothetical risk, it is the single most common reason we hear from new Vatva clients about why their inquiries have dried up despite a strong product.",
+    "Narol and the Vatva railway station area form the southern edge of this industrial corridor, with transport and logistics operators clustered near the station to move raw materials and finished goods efficiently. Many of our logistics clients in this stretch rely on local SEO simply to be found by factories needing reliable transport partners, a search that increasingly starts on a phone, not a phone call.",
+    "Odhav and the connecting industrial lanes to the north share a similar character, a dense mix of engineering units, plastic processing units, and ancillary suppliers who often work as vendors to larger Vatva factories. For these businesses, a professional website does something subtle but important, it signals credibility to larger buyers who are evaluating whether a smaller vendor is reliable enough to add to their supply chain.",
+    "Chemical and dye manufacturing remains one of Vatva's defining industries, and these units face a particular digital challenge. Their products are technical, their buyers are specialised, and generic marketing content simply does not land. We have found that writing specific, accurate content about chemical grades, compliance, and application use cases is what actually earns trust with serious buyers, rather than vague promotional language.",
+    "DCTechnoLabs chose to base our own headquarters in Vatva, on Vinzol Road, because we wanted to be inside this business community, not observing it from a corporate office across town. We know which units have been here for decades, which roads flood during monsoon season, and which GIDC phases are seeing new investment. This is knowledge that cannot be picked up from a client brief, it comes from being here.",
+    "Our team works with manufacturers, chemical units, logistics operators, and engineering workshops throughout Vatva GIDC and the surrounding Narol and Odhav belt. Every strategy we build accounts for the reality of B2B buying cycles, technical product categories, and the specific way purchase decisions get made in this market, not a template copied from a consumer retail playbook."
+  ]}
+  businessTypes={businessTypes}
+  overviewCards={overviewCards}
+  s3Title="Digital Services for Vatva GIDC Businesses"
+  s3Subtitle="A complete suite of digital marketing services built for industrial and B2B businesses in Vatva."
+  services={services}
+  s4Title="Challenges Vatva Businesses Face Online"
+  s4Subtitle="Real problems we solve for manufacturers, logistics companies, and industrial suppliers in Vatva every day."
+  challenges={challenges}
+  s5Title="Why Vatva Businesses Choose DCTechnoLabs"
+  s5Subtitle="We are headquartered right here, and we understand B2B and industrial marketing from the inside."
+  whyCards={whyCards}
+  s6Title="How We Work with Vatva Businesses"
+  processSteps={processSteps}
+  statsHeading="Our Track Record Across Ahmedabad"
+  stats={stats}
+  s8Title="What Our Clients in Vatva Say"
+  testimonials={testimonials}
+  s9Title="We Also Serve These Nearby Areas"
+  s9Subtitle="Our digital marketing services extend across Vatva and into the surrounding Ahmedabad neighbourhoods."
+  nearbyAreas={nearbyAreas}
+  s10Title="Frequently Asked Questions for Vatva Businesses"
+  faqItems={faqItems}
+  otherNeighborhoods={otherNeighborhoods}
+  ctaTitle="Ready to Grow Your Vatva Business Online?"
+  ctaSubtitle="Get a free website audit and digital marketing consultation. We serve manufacturers, logistics companies, and industrial suppliers across Vatva GIDC and the surrounding area."
+/>

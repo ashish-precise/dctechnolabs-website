@@ -16,6 +16,7 @@ const industries = [
   { icon: "💻", name: "SaaS & Tech", slug: "saas", desc: "Software companies, IT services, and technology startups. Product landing pages, demo request flows, and inbound SEO.", color: "blue" },
   { icon: "👗", name: "Fashion", slug: "fashion", desc: "Apparel brands, boutiques, and fashion retailers. Lookbooks, e-commerce stores, social media marketing, and influencer campaigns.", color: "rose" },
   { icon: "❤️", name: "Non-Profit", slug: "ngo", desc: "NGOs, trusts, and social enterprises. Donation pages, volunteer registration, cause campaigns, and grant-friendly websites.", color: "green" },
+  { icon: "🦷", name: "Dental Care", slug: "dental", desc: "Dental clinics, orthodontists, and cosmetic dentistry practices. Appointment booking, patient reviews, and local SEO for high-value treatments.", color: "cyan" },
 ];
 
 const colorMap: Record<string, { bg: string; text: string }> = {
@@ -28,10 +29,11 @@ const colorMap: Record<string, { bg: string; text: string }> = {
   indigo: { bg: "#EEF2FF", text: "#4338CA" },
   green:  { bg: "#F0FDF4", text: "#059669" },
   teal:   { bg: "#F0FDFA", text: "#0D9488" },
+  cyan:   { bg: "#ECFEFF", text: "#0891B2" },
 };
 
 const faqs = [
-  { q: "Do you specialise in one industry only?", a: "No. We have built 945+ websites across 14 industries. Each project is approached with industry-specific research so your website speaks directly to your customers, not a generic audience." },
+  { q: "Do you specialise in one industry only?", a: "No. We have built 945+ websites across 15 industries. Each project is approached with industry-specific research so your website speaks directly to your customers, not a generic audience." },
   { q: "Do you understand B2B industries like manufacturing and legal?", a: "Yes. We have worked extensively with B2B exporters, manufacturers, and professional services firms in Gujarat. We understand procurement language, export compliance, and the longer B2B sales cycle." },
   { q: "Can you help a brand-new business in my industry get found on Google?", a: "Absolutely. We start with local SEO, Google Business Profile optimisation, and a well-structured website. Most new clients in competitive industries see first-page rankings within 3 to 6 months." },
   { q: "Do you offer industry-specific content writing?", a: "Yes. Our content team includes writers who specialise in healthcare, legal, finance, real estate, and e-commerce. All content is written for your audience, not just keyword-stuffed filler." },
@@ -41,8 +43,8 @@ const faqs = [
 ---
 
 <PageLayout
-  title="Industries We Serve | Digital Marketing for 14 Sectors | DC technolabs Ahmedabad"
-  description="DC technolabs builds websites and runs digital marketing for businesses across 14 industries in Gujarat, healthcare, real estate, e-commerce, education, manufacturing, and more."
+  title="Industries We Serve | Digital Marketing for 15 Sectors | DC technolabs Ahmedabad"
+  description="DC technolabs builds websites and runs digital marketing for businesses across 15 industries in Gujarat, healthcare, real estate, e-commerce, education, manufacturing, and more."
   canonical="https://dctechnolabs.in/industries/"
 >
 
@@ -58,7 +60,7 @@ const faqs = [
           {industries.slice(0, 7).map(i => (
             <span class="ind-mini-tag">{i.icon} {i.name}</span>
           ))}
-          <span class="ind-mini-tag">+ 7 more</span>
+          <span class="ind-mini-tag">+ 8 more</span>
         </div>
       </div>
       <div class="ind-hero-form">
@@ -107,7 +109,7 @@ const faqs = [
 <section class="ind-grid-section reveal">
   <div class="container">
     <div class="section-header centered">
-      <span class="section-label">14 Industries</span>
+      <span class="section-label">15 Industries</span>
       <h2 class="section-title">Every Major Sector in Gujarat. Covered.</h2>
       <p class="section-subtitle">From regulated industries like healthcare and finance to competitive sectors like e-commerce and real estate, we have the experience and the results to back it up.</p>
     </div>
@@ -120,6 +122,12 @@ const faqs = [
           <span class="ind-card-link">Learn More &rarr;</span>
         </a>
       ))}
+      <a href="/contact/" class="ind-card ind-card-cta">
+        <div class="ind-card-icon">💬</div>
+        <h3>Don't See Your Industry?</h3>
+        <p>We have worked with businesses outside these 15 sectors too. Tell us what you do, and we will show you how we would approach it.</p>
+        <span class="ind-card-link">Talk to Us &rarr;</span>
+      </a>
     </div>
   </div>
 </section>
@@ -142,7 +150,7 @@ const faqs = [
       </div>
       <div class="ind-why-stats">
         <div class="ind-stat-card">
-          <div class="ind-stat-num">14</div>
+          <div class="ind-stat-num">15</div>
           <div class="ind-stat-label">Industries Served</div>
         </div>
         <div class="ind-stat-card">
@@ -532,6 +540,14 @@ const faqs = [
   display: inline-block;
   transition: gap .2s;
 }
+.ind-card-cta {
+  background: var(--gray-900);
+  border: 1.5px solid var(--gray-900);
+}
+.ind-card-cta h3 { color: var(--white); }
+.ind-card-cta p { color: var(--gray-300); }
+.ind-card-cta .ind-card-link { color: #fb923c; }
+.ind-card-cta:hover { border-color: #fb923c; }
 
 /* WHY SECTION */
 .ind-why {
