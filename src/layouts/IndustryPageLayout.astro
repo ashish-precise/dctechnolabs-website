@@ -136,7 +136,7 @@ const breadcrumbSchema = JSON.stringify({
 });
 ---
 
-<PageLayout title={title} description={description} canonical={canonical}>
+<PageLayout title={title} description={description} canonical={canonical} salesHubForms>
 
   <!-- Schema -->
   <script type="application/ld+json" set:html={schemaJson} slot="head" />
@@ -168,7 +168,7 @@ const breadcrumbSchema = JSON.stringify({
         <div class="ind-form-card">
           <p class="ind-form-title">{formTitle}</p>
           <p class="ind-form-sub">{formSub}</p>
-          <form id="ind-hero-form" class="ind-form">
+          <form id="ind-hero-form" class="ind-form saleshub-form" data-saleshub-name="Industry page hero enquiry">
             <input type="hidden" name="access_key" value="0141be72-7ed9-4e67-bd38-e0154c164ba6" />
             <input type="hidden" name="subject" value="New Industry Page Enquiry" />
             <div class="form-row">
@@ -480,7 +480,7 @@ const breadcrumbSchema = JSON.stringify({
 
         <div class="ind-form-card ind-cta-form-card">
           <p class="ind-form-title">Book Your Free Call</p>
-          <form id="ind-cta-form" class="ind-form">
+          <form id="ind-cta-form" class="ind-form saleshub-form" data-saleshub-name="Industry page bottom enquiry">
             <input type="hidden" name="access_key" value="0141be72-7ed9-4e67-bd38-e0154c164ba6" />
             <input type="hidden" name="subject" value="New Industry Page CTA Enquiry" />
             <div class="form-group">

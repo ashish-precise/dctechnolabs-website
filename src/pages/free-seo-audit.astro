@@ -4,6 +4,7 @@ import CtaBanner from '../components/CtaBanner.astro';
 ---
 
 <PageLayout
+  salesHubForms
   title="Free SEO Audit | Find Out Why You're Not Ranking on Google | DC technolabs"
   description="Get a free SEO audit from DC technolabs. We analyse your keyword rankings, backlinks, technical SEO, and local visibility. Free report in 48 hours. No obligation."
   canonical="https://dctechnolabs.in/free-seo-audit/"
@@ -79,8 +80,9 @@ import CtaBanner from '../components/CtaBanner.astro';
         <h2>Get Your Free SEO Audit</h2>
         <p>Fill in your details and we'll send a complete SEO report within 48 hours.</p>
         <form
-          class="seo-audit-form"
+          class="seo-audit-form saleshub-form"
           id="seoAuditForm"
+          data-saleshub-name="Free SEO audit request"
         >
           <input type="hidden" name="access_key" value="0141be72-7ed9-4e67-bd38-e0154c164ba6" />
           <input type="hidden" name="subject" value="Free SEO Audit Request - DC technolabs" />

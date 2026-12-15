@@ -15,7 +15,7 @@ const breadcrumbSchema = JSON.stringify({
 });
 ---
 
-<PageLayout title={title} description={description} canonical={canonical}>
+<PageLayout title={title} description={description} canonical={canonical} salesHubForms>
   <script type="application/ld+json" set:html={breadcrumbSchema} />
 
   <style>
@@ -527,7 +527,7 @@ const breadcrumbSchema = JSON.stringify({
         <div class="pricing-hero-form">
           <h3>Get a custom quote</h3>
           <p class="form-sub">Tell us what you need. We'll send a detailed quote within 24 hours.</p>
-          <form id="pricingHeroForm">
+          <form id="pricingHeroForm" class="saleshub-form" data-saleshub-name="Pricing page enquiry">
             <input type="hidden" name="access_key" value="0141be72-7ed9-4e67-bd38-e0154c164ba6">
             <input type="hidden" name="subject" value="New Inquiry from Pricing Page - DCTechnoLabs Website">
             <div class="form-group">

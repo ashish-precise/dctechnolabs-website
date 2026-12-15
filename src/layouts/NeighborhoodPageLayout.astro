@@ -131,7 +131,7 @@ const emailSubject = `New Lead: ${title.split('|')[0].trim()} — DC technolabs`
 const fromPage = Astro.url.pathname;
 ---
 
-<PageLayout {title} {description} {canonical}>
+<PageLayout {title} {description} {canonical} salesHubForms>
 
 <script type="application/ld+json" set:html={schemaJson} slot="head"></script>
 
@@ -635,7 +635,7 @@ textarea.nb-form-input { resize: vertical; min-height: 80px; }
       <div class="nb-form-card">
         <h3 class="nb-form-title">{formTitle}</h3>
         <p class="nb-form-sub">{formSub}</p>
-        <form id="nbHeroForm">
+        <form id="nbHeroForm" class="saleshub-form" data-saleshub-name="Neighborhood page hero enquiry">
           <input type="hidden" name="access_key" value="0141be72-7ed9-4e67-bd38-e0154c164ba6">
           <input type="hidden" name="subject" value={emailSubject}>
           <input type="hidden" name="from_page" value={fromPage}>
@@ -896,7 +896,7 @@ textarea.nb-form-input { resize: vertical; min-height: 80px; }
       <p>{ctaSubtitle}</p>
       <div class="nb-cta-form">
         <div class="nb-cta-form-title">Get a Free Quote for Your {badge.replace('📍 ', '')} Business</div>
-        <form id="nbCtaForm">
+        <form id="nbCtaForm" class="saleshub-form" data-saleshub-name="Neighborhood page bottom enquiry">
           <input type="hidden" name="access_key" value="0141be72-7ed9-4e67-bd38-e0154c164ba6">
           <input type="hidden" name="subject" value={emailSubject}>
           <input type="hidden" name="from_page" value={fromPage}>

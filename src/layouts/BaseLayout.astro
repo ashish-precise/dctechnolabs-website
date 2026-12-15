@@ -4,15 +4,17 @@ interface Props {
   description: string;
   canonical?: string;
   ogImage?: string;
+  salesHubForms?: boolean;
 }
 
-const { title, description, canonical, ogImage } = Astro.props;
+const { title, description, canonical, ogImage, salesHubForms = false } = Astro.props;
 const rawCanonical = canonical || new URL(Astro.url.pathname, Astro.site).href;
 const canonicalURL = rawCanonical.endsWith('/') ? rawCanonical : rawCanonical + '/';
 const ogImageURL = ogImage || 'https://dctechnolabs.in/og-image.webp';
 import "../styles/global.css";
 import CookieBanner from "../components/CookieBanner.astro";
 import TawkChat from "../components/TawkChat.astro";
+import SalesHubForms from "../components/SalesHubForms.astro";
 ---
 
 <!DOCTYPE html>
@@ -168,5 +170,6 @@ import TawkChat from "../components/TawkChat.astro";
   <slot />
   <CookieBanner />
   <TawkChat />
+  {salesHubForms && <SalesHubForms />}
 </body>
 </html>

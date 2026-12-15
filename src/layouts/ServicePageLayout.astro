@@ -204,6 +204,7 @@ const fromPage = Astro.url.pathname;
 import Header from '../components/Header.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import TawkChat from '../components/TawkChat.astro';
+import SalesHubForms from '../components/SalesHubForms.astro';
 ---
 
 <!DOCTYPE html>
@@ -547,7 +548,7 @@ textarea.form-input{resize:vertical;min-height:80px}
       <div class="hero-form-card">
         <p class="hero-form-title">{formTitle}</p>
         <p class="hero-form-sub">{formSub}</p>
-        <form id="heroForm">
+        <form id="heroForm" class="saleshub-form" data-saleshub-name="Service page hero enquiry">
           <input type="hidden" name="access_key" value="0141be72-7ed9-4e67-bd38-e0154c164ba6">
           <input type="hidden" name="subject" value={emailSubject}>
           <input type="hidden" name="from_page" value={fromPage}>
@@ -1101,5 +1102,6 @@ textarea.form-input{resize:vertical;min-height:80px}
 </style>
 <CookieBanner />
 <TawkChat />
+<SalesHubForms />
 </body>
 </html>
