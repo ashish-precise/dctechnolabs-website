@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
+  salesHubForms
   title="Professional Website Design for NZD $500 | DC Technolabs"
   description="Get a professional, mobile-ready website for your NZ business for just NZD $500. Save $150, limited-time offer. No GST. No hidden fees. Fast turnaround."
   canonical="https://dctechnolabs.in/nz-website-offer/"
@@ -655,7 +656,7 @@ select.nz-form-input { cursor: pointer; }
         <h3>Get Your NZD $150 Discount</h3>
         <p>Fill in your details and we'll lock in your spot today.</p>
 
-        <form id="heroNZForm">
+        <form id="heroNZForm" class="saleshub-form" data-saleshub-name="NZ website offer hero form">
           <input type="hidden" name="access_key" value="0141be72-7ed9-4e67-bd38-e0154c164ba6">
           <input type="hidden" name="subject" value="NZ Website Offer - Hero Form Enquiry">
 
@@ -1002,7 +1003,7 @@ select.nz-form-input { cursor: pointer; }
       <p>Only a few spots left this month. Fill in the form and we'll be in touch within 1 business day.</p>
 
       <div class="lead-form-card">
-        <form id="mainNZForm">
+        <form id="mainNZForm" class="saleshub-form" data-saleshub-name="NZ website offer main form">
           <input type="hidden" name="access_key" value="0141be72-7ed9-4e67-bd38-e0154c164ba6">
           <input type="hidden" name="subject" value="NZ Website Offer - Main Form Enquiry">
 
@@ -1237,7 +1238,7 @@ select.nz-form-input { cursor: pointer; }
         btn.disabled = true;
         btn.textContent = 'Sending...';
         try {
-          var res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) });
+          var res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: (() => { const fd = new FormData(form); fd.delete('saleshub_hp'); return fd; })() });
           var json = await res.json();
           msgEl.style.display = 'block';
           if (json.success) {

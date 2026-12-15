@@ -4,6 +4,7 @@ import CtaBanner from '../components/CtaBanner.astro';
 ---
 
 <PageLayout
+  salesHubForms
   title="Contact DC technolabs | Get a Free Quote | Ahmedabad Digital Agency"
   description="Contact DC technolabs for a free project consultation. Call +91 9662608986, email hello@dctechnolabs.com, or fill out our form. Based in Ahmedabad, serving Gujarat & beyond."
   canonical="https://dctechnolabs.in/contact/"
@@ -136,7 +137,7 @@ import CtaBanner from '../components/CtaBanner.astro';
         <h2>Send Us a Message</h2>
         <p>Fill out the form below and we'll get back to you within 24 hours with a detailed proposal.</p>
 
-        <form class="contact-form" id="contactForm">
+        <form class="contact-form saleshub-form" id="contactForm" data-saleshub-name="Contact page">
           <input type="hidden" name="access_key" value="0141be72-7ed9-4e67-bd38-e0154c164ba6">
           <input type="hidden" name="subject" value="New Lead: Contact Page — DC technolabs">
           <input type="hidden" name="from_page" value="/contact/">
@@ -703,7 +704,7 @@ import CtaBanner from '../components/CtaBanner.astro';
         try {
           const res = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
-            body: new FormData(contactForm)
+            body: (() => { const fd = new FormData(contactForm); fd.delete('saleshub_hp'); return fd; })()
           });
           const data = await res.json();
           if (data.success) {

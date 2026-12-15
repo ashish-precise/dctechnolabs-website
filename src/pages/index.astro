@@ -77,6 +77,7 @@ const faqSchema = JSON.stringify({
 ---
 
 <PageLayout
+  salesHubForms
   title="Web Development, SEO, PPC & Shopify Agency | DC technolabs"
   description="Web design, SEO, PPC and Shopify projects for clients across Gujarat and worldwide. 8+ years, 945+ projects. Get a free quote today."
 >
@@ -117,7 +118,7 @@ const faqSchema = JSON.stringify({
       <div class="hero-form-card" id="hero-form">
         <p class="hero-form-title">Get Your Free Quote</p>
         <p class="hero-form-sub">Tell us about your project. We respond within 24 hours.</p>
-        <form id="heroForm">
+        <form id="heroForm" class="saleshub-form" data-saleshub-name="Homepage hero enquiry">
           <input type="hidden" name="access_key" value="0141be72-7ed9-4e67-bd38-e0154c164ba6">
           <input type="hidden" name="subject" value="New Lead: Homepage — DC technolabs">
           <input type="hidden" name="from_page" value="/">
@@ -1287,7 +1288,7 @@ textarea.form-input {
         try {
           const res = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
-            body: new FormData(heroForm)
+            body: (() => { const fd = new FormData(heroForm); fd.delete('saleshub_hp'); return fd; })()
           });
           const data = await res.json();
           if (data.success) {

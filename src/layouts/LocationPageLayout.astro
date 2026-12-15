@@ -83,6 +83,7 @@ const fromPage = Astro.url.pathname;
 import Header from '../components/Header.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import TawkChat from '../components/TawkChat.astro';
+import SalesHubForms from '../components/SalesHubForms.astro';
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -260,7 +261,7 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-display);font-weight:700;line-height:1.
       <div class="hero-form-card">
         <p class="hero-form-title">{formTitle}</p>
         <p class="hero-form-sub">{formSub}</p>
-        <form id="heroForm">
+        <form id="heroForm" class="saleshub-form" data-saleshub-name="City page hero enquiry">
           <input type="hidden" name="access_key" value="0141be72-7ed9-4e67-bd38-e0154c164ba6">
           <input type="hidden" name="subject" value={emailSubject}>
           <input type="hidden" name="from_page" value={fromPage}>
@@ -579,7 +580,7 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-display);font-weight:700;line-height:1.
       try {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          body: new FormData(heroForm)
+          body: (() => { const fd = new FormData(heroForm); fd.delete('saleshub_hp'); return fd; })()
         });
         const data = await res.json();
         if (data.success) {
@@ -657,5 +658,6 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-display);font-weight:700;line-height:1.
 </style>
 <CookieBanner />
 <TawkChat />
+<SalesHubForms />
 </body>
 </html>

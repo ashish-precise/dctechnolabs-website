@@ -1,0 +1,19 @@
+---
+/**
+ * SalesHubForms.astro
+ * Sends a background copy of every enquiry form submission to SalesHub (our CRM).
+ * Only forms with the class "saleshub-form" are watched. Add that class (and a
+ * data-saleshub-name="...") to any new enquiry form. Do not add it to search,
+ * newsletter or login forms.
+ * Include once, just before </body>, in layouts that render enquiry forms.
+ * Staging address for now; swap the src host when the live SalesHub address is ready.
+ */
+---
+<script
+  is:inline
+  src="https://staging-saleshub.dctechnolabs.com/forms.js"
+  data-site-key="sk_live_dc_2Tl9HGZ9jKlhTECbN9Bvc5YU"
+  data-form=".saleshub-form"
+  data-chat="off"
+  async
+></script>

@@ -4,6 +4,7 @@ import CtaBanner from '../components/CtaBanner.astro';
 ---
 
 <PageLayout
+  salesHubForms
   title="Free Website Audit | Get a Detailed Analysis of Your Website | DC technolabs"
   description="Get a free, detailed website audit from DC technolabs. We analyse your site's SEO, speed, mobile experience, and conversion potential. No obligation. Ahmedabad-based agency."
   canonical="https://dctechnolabs.in/free-website-audit/"
@@ -65,8 +66,9 @@ import CtaBanner from '../components/CtaBanner.astro';
         <h2>Request Your Free Audit</h2>
         <p>Fill in the form and we'll send your audit report within 48 hours.</p>
         <form
-          class="audit-form"
+          class="audit-form saleshub-form"
           id="auditForm"
+          data-saleshub-name="Free website audit request"
         >
           <input type="hidden" name="access_key" value="0141be72-7ed9-4e67-bd38-e0154c164ba6" />
           <input type="hidden" name="subject" value="Free Website Audit Request - DC technolabs" />
@@ -1007,7 +1009,7 @@ import CtaBanner from '../components/CtaBanner.astro';
       try {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          body: new FormData(auditForm)
+          body: (() => { const fd = new FormData(auditForm); fd.delete('saleshub_hp'); return fd; })()
         });
         const data = await res.json();
         if (data.success) {

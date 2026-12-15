@@ -18,7 +18,7 @@
 
 ## Local Setup
 
-**Project folder:** `C:\Users\ashis\Downloads\noxfolio\dctechnolabs-website`  
+**Project folder:** `F:\dctechnolabs-website\dctechnolabs-website` (run npm commands from this inner folder, in PowerShell or a terminal showing an uppercase `F:` drive)  
 **GitHub repo:** dctechnolabs-website  
 **Hosting:** Vercel (connected to GitHub)
 
@@ -240,6 +240,12 @@ Vadodara neighborhoods (with sub-pages): Alkapuri, Gotri, Manjalpur, Fatehgunj, 
 - Service Interested In (dropdown)
 - Brief Message (required)
 
+**SalesHub CRM connection (December 2026):**
+- Every enquiry form also sends a background copy to SalesHub via `src/components/SalesHubForms.astro` (one script tag, `data-form=".saleshub-form"`). Web3Forms handling is unchanged.
+- Every NEW enquiry form must have `class="saleshub-form"` and `data-saleshub-name="..."` on the `<form>`. Do NOT add it to search, newsletter, login or checkout forms.
+- Loaded via `<SalesHubForms />` in `ServicePageLayout` and `LocationPageLayout` (always), and in `BaseLayout` only when the page passes `salesHubForms` (PageLayout passes it through). Pages with forms must pass `salesHubForms`.
+- The script currently points at `staging-saleshub.dctechnolabs.com`. Swap the host in `SalesHubForms.astro` when the live SalesHub address is ready.
+
 **Audit landing page form fields:**
 - Name (required)
 - Email (required)
@@ -431,4 +437,4 @@ Each section should have a clear purpose. No filler sections. Pattern:
 
 ---
 
-*Last updated: October 2026 (SEO lead's monthly change request round 1: UI/UX Design and Shopify Theme Development sub-service pages, Vatva neighborhood page, Dental industry page, 5 new blog posts). Update this file whenever a page is completed, a rule is added, or a decision is made.*
+*Last updated: December 2026 (SalesHub CRM form connection; before that October 2026 (SEO lead's monthly change request round 1: UI/UX Design and Shopify Theme Development sub-service pages, Vatva neighborhood page, Dental industry page, 5 new blog posts). Update this file whenever a page is completed, a rule is added, or a decision is made.)*
