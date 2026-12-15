@@ -704,7 +704,7 @@ import CtaBanner from '../components/CtaBanner.astro';
         try {
           const res = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
-            body: new FormData(contactForm)
+            body: (() => { const fd = new FormData(contactForm); fd.delete('saleshub_hp'); return fd; })()
           });
           const data = await res.json();
           if (data.success) {

@@ -1547,7 +1547,7 @@ const breadcrumbSchema = JSON.stringify({
   if (pricingHeroForm && pricingFormSuccess) {
     pricingHeroForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const formData = new FormData(pricingHeroForm);
+      const formData = (() => { const fd = new FormData(pricingHeroForm); fd.delete('saleshub_hp'); return fd; })();
       const submitBtn = pricingHeroForm.querySelector('button[type="submit"]') as HTMLButtonElement;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';

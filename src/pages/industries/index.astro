@@ -764,7 +764,7 @@ const faqs = [
   const successMsg = document.getElementById('industryFormSuccess');
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const data = new FormData(form);
+    const data = (() => { const fd = new FormData(form); fd.delete('saleshub_hp'); return fd; })();
     const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
     if (res.ok) {
       form.style.display = 'none';

@@ -1238,7 +1238,7 @@ select.nz-form-input { cursor: pointer; }
         btn.disabled = true;
         btn.textContent = 'Sending...';
         try {
-          var res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) });
+          var res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: (() => { const fd = new FormData(form); fd.delete('saleshub_hp'); return fd; })() });
           var json = await res.json();
           msgEl.style.display = 'block';
           if (json.success) {

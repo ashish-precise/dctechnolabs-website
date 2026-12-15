@@ -985,7 +985,7 @@ textarea.nb-form-input { resize: vertical; min-height: 80px; }
       if (btn) btn.disabled = true;
       nbHeroMsg.style.display = 'none';
       try {
-        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(nbHeroForm) });
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: (() => { const fd = new FormData(nbHeroForm); fd.delete('saleshub_hp'); return fd; })() });
         const data = await res.json();
         if (data.success) {
           if (typeof gtag !== 'undefined') { gtag('event', 'generate_lead'); }
@@ -1014,7 +1014,7 @@ textarea.nb-form-input { resize: vertical; min-height: 80px; }
       if (btn) btn.disabled = true;
       nbCtaMsg.style.display = 'none';
       try {
-        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(nbCtaForm) });
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: (() => { const fd = new FormData(nbCtaForm); fd.delete('saleshub_hp'); return fd; })() });
         const data = await res.json();
         if (data.success) {
           if (typeof gtag !== 'undefined') { gtag('event', 'generate_lead'); }

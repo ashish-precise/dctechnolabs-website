@@ -1288,7 +1288,7 @@ textarea.form-input {
         try {
           const res = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
-            body: new FormData(heroForm)
+            body: (() => { const fd = new FormData(heroForm); fd.delete('saleshub_hp'); return fd; })()
           });
           const data = await res.json();
           if (data.success) {
