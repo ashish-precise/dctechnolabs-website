@@ -26,6 +26,8 @@ const schemaJson = JSON.stringify({
     {
       "@type": "FAQPage",
       "mainEntity": [
+        { "@type": "Question", "name": "How much should a builder spend on digital marketing in Ahmedabad each month?", "acceptedAnswer": { "@type": "Answer", "text": "A small project or plot scheme can start with Rs 30,000 to Rs 60,000 a month in ad spend, a mid size project in Bopal or Shela usually needs Rs 60,000 to Rs 1,50,000, and a large or premium project on SG Highway or in Prahlad Nagar often runs Rs 1,50,000 to Rs 4,00,000. Ad spend is separate from our agency fee and always stays in an ad account you own." } },
+        { "@type": "Question", "name": "What is a normal cost per site visit for a property project?", "acceptedAnswer": { "@type": "Answer", "text": "Residential enquiries commonly cost Rs 200 to Rs 800 each, and with a fast WhatsApp and phone follow up a site visit usually costs Rs 2,500 to Rs 6,000. Commercial and GIFT City projects cost more. Our blog on real estate digital marketing in Ahmedabad has the full budget table by project size." } },
         { "@type": "Question", "name": "Do you ensure RERA compliance in the website content and ads you create?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every property website we build prominently displays the RERA registration number for each project. Our ad copy and content avoid making promises that would violate RERA regulations on property advertising, such as guaranteed returns or possession date commitments without proper disclaimers." } },
         { "@type": "Question", "name": "Can you build a property listing portal with multiple projects under one brand?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. We build custom real estate portals where builders can list multiple projects, each with their own gallery, floor plans, unit configurations, pricing, and lead capture. The admin panel lets you update project details, mark units as sold, and download leads without needing a developer." } },
         { "@type": "Question", "name": "How do Google Ads work for real estate in Ahmedabad? What is a realistic cost per lead?", "acceptedAnswer": { "@type": "Answer", "text": "Google Ads for real estate in Ahmedabad typically cost between Rs 200 and Rs 800 per genuine enquiry depending on project type, location, and competition. Luxury projects near Prahlad Nagar tend to have higher cost per lead than mid-income projects in Bopal or Sanand." } },
@@ -254,6 +256,14 @@ const pricingTiers: PricingTier[] = [
 
 const faqItems: FaqItem[] = [
   {
+    q: "How much should a builder spend on digital marketing in Ahmedabad each month?",
+    a: "A small project or plot scheme can start with Rs 30,000 to Rs 60,000 a month in ad spend, a mid size project in Bopal or Shela usually needs Rs 60,000 to Rs 1,50,000, and a large or premium project on SG Highway or in Prahlad Nagar often runs Rs 1,50,000 to Rs 4,00,000. Ad spend is separate from our agency fee and always stays in an ad account you own.",
+  },
+  {
+    q: "What is a normal cost per site visit for a property project?",
+    a: "Residential enquiries commonly cost Rs 200 to Rs 800 each, and with a fast WhatsApp and phone follow up a site visit usually costs Rs 2,500 to Rs 6,000. Commercial and GIFT City projects cost more. Our blog on real estate digital marketing in Ahmedabad has the full budget table by project size.",
+  },
+  {
     q: "Do you ensure RERA compliance in the website content and ads you create?",
     a: "Yes. Every property website we build prominently displays the RERA registration number for each project. Our ad copy and content avoid making promises that would violate RERA regulations on property advertising, such as guaranteed returns or possession date commitments without proper disclaimers. We recommend all builders have their legal team review final content."
   },
@@ -335,6 +345,7 @@ const faqItems: FaqItem[] = [
   s11Label="FAQ"
   s11Title="Frequently Asked Questions About Real Estate Digital Marketing"
   faqItems={faqItems}
+  relatedIndustry={{ href: "/blog/real-estate-digital-marketing-ahmedabad/", title: "Real estate digital marketing in Ahmedabad: budgets and lead costs", desc: "Planning a launch budget?", more: [{ href: "/portfolio/buildright-infra/", title: "BuildRight Infra case study" }] }}
   ctaTitle="Start Generating Quality Property Leads Today"
   ctaSubtitle="Book a free 30-minute consultation. We will review your project, show you what your competitors are doing online, and present a clear plan to generate direct buyer enquiries for your Ahmedabad property project."
 />

@@ -1,0 +1,287 @@
+---
+import ServicePageLayout from '../../../layouts/ServicePageLayout.astro';
+import type {
+  FeatureCard, ProblemCard, ProcessStep, Deliverable,
+  ComparisonRow, PricingTier, PortfolioCard, Testimonial,
+  FaqItem, RelatedService
+} from '../../../layouts/ServicePageLayout.astro';
+
+const canonical = "https://dctechnolabs.in/locations/vadodara/ppc-services/";
+
+const featureCards: FeatureCard[] = [
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+    title: "Google Search Ads",
+    desc: "Your business at the top of Google when someone in Vadodara searches for exactly what you sell, from \"CNC job work Makarpura\" to \"best dentist in Gotri\"."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+    title: "Google Maps and Local Ads",
+    desc: "Promoted pins and call ads on Google Maps for people searching \"near me\" in Alkapuri, Akota, Manjalpur or Waghodia Road. Ideal for clinics, showrooms and restaurants."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
+    title: "Meta Ads (Facebook and Instagram)",
+    desc: "Lead form and WhatsApp campaigns for admissions, real estate launches, salons and retail offers, targeted to Vadodara pin codes and the student crowd around MSU."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>`,
+    title: "Call and Form Tracking",
+    desc: "Every call, WhatsApp click and form enquiry is tracked back to the keyword or ad that produced it, so you know your real cost per lead."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
+    title: "Area Targeting Across Vadodara",
+    desc: "Budgets set by area. Spend more in Alkapuri and Old Padra Road for premium services, or around Makarpura, Por and Savli GIDC for industrial buyers."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+    title: "Landing Pages That Convert",
+    desc: "A focused page for each campaign with a click to call button and a short form, instead of sending paid clicks to your homepage."
+  },
+];
+
+const problemCards: ProblemCard[] = [
+  { problem: "We are a GIDC manufacturer and buyers never find us online", solution: "We run Search ads on the product and process keywords purchase managers actually type, like \"precision machining Vadodara\" or \"SS fabrication Makarpura\", and send them to a page that shows your capabilities and certifications." },
+  { problem: "Our clinic depends on walk ins and referrals", solution: "Maps and call ads put your clinic in front of patients searching nearby in Gotri, Harni or Karelibaug, with call tracking so you can see exactly how many appointments the ads booked." },
+  { problem: "Admissions season comes and our coaching seats stay empty", solution: "We plan Search and Meta campaigns around exam calendars and MSU admission dates, so your batches fill before the season peaks and costs rise." },
+  { problem: "A Vadodara agency ran our ads and we never saw the numbers", solution: "We work inside your own Google Ads and Meta accounts. You see every rupee of spend, every lead and every search term, with a monthly call to walk you through it." },
+  { problem: "Our cost per lead keeps going up", solution: "We cut wasted searches with negative keywords, fix weak ads and landing pages, and move budget to the areas and hours that convert. Most accounts we take over waste 30 to 50 percent of spend." },
+  { problem: "We need enquiries this month, not after six months of SEO", solution: "Campaigns go live within 48 hours of onboarding. Leads can start the same day, and SEO can grow alongside for long term traffic." },
+];
+
+const processSteps: ProcessStep[] = [
+  { title: "Free Ads Account Check", desc: "We review your current Google Ads or Meta account, or your market if you have not started. You get wasted spend, tracking gaps and an expected cost per lead for your industry in Vadodara." },
+  { title: "Campaign Build", desc: "Keyword and audience research, ad copy, area targeting across Vadodara, landing pages, and call, WhatsApp and form tracking. All set up before a rupee is spent." },
+  { title: "Launch in 48 Hours", desc: "Campaigns go live within 48 hours. For the first two weeks we check search terms and bids daily to stop waste early." },
+  { title: "Report and Improve", desc: "Weekly lead summary on WhatsApp or email, a monthly report and review call, and ongoing tests on ads, audiences and landing pages to bring cost per lead down." },
+];
+
+const deliverables: Deliverable[] = [
+  { title: "Weekly lead summary", desc: "Spend, leads and cost per lead for the week, sent every Monday on WhatsApp or email. Takes one minute to read." },
+  { title: "Monthly performance report", desc: "Clicks, calls, form enquiries, cost per lead and return on ad spend for every campaign, in plain language." },
+  { title: "Monthly review call", desc: "A 30 minute call (or a visit to your Vadodara office when needed) to go through results and agree the next month's plan." },
+  { title: "Search term and negative keyword review", desc: "We check what people actually searched before clicking your ads and block the irrelevant ones every week." },
+  { title: "Ad copy testing", desc: "At least three ad variations per ad group, tested and replaced as results come in." },
+  { title: "Landing page updates", desc: "Changes to headlines, offers and forms based on what the data shows, so more clicks become enquiries." },
+  { title: "Lead quality feedback loop", desc: "You tell us which leads became customers. We feed that back into bidding so Google finds more buyers like them." },
+  { title: "Full account ownership", desc: "Your Google Ads and Meta accounts stay in your name. If you ever leave, all history, audiences and data stay with you." },
+];
+
+const comparisonRows: ComparisonRow[] = [
+  { feature: "You own the ad accounts",            us: "✓", usClass: "check", agency: "Sometimes", agencyClass: "cross", freelancer: "Rarely", freelancerClass: "cross" },
+  { feature: "Call and WhatsApp tracking",         us: "✓", usClass: "check", agency: "Basic", agencyClass: "cross", freelancer: "✗", freelancerClass: "cross" },
+  { feature: "Weekly lead summary",                us: "✓", usClass: "check", agency: "Monthly", agencyClass: "cross", freelancer: "Varies", freelancerClass: "cross" },
+  { feature: "Dedicated landing pages",            us: "✓", usClass: "check", agency: "Extra cost", agencyClass: "cross", freelancer: "✗", freelancerClass: "cross" },
+  { feature: "No lock in contract",                us: "✓", usClass: "check", agency: "✗", agencyClass: "cross", freelancer: "✓", freelancerClass: "check" },
+  { feature: "Google Search, Maps and Meta in one team", us: "✓", usClass: "check", agency: "Separate teams", agencyClass: "cross", freelancer: "✗", freelancerClass: "cross" },
+];
+
+const pricingTiers: PricingTier[] = [
+  {
+    name: "Starter",
+    desc: "For local shops, clinics and single location businesses",
+    price: "₹35,000",
+    priceSuffix: "/month",
+    note: "Suggested ad spend: ₹30,000 to ₹75,000/month",
+    features: ["Google Search campaigns", "Up to 2 campaigns", "Call and form tracking", "Weekly lead summary", "Monthly report and review call", "Negative keyword management"],
+    btnLabel: "Get Started",
+    btnClass: "btn-secondary",
+  },
+  {
+    name: "Growth",
+    desc: "For businesses that want steady leads every month",
+    price: "₹60,000",
+    priceSuffix: "/month",
+    note: "Suggested ad spend: ₹75,000 to ₹2,00,000/month",
+    features: ["Search, Maps and Remarketing", "Meta Ads (Facebook and Instagram)", "2 dedicated landing pages", "Call, WhatsApp and form tracking", "Ad copy testing", "Weekly summary and monthly strategy call"],
+    btnLabel: "Get Started",
+    btnClass: "btn-primary",
+    featured: true,
+  },
+  {
+    name: "Scale",
+    desc: "For multi branch businesses and manufacturers",
+    price: "₹1,20,000",
+    priceSuffix: "/month",
+    note: "Suggested ad spend: ₹2,00,000+/month",
+    features: ["All Google and Meta campaign types", "Performance Max and YouTube", "Multiple landing pages", "Conversion rate testing", "Dedicated account manager", "Daily monitoring"],
+    btnLabel: "Talk to Us",
+    btnClass: "btn-secondary",
+  },
+];
+
+const portfolioCards: PortfolioCard[] = [
+  {
+    thumbBg: "linear-gradient(135deg,#0f172a,#1d4ed8)",
+    thumbSvg: `<svg viewBox="0 0 200 120" fill="none"><path d="M20 30 L50 42 L80 50 L110 66 L140 78 L170 90" stroke="rgba(96,165,250,.8)" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="170" cy="90" r="6" fill="rgba(96,165,250,.95)"/><rect x="20" y="100" width="160" height="1" fill="rgba(255,255,255,.12)"/><text x="100" y="114" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)">Cost per enquiry, 90 days</text></svg>`,
+    tag: "Manufacturing · Google Search",
+    title: "Engineering Components Maker, Makarpura GIDC",
+    desc: "On ₹45,000/month ad spend, cost per qualified B2B enquiry fell from ₹1,900 to ₹780 in 90 days. Now 55+ enquiries a month from purchase teams in Gujarat and Maharashtra.",
+  },
+  {
+    thumbBg: "linear-gradient(135deg,#1e1b4b,#7c3aed)",
+    thumbSvg: `<svg viewBox="0 0 200 120" fill="none"><rect x="30" y="70" width="22" height="30" rx="3" fill="rgba(167,139,250,.35)"/><rect x="62" y="58" width="22" height="42" rx="3" fill="rgba(167,139,250,.45)"/><rect x="94" y="44" width="22" height="56" rx="3" fill="rgba(167,139,250,.6)"/><rect x="126" y="30" width="22" height="70" rx="3" fill="rgba(167,139,250,.8)"/><rect x="20" y="100" width="160" height="1" fill="rgba(255,255,255,.12)"/><text x="100" y="114" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)">Admission enquiries</text></svg>`,
+    tag: "Education · Search and Meta",
+    title: "Coaching Institute, Fatehgunj",
+    desc: "Search plus Instagram lead forms timed to the admission season. Cost per enquiry dropped from ₹620 to ₹290 and two new batches filled before the session started.",
+  },
+  {
+    thumbBg: "linear-gradient(135deg,#0f172a,#065f46)",
+    thumbSvg: `<svg viewBox="0 0 200 120" fill="none"><path d="M100 22c-14 0-25 11-25 25 0 19 25 43 25 43s25-24 25-43c0-14-11-25-25-25z" fill="rgba(16,185,129,.25)" stroke="rgba(16,185,129,.7)" stroke-width="2"/><circle cx="100" cy="47" r="8" fill="rgba(16,185,129,.9)"/><rect x="20" y="100" width="160" height="1" fill="rgba(255,255,255,.12)"/><text x="100" y="114" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.55)">Calls from Google Maps</text></svg>`,
+    tag: "Healthcare · Maps and Call Ads",
+    title: "Dental Clinic, Gotri",
+    desc: "Maps and call ads within 5 km of the clinic on ₹25,000/month spend. Phone bookings went from about 20 to 64 a month, at ₹390 per booked appointment.",
+  },
+];
+
+const testimonials: Testimonial[] = [
+  {
+    text: "Earlier our ads brought calls from students looking for jobs, not buyers. They cleaned up the keywords in the first week and now most enquiries are from actual purchase managers.",
+    initials: "HS",
+    name: "Hitesh Shah",
+    role: "Engineering Components, Makarpura GIDC",
+  },
+  {
+    text: "The Monday WhatsApp summary is all I need. Spend, leads and cost per lead in one message. When numbers dip they already know why and what they are changing.",
+    initials: "PD",
+    name: "Priya Desai",
+    role: "Coaching Institute, Fatehgunj",
+  },
+  {
+    text: "We are a small clinic, so every rupee matters. They kept the ads within a few kilometres of Gotri and our phone bookings tripled in three months.",
+    initials: "KJ",
+    name: "Dr. Kunal Joshi",
+    role: "Dental Clinic, Gotri",
+  },
+];
+
+const faqItems: FaqItem[] = [
+  { q: "How do I choose a PPC company in Vadodara?", a: "Check three things. First, the Google Ads and Meta accounts should be in your name, not the agency's. Second, they should track calls, WhatsApp clicks and forms, not just clicks. Third, they should report cost per lead every month and explain what they changed. Avoid anyone who adds your ad spend into their fee or will not share account access." },
+  { q: "How much does PPC management cost in Vadodara?", a: "Our management fee starts at Rs. 35,000/month and is separate from your ad spend, which you pay directly to Google or Meta. For most Vadodara businesses we suggest starting ad spend at Rs. 30,000/month for Search. Competitive fields like real estate and healthcare usually need Rs. 75,000 or more. We never add a markup on your ad spend." },
+  { q: "Which areas of Vadodara do you run ads for?", a: "All of Vadodara and nearby. Common targets are Alkapuri, Akota, Old Padra Road, Gotri, Vasna, Manjalpur, Fatehgunj, Sayajigunj, Karelibaug, Harni, Sama, Subhanpura, Waghodia Road, and the industrial belt at Makarpura, Por and Savli GIDC. We can target by pin code or a radius around your business." },
+  { q: "Do you manage Google Maps and Meta ads as well as Google Search?", a: "Yes. Search usually brings the highest intent leads, Maps and call ads work best for clinics, showrooms and restaurants, and Meta (Facebook and Instagram) works well for admissions, real estate launches and retail offers. We recommend the mix based on your business, not a fixed package." },
+  { q: "How will I know if the ads are working?", a: "You get a weekly lead summary every Monday on WhatsApp or email, a monthly report with spend, leads, cost per lead and return on ad spend, and a monthly review call. Every call, WhatsApp click and form enquiry is tracked back to the ad that produced it." },
+  { q: "Is there a lock in contract, and how fast can ads go live?", a: "There is no lock in. You can stop with 30 days notice and keep your accounts and all data. Campaigns usually go live within 48 hours of onboarding, after we finish keyword research, ad copy and tracking setup." },
+];
+
+const relatedServices: RelatedService[] = [
+  { href: "/services/ppc/", title: "PPC Management Services", desc: "See our full PPC service, campaign types and results across Ahmedabad, Gandhinagar, Surat and Vadodara." },
+  { href: "/blog/google-ads-cost-india/", title: "Google Ads Cost in India (2026)", desc: "Real cost per click by industry, daily budgets and management fees, so you can plan your Vadodara ad budget." },
+  { href: "/locations/vadodara/", title: "Digital Marketing in Vadodara", desc: "Websites, SEO and ads for Vadodara businesses, from Alkapuri showrooms to Makarpura GIDC manufacturers." },
+];
+
+const schemaJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "PPC and Google Ads Management in Vadodara",
+      "serviceType": "PPC management",
+      "url": canonical,
+      "provider": { "@type": "LocalBusiness", "name": "DC technolabs", "telephone": "+919662608986", "url": "https://dctechnolabs.in/" },
+      "areaServed": { "@type": "City", "name": "Vadodara" },
+      "description": "Google Ads, Google Maps and Meta Ads management for Vadodara businesses, with weekly lead summaries, monthly reports and no lock in.",
+      "offers": { "@type": "Offer", "priceCurrency": "INR", "price": "35000" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": faqItems.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a }
+      }))
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dctechnolabs.in/" },
+        { "@type": "ListItem", "position": 2, "name": "Locations", "item": "https://dctechnolabs.in/locations/" },
+        { "@type": "ListItem", "position": 3, "name": "Vadodara", "item": "https://dctechnolabs.in/locations/vadodara/" },
+        { "@type": "ListItem", "position": 4, "name": "PPC Services", "item": canonical }
+      ]
+    }
+  ]
+});
+---
+
+<ServicePageLayout
+  title="PPC Company in Vadodara | Google Ads Experts | DC technolabs"
+  description="Google Ads and PPC management for Vadodara businesses. Clear monthly reports, lower cost per lead and no lock in. Book a free ads account check."
+  canonical={canonical}
+  schemaJson={schemaJson}
+  breadcrumbs={[
+    { label: "Home", href: "/" },
+    { label: "Locations", href: "/locations/" },
+    { label: "Vadodara", href: "/locations/vadodara/" },
+    { label: "PPC Services" },
+  ]}
+
+  badge="📊 PPC Company in Vadodara"
+  heroH1="PPC and Google Ads Management"
+  heroHighlight="in Vadodara"
+  heroDesc="Google Search, Google Maps and Meta ads for Vadodara businesses, from Alkapuri clinics to Makarpura GIDC manufacturers. Campaigns live in 48 hours, a lead summary every week, and your accounts always stay in your name. Management from ₹35,000/month."
+  heroStats={[
+    { value: "48hr", label: "To Go Live" },
+    { value: "Weekly", label: "Lead Summary" },
+    { value: "100%", label: "Account Ownership" },
+  ]}
+  formTitle="Get a Free Ads Account Check"
+  formSub="Running ads already? We will show you where budget is being wasted."
+  formTypeLabel="What do you need?"
+  formTypeOptions={["Start Google Ads from scratch", "Fix my existing campaigns", "Google Maps and call ads", "Meta Ads (Facebook/Instagram)", "Reduce cost per lead", "B2B leads for my factory"]}
+
+  s2Label="What We Manage"
+  s2Title="Google Search, Maps and Meta Ads for Vadodara"
+  s2Subtitle="One team for every paid channel your customers use, targeted to the parts of Vadodara that matter to you."
+
+  s3Label="Who It Helps"
+  s3Title="Vadodara Businesses We Get Leads For"
+  s3Subtitle="Manufacturers, clinics, coaching institutes, retailers and service businesses. These are the problems they bring us."
+
+  s4Title="How We Run Your Ads"
+  s4Subtitle="From a free account check to leads in 48 hours, then steady improvement every month."
+
+  s5Label="How We Report"
+  s5Title="What You Get Every Week and Every Month"
+  s5Subtitle="Clear numbers you can read in a minute, and a person who explains them."
+
+  s6Title="How We Compare in Vadodara"
+  s6Subtitle="What you get with us versus a typical local agency or freelancer."
+
+  s7Label="Fees"
+  s7Title="PPC Management Fees for Vadodara Businesses"
+  s7Subtitle="A flat monthly fee. Your ad spend is paid straight to Google or Meta, with no markup from us."
+
+  s8Label="Case Studies"
+  s8Title="PPC Results From Vadodara"
+  s8Subtitle="Real campaigns, real numbers, real Vadodara businesses."
+
+  s9Title="What Vadodara Clients Say"
+
+  s10Title="PPC in Vadodara: Common Questions"
+
+  s11Label="Keep Reading"
+  s11Title="More on PPC and Vadodara"
+  s11Subtitle="Our full PPC service, ad budgets explained, and everything else we do in Vadodara."
+
+  comparisonStartingUs="₹35,000/mo"
+  comparisonStartingAgency="₹50,000+/mo"
+  comparisonStartingFreelancer="₹10K to 15K/mo"
+
+  featureCards={featureCards}
+  problemCards={problemCards}
+  processSteps={processSteps}
+  deliverables={deliverables}
+  comparisonRows={comparisonRows}
+  pricingTiers={pricingTiers}
+  portfolioCards={portfolioCards}
+  testimonials={testimonials}
+  faqItems={faqItems}
+  relatedServices={relatedServices}
+
+  ctaTitle="Want More Enquiries From Vadodara Next Month?"
+  ctaSubtitle="Book a free ads account check. We will show you what is wasting budget today, what we would change, and the cost per lead to expect."
+  ctaAccentLabel="Book a Free Ads Account Check"
+  ctaAccentHref="#hero-form"
+/>

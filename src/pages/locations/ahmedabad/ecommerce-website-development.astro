@@ -1,0 +1,311 @@
+---
+import ServicePageLayout from '../../../layouts/ServicePageLayout.astro';
+import type {
+  FeatureCard, ProblemCard, ProcessStep, Deliverable,
+  ComparisonRow, PricingTier, PortfolioCard, Testimonial,
+  FaqItem, RelatedService
+} from '../../../layouts/ServicePageLayout.astro';
+
+const canonical = "https://dctechnolabs.in/locations/ahmedabad/ecommerce-website-development/";
+
+const featureCards: FeatureCard[] = [
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`,
+    title: "UPI, Cards and COD at Checkout",
+    desc: "Razorpay or Cashfree with UPI, cards, net banking and EMI, plus cash on delivery with limits you control. Most Ahmedabad shoppers pay by UPI, so it sits first on the payment screen."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`,
+    title: "Local Delivery and Pan India Shipping",
+    desc: "Same day delivery zones for Ahmedabad pin codes, plus Shiprocket or Delhivery for orders going outside Gujarat, with tracking links sent to the customer automatically."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>`,
+    title: "GST Invoices on Every Order",
+    desc: "Your GSTIN, HSN codes and the correct CGST, SGST or IGST split on every invoice, worked out from the delivery address. Exports to Tally or Zoho Books on request."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
+    title: "WhatsApp Order Updates",
+    desc: "Order confirmed, shipped and delivered messages on WhatsApp, and a chat button on every product page, because that is how Gujarat customers ask questions before they buy."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>`,
+    title: "Product Pages Built for Phones",
+    desc: "Large photos, size charts, delivery dates and a sticky add to cart button. Most store visits come from a phone, so we design and test on Android handsets first."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>`,
+    title: "Google Shopping Ready",
+    desc: "Product schema, Merchant Center feed and clean category URLs set up at launch, so your products can show in Google Shopping and search results from the first month."
+  },
+];
+
+const problemCards: ProblemCard[] = [
+  { problem: "We take orders on WhatsApp and it is getting out of hand", solution: "A proper store takes the order, the payment and the address in one go, so your team stops copying details from chats into a notebook." },
+  { problem: "Our shop is busy, but we want customers outside Ahmedabad too", solution: "We add pan India shipping with Shiprocket or Delhivery and set up Google Shopping, so a buyer in Pune or Delhi can find and order from your Relief Road or CG Road shop." },
+  { problem: "Too many COD orders come back", solution: "We set COD limits by pin code and order value, add a small COD fee or a prepaid discount, and confirm COD orders on WhatsApp before they ship." },
+  { problem: "We sell wholesale and retail from the same godown", solution: "Separate price lists for dealers and retail customers, minimum order quantities and GST invoices for business buyers, common for Kalupur and Narol textile traders." },
+  { problem: "Our current store is slow and looks like every other theme", solution: "We design a store around your products and brand, compress every image and remove unused apps, then share a before and after speed score." },
+  { problem: "We do not know whether to choose Shopify or WooCommerce", solution: "We look at your product count, budget and team, then recommend one in writing with the reasons. The comparison table below is the short version." },
+];
+
+const processSteps: ProcessStep[] = [
+  { title: "Catalogue and Platform Call (Week 1)", desc: "We go through your products, how you take payment today and where you ship. Meet us at your shop or at our office in Vatva, or on a video call." },
+  { title: "Written Proposal", desc: "A fixed price, a platform recommendation and a week by week timeline. Payment is 40% to start, 40% at design approval and 20% at launch." },
+  { title: "Store Design (Weeks 2 to 3)", desc: "Home, category, product, cart and checkout pages designed for phones first. You approve the design before we build." },
+  { title: "Build and Setup (Weeks 3 to 7)", desc: "Products loaded, Razorpay, shipping, GST invoices and WhatsApp updates connected, then every flow tested with real test orders." },
+  { title: "Launch and First 45 Days", desc: "We go live, submit your feed to Google Merchant Center, train your team on orders and stock, and stay on hand for fixes for 45 days." },
+];
+
+const deliverables: Deliverable[] = [
+  { title: "Razorpay setup and testing", desc: "Gateway account linked, UPI, cards, EMI and COD switched on, and test payments run before launch." },
+  { title: "Shipping rules by pin code", desc: "Ahmedabad delivery zones, free shipping thresholds and Shiprocket or Delhivery for the rest of India." },
+  { title: "GST compliant invoices", desc: "GSTIN, HSN codes and tax split on every invoice, with a monthly export for your CA." },
+  { title: "Product upload", desc: "Up to 100 products loaded on the Starter plan, unlimited on Business, with variants for size and colour." },
+  { title: "Order and stock dashboard", desc: "Manage orders, refunds and stock from your phone without calling a developer." },
+  { title: "Store policies and trust pages", desc: "Shipping, returns, refund and privacy pages written to match how you actually work." },
+  { title: "Google Analytics and Merchant Center", desc: "Sales tracking and a product feed set up from day one." },
+  { title: "45 days of launch support", desc: "Bug fixes, small changes and help with your first orders." },
+];
+
+const comparisonRows: ComparisonRow[] = [
+  { feature: "Best for", us: "Most product brands, quick launch", usClass: "", agency: "Shops already on WordPress", agencyClass: "", freelancer: "Marketplaces, B2B portals", freelancerClass: "" },
+  { feature: "Monthly platform cost", us: "From about ₹2,000 a month", usClass: "", agency: "Hosting only, ₹500 to ₹2,000", agencyClass: "", freelancer: "Server ₹3,000 and above", freelancerClass: "" },
+  { feature: "Ease of daily use", us: "Easiest", usClass: "check", agency: "Easy once set up", agencyClass: "", freelancer: "Built around your team", freelancerClass: "" },
+  { feature: "Razorpay and UPI", us: "✓", usClass: "check", agency: "✓", agencyClass: "check", freelancer: "✓", freelancerClass: "check" },
+  { feature: "Custom features", us: "Through apps", usClass: "", agency: "Through plugins", agencyClass: "", freelancer: "Anything you need", freelancerClass: "check" },
+  { feature: "Typical build time", us: "3 to 5 weeks", usClass: "", agency: "4 to 7 weeks", agencyClass: "", freelancer: "10 to 14 weeks", freelancerClass: "" },
+];
+
+const pricingTiers: PricingTier[] = [
+  {
+    name: "Starter Store",
+    desc: "For shops taking their first orders online",
+    price: "₹50,000",
+    priceSuffix: "one time",
+    note: "Best for: Up to 100 products, launch in 3 to 4 weeks",
+    features: ["Up to 100 products", "Custom homepage design", "Razorpay, UPI and COD", "Ahmedabad delivery zones", "GST invoices", "WhatsApp order updates", "30 days support"],
+    btnLabel: "Get a Quote",
+    btnClass: "btn-secondary",
+  },
+  {
+    name: "Business Store",
+    desc: "For growing brands and wholesalers",
+    price: "₹1,25,000",
+    priceSuffix: "one time",
+    note: "Best for: 100 to 5,000 products, launch in 5 to 7 weeks",
+    features: ["Unlimited products", "Custom store design", "All payment methods and EMI", "Shiprocket or Delhivery", "Stock management", "Coupons and offers", "Google Shopping setup", "45 days support"],
+    btnLabel: "Get a Quote",
+    btnClass: "btn-primary",
+    featured: true,
+  },
+  {
+    name: "Custom Store",
+    desc: "For marketplaces and B2B portals",
+    price: "₹3,00,000",
+    priceSuffix: "and above",
+    note: "Best for: Multi vendor, dealer portals, launch in 10 to 14 weeks",
+    features: ["Multi vendor marketplace", "Dealer and retail price lists", "ERP or Tally integration", "Custom product builder", "Subscriptions", "Dedicated hosting", "Priority support"],
+    btnLabel: "Talk to Us",
+    btnClass: "btn-secondary",
+  },
+];
+
+const portfolioCards: PortfolioCard[] = [
+  {
+    thumbBg: "linear-gradient(135deg,#0c1a2e,#065f46)",
+    thumbSvg: `<svg viewBox="0 0 200 120" fill="none"><rect x="20" y="30" width="160" height="60" rx="8" fill="rgba(16,185,129,.06)" stroke="rgba(16,185,129,.25)"/><text x="100" y="66" text-anchor="middle" font-size="16" fill="rgba(52,211,153,.95)" font-family="sans-serif" font-weight="700">1,200+ orders/mo</text><rect x="20" y="100" width="160" height="1" fill="rgba(255,255,255,.12)"/></svg>`,
+    tag: "Grocery · WooCommerce",
+    title: "FreshBasket, Ahmedabad",
+    desc: "A grocery store with Ahmedabad delivery slots, Razorpay and WhatsApp order updates, built in 10 weeks. It reached 1,200+ orders a month and ₹8 lakh in monthly revenue within five months, with a 68% repeat rate.",
+  },
+  {
+    thumbBg: "linear-gradient(135deg,#1a1a2e,#92400e)",
+    thumbSvg: `<svg viewBox="0 0 200 120" fill="none"><rect x="20" y="30" width="160" height="60" rx="8" fill="rgba(245,158,11,.06)" stroke="rgba(245,158,11,.25)"/><text x="100" y="66" text-anchor="middle" font-size="16" fill="rgba(252,211,77,.95)" font-family="sans-serif" font-weight="700">₹15L a month</text><rect x="20" y="100" width="160" height="1" fill="rgba(255,255,255,.12)"/></svg>`,
+    tag: "Jewellery · Shopify",
+    title: "Gujarat Gems, Surat",
+    desc: "A custom Shopify store for a jewellery brand with high value orders, EMI and Google Shopping, built in 8 weeks. Online revenue reached ₹15 lakh a month by month four, 38% of traffic from Google Shopping.",
+  },
+  {
+    thumbBg: "linear-gradient(135deg,#0f172a,#1e40af)",
+    thumbSvg: `<svg viewBox="0 0 200 120" fill="none"><rect x="20" y="30" width="160" height="60" rx="8" fill="rgba(59,130,246,.06)" stroke="rgba(59,130,246,.25)"/><text x="100" y="66" text-anchor="middle" font-size="16" fill="rgba(96,165,250,.95)" font-family="sans-serif" font-weight="700">3x sales</text><rect x="20" y="100" width="160" height="1" fill="rgba(255,255,255,.12)"/></svg>`,
+    tag: "Textiles · Shopify",
+    title: "Textile Brand, Ahmedabad",
+    desc: "A Shopify store with 2,000+ products, Razorpay, Shiprocket and GST invoices for a family textile business. Sales tripled within six months of launch.",
+  },
+];
+
+const testimonials: Testimonial[] = [
+  {
+    text: "We were taking grocery orders on WhatsApp and writing them in a register. Now customers order and pay on the site, and the delivery list prints itself every morning.",
+    initials: "RS",
+    name: "Rakesh Shah",
+    role: "FreshBasket, Ahmedabad",
+  },
+  {
+    text: "They told us honestly that Shopify suited us better than a custom build and saved us a lot of money. The store was live in the week they promised.",
+    initials: "HM",
+    name: "Hetal Mehta",
+    role: "Handicrafts Brand, Bodakdev, Ahmedabad",
+  },
+  {
+    text: "Our dealers and retail buyers see different prices from the same store, and the GST invoices go straight to our CA. That alone saves us two days a month.",
+    initials: "JP",
+    name: "Jignesh Panchal",
+    role: "Textile Wholesaler, Kalupur, Ahmedabad",
+  },
+];
+
+const faqItems: FaqItem[] = [
+  { q: "How much does an ecommerce website cost in Ahmedabad?", a: "Our online stores start at ₹50,000 for a Starter store with up to 100 products, ₹1,25,000 for a Business store with unlimited products and full shipping setup, and ₹3,00,000 and above for marketplaces or B2B portals. Platform fees, the payment gateway's per order charge and hosting are paid separately." },
+  { q: "Should I choose Shopify or WooCommerce?", a: "Shopify suits most product brands that want a quick launch and an easy dashboard, at a monthly cost of around ₹2,000 and up. WooCommerce suits businesses already on WordPress or those that want lower monthly fees and more control. We recommend one in writing after looking at your products and team." },
+  { q: "How long does it take to build an online store?", a: "A Starter store takes 3 to 4 weeks, a Business store 5 to 7 weeks, and a custom marketplace or B2B portal 10 to 14 weeks. Having product photos, prices and descriptions ready is the biggest thing that speeds up launch." },
+  { q: "Do you set up Razorpay, shipping and GST?", a: "Yes. Every store includes Razorpay or another Indian gateway with UPI, cards and COD, shipping rules with local Ahmedabad delivery and Shiprocket or Delhivery for the rest of India, and GST compliant invoices on every order." },
+  { q: "Can you move my existing store to a new platform?", a: "Yes. We move products, customers and order history from WooCommerce, Shopify, Wix or Magento, and set up redirects so your Google rankings carry over to the new store." },
+  { q: "Can we meet at your office in Ahmedabad?", a: "Yes. Our office is at B-18, Sainik Society, Near Urmijeevan Society, Vinzol Road, Vatva, Ahmedabad 382445, open Monday to Saturday, 9 AM to 7 PM. We can also visit your shop or godown, or meet on a video call." },
+];
+
+const relatedServices: RelatedService[] = [
+  { href: "/services/ecommerce/", title: "Ecommerce Development Services", desc: "Our full ecommerce service for brands across India and abroad, including marketplaces and B2B stores." },
+  { href: "/services/shopify/", title: "Shopify Development", desc: "Custom Shopify themes, apps and store migrations, from ₹35,000." },
+  { href: "/blog/razorpay-shopify-setup-guide/", title: "Razorpay on Shopify: Setup Guide", desc: "A step by step guide to accepting UPI, cards and COD on a Shopify store in India." },
+  { href: "/blog/shopify-vs-woocommerce-2025/", title: "Shopify vs WooCommerce", desc: "A longer comparison of the two platforms for Indian businesses, with real costs." },
+  { href: "/services/website-maintenance/", title: "Store Maintenance Plans", desc: "Backups, updates, security and product edits after launch, from ₹8,000 a month." },
+  { href: "/locations/ahmedabad/", title: "Digital Marketing in Ahmedabad", desc: "Websites, SEO and ads for businesses across SG Highway, Satellite, CG Road, Vatva and more." },
+];
+
+const schemaJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Ecommerce Website Development in Ahmedabad",
+      "serviceType": "Ecommerce website development",
+      "url": canonical,
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "DC technolabs",
+        "telephone": "+919662608986",
+        "url": "https://dctechnolabs.in/",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "B-18, Sainik Society, Near Urmijeevan Society, Vinzol Road, Vatva",
+          "addressLocality": "Ahmedabad",
+          "addressRegion": "Gujarat",
+          "postalCode": "382445",
+          "addressCountry": "IN"
+        }
+      },
+      "areaServed": { "@type": "City", "name": "Ahmedabad" },
+      "description": "Online stores for Ahmedabad businesses on Shopify, WooCommerce or custom code, with Razorpay, shipping and GST invoicing set up.",
+      "offers": { "@type": "Offer", "priceCurrency": "INR", "price": "50000" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": faqItems.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a }
+      }))
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dctechnolabs.in/" },
+        { "@type": "ListItem", "position": 2, "name": "Locations", "item": "https://dctechnolabs.in/locations/" },
+        { "@type": "ListItem", "position": 3, "name": "Ahmedabad", "item": "https://dctechnolabs.in/locations/ahmedabad/" },
+        { "@type": "ListItem", "position": 4, "name": "Ecommerce Website Development", "item": canonical }
+      ]
+    }
+  ]
+});
+---
+
+<ServicePageLayout
+  title="Ecommerce Website Development Company in Ahmedabad | DC technolabs"
+  description="Online stores built in Ahmedabad on Shopify, WooCommerce or custom code. Payment, shipping and GST ready. See store examples and prices."
+  canonical={canonical}
+  schemaJson={schemaJson}
+  breadcrumbs={[
+    { label: "Home", href: "/" },
+    { label: "Locations", href: "/locations/" },
+    { label: "Ahmedabad", href: "/locations/ahmedabad/" },
+    { label: "Ecommerce Website Development" },
+  ]}
+
+  badge="🛒 Online Stores, Ahmedabad"
+  heroH1="Ecommerce Website Development"
+  heroHighlight="in Ahmedabad"
+  heroDesc="Online stores for Ahmedabad shops, brands and wholesalers on Shopify, WooCommerce or custom code. Razorpay, local delivery, pan India shipping and GST invoices set up before launch. Stores from ₹50,000, with an office in Vatva."
+  heroStats={[
+    { value: "₹50,000", label: "Stores From" },
+    { value: "3 to 7", label: "Weeks To Launch" },
+    { value: "45 days", label: "Launch Support" },
+  ]}
+  formTitle="Get a Free Store Quote"
+  formSub="Tell us what you sell and we will send a platform recommendation and written quote within one working day."
+  formTypeLabel="What do you need?"
+  formTypeOptions={["New Shopify store", "New WooCommerce store", "Move my existing store", "Wholesale or B2B store", "Marketplace", "Not sure yet"]}
+
+  s2Label="Built for Indian Shoppers"
+  s2Title="What Your Ahmedabad Store Comes With"
+  s2Subtitle="Payments, delivery and invoices that match how people in Gujarat actually buy."
+
+  s3Label="Sound Familiar?"
+  s3Title="Why Ahmedabad Sellers Call Us"
+  s3Subtitle="From Relief Road shops to Kalupur wholesalers, these are the problems we hear most."
+
+  s4Label="Timeline"
+  s4Title="From First Call to First Order"
+  s4Subtitle="A clear week by week plan, with approval before each payment."
+
+  s5Label="Setup Included"
+  s5Title="Razorpay, Shipping and GST Setup"
+  s5Subtitle="The parts most freelancers skip, done and tested before your store goes live."
+
+  s6Label="Platform Choice"
+  s6Title="Shopify vs WooCommerce vs Custom"
+  s6Subtitle="A quick way to see which platform fits your products and budget."
+  comparisonHeaders={["", "Shopify", "WooCommerce", "Custom Build"]}
+  comparisonStartingLabel="Store build with us"
+  comparisonStartingUs="From ₹35,000"
+  comparisonStartingAgency="From ₹50,000"
+  comparisonStartingFreelancer="From ₹3,00,000"
+
+  s7Label="Prices"
+  s7Title="Online Store Prices in Ahmedabad"
+  s7Subtitle="Three packages with the price, products and timeline written down before you commit."
+
+  s8Label="Store Results"
+  s8Title="Online Stores We Have Built"
+  s8Subtitle="Two Gujarat stores from our portfolio, plus an Ahmedabad textile brand, with the numbers they reached."
+
+  s9Title="What Ahmedabad Store Owners Say"
+
+  s10Title="Ecommerce Websites in Ahmedabad: Common Questions"
+
+  s11Label="Keep Reading"
+  s11Title="More for Your Online Store"
+  s11Subtitle="Platform guides, payment setup and support after launch."
+
+  featureCards={featureCards}
+  problemCards={problemCards}
+  processSteps={processSteps}
+  deliverables={deliverables}
+  comparisonRows={comparisonRows}
+  pricingTiers={pricingTiers}
+  portfolioCards={portfolioCards}
+  testimonials={testimonials}
+  faqItems={faqItems}
+  relatedServices={relatedServices}
+  locationLinksLabel="Pricing guide:"
+  locationLinks={[
+    { label: "Ecommerce Website Cost in India (2026)", href: "/blog/ecommerce-website-cost-india/" },
+  ]}
+
+  ctaTitle="Ready to Start Selling Online?"
+  ctaSubtitle="Get a free store quote. We will recommend a platform, list what is included and give you a fixed price and launch date, with no pressure to commit."
+  ctaAccentLabel="Get a Free Store Quote"
+  ctaAccentHref="#hero-form"
+/>

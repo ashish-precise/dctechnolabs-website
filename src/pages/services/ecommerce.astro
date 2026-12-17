@@ -6,56 +6,6 @@ import type {
   FaqItem, RelatedService
 } from '../../layouts/ServicePageLayout.astro';
 
-const schemaJson = JSON.stringify({
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Service",
-      "name": "E-commerce Development Services in Ahmedabad",
-      "provider": { "@type": "LocalBusiness", "name": "DC technolabs", "url": "https://dctechnolabs.in/" },
-      "areaServed": [
-        { "@type": "City", "name": "Ahmedabad" },
-        { "@type": "City", "name": "Gandhinagar" },
-        { "@type": "City", "name": "Surat" },
-        { "@type": "City", "name": "Vadodara" }
-      ],
-      "url": "https://dctechnolabs.in/services/ecommerce/",
-      "description": "E-commerce development in Ahmedabad. Shopify, WooCommerce and custom stores with Razorpay integration. 100+ stores built with an average 40% sales lift.",
-      "offers": { "@type": "Offer", "priceCurrency": "INR", "price": "50000" }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Which is the best e-commerce development company in Ahmedabad?",
-          "acceptedAnswer": { "@type": "Answer", "text": "DC technolabs has built 100+ online stores for Ahmedabad businesses on Shopify, WooCommerce, and custom platforms. Our stores average a 40% sales lift post-launch through conversion-optimised design and seamless Razorpay integration." }
-        },
-        {
-          "@type": "Question",
-          "name": "How much does an e-commerce website cost in Ahmedabad?",
-          "acceptedAnswer": { "@type": "Answer", "text": "E-commerce websites in Ahmedabad start at Rs 50,000 for a basic Shopify or WooCommerce store and go up to Rs 2,00,000+ for a custom multi-vendor marketplace. We provide a fixed-price quote after a free consultation." }
-        },
-        {
-          "@type": "Question",
-          "name": "Should I use Shopify or WooCommerce for my Ahmedabad business?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Shopify is better for straightforward product stores — faster to launch and easier to manage. WooCommerce is better if you need tight WordPress integration or want to avoid Shopify transaction fees. We recommend the right fit after understanding your catalog." }
-        },
-        {
-          "@type": "Question",
-          "name": "How long does it take to build an e-commerce website in Ahmedabad?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Starter stores take 3 to 4 weeks. Business stores take 5 to 7 weeks. Marketplace projects take 10 to 14 weeks. Timeline depends on catalog size, custom features, and how quickly product content is provided." }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you integrate Razorpay and Indian payment gateways with e-commerce stores?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. We integrate Razorpay, Paytm, PhonePe, BillDesk, CCAvenue, and Cashfree. We also set up UPI QR codes, EMI options, and COD with automated reconciliation for Indian businesses." }
-        }
-      ]
-    }
-  ]
-});
-
 const featureCards: FeatureCard[] = [
   {
     iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
@@ -205,15 +155,15 @@ const testimonials: Testimonial[] = [
 ];
 
 const faqItems: FaqItem[] = [
-  { q: "Which is the best e-commerce development company in Ahmedabad?", a: "DC technolabs has built 100+ online stores for Ahmedabad businesses on Shopify, WooCommerce, and custom platforms. Our stores average a 40% sales lift post-launch through conversion-optimised design and seamless Razorpay integration." },
-  { q: "How much does an e-commerce website cost in Ahmedabad?", a: "E-commerce websites in Ahmedabad start at Rs 50,000 for a basic Shopify or WooCommerce store and go up to Rs 2,00,000+ for a custom multi-vendor marketplace. We provide a fixed-price quote after a free consultation." },
+  { q: "Do you build ecommerce websites for businesses outside Gujarat?", a: "Yes. We have launched 100+ online stores for brands across India and abroad on Shopify, WooCommerce and custom platforms, and the whole project runs remotely over video calls and WhatsApp. Our stores average a 40% sales lift after launch." },
+  { q: "How much does an ecommerce website cost?", a: "Our stores start at ₹50,000 for a Starter store, ₹1,25,000 for a Business store with unlimited products, and ₹3,00,000 and above for a multi vendor marketplace or B2B portal. You get a fixed price quote after a free consultation." },
   { q: "Should I use Shopify or WooCommerce?", a: "Shopify is better for straightforward product stores, faster to launch, easier to manage, and hosted. WooCommerce is better if you need tight WordPress integration, more customization, or want to avoid Shopify's transaction fees. We'll recommend the right fit after understanding your catalog and technical requirements." },
   { q: "Can you migrate my existing store?", a: "Yes. We migrate stores from Wix, Squarespace, Magento, or any other platform, including all products, customer data, order history, and SEO redirects, with zero data loss." },
   { q: "Do you integrate with Indian payment gateways?", a: "Yes. Razorpay, Paytm, PhonePe, BillDesk, CCAvenue, Cashfree, we've integrated them all. We also set up EMI options, UPI QR codes, and COD with automated reconciliation." },
   { q: "Can you connect my store to Amazon / Flipkart?", a: "Yes. We integrate your store inventory with Amazon Seller Central and Flipkart Seller Hub so stock syncs automatically and you don't oversell across channels." },
   { q: "How do you handle GST compliance?", a: "All our stores generate GST-compliant invoices automatically on every order, with correct CGST/SGST/IGST split based on shipping destination. We also integrate with Tally or Zoho Books on request." },
   { q: "Can you build a B2B store with custom pricing?", a: "Yes. Customer-specific pricing, bulk discount tiers, credit terms, purchase order workflows, and GST invoice generation for business buyers, all supported." },
-  { q: "How long does an e-commerce build take?", a: "Starter stores: 3–4 weeks. Business stores: 5–7 weeks. Marketplace projects: 10–14 weeks. Timeline depends on catalog size, custom features, and how quickly you provide product content." },
+  { q: "How long does an e-commerce build take?", a: "Starter stores take 3 to 4 weeks, Business stores 5 to 7 weeks, and marketplace projects 10 to 14 weeks. Timeline depends on catalog size, custom features, and how quickly you provide product content." },
   { q: "Do you provide ongoing store management?", a: "Yes. We offer monthly maintenance plans that include product uploads, banner updates, new feature development, and performance monitoring. Many clients use us as their ongoing e-commerce tech team." },
 ];
 
@@ -222,18 +172,46 @@ const relatedServices: RelatedService[] = [
   { href: "/services/seo/", title: "SEO Services", desc: "Rank your product pages organically for high-intent search queries. Long-term free traffic. Starting ₹30,000/month." },
   { href: "/services/shopify/", title: "Shopify Development", desc: "Expert Shopify customization, custom themes, app development, and complex integrations. Starting ₹35,000." },
 ];
+
+const schemaJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Ecommerce Website Development Services",
+      "serviceType": "Ecommerce website development",
+      "provider": { "@type": "LocalBusiness", "name": "DC technolabs", "url": "https://dctechnolabs.in/" },
+      "areaServed": [
+        { "@type": "Country", "name": "India" },
+        { "@type": "State", "name": "Gujarat" },
+        { "@type": "City", "name": "Ahmedabad" }
+      ],
+      "url": "https://dctechnolabs.in/services/ecommerce/",
+      "description": "Ecommerce website development on Shopify, WooCommerce and custom platforms for brands across India and abroad, with payment gateway, shipping and GST setup.",
+      "offers": { "@type": "Offer", "priceCurrency": "INR", "price": "50000" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": faqItems.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a }
+      }))
+    }
+  ]
+});
 ---
 
 <ServicePageLayout
-  title="Ecommerce Website Development in Ahmedabad | Shopify & WooCommerce | DC technolabs"
-  description="E-commerce development in Ahmedabad. Shopify, WooCommerce & custom stores with Razorpay. 100+ stores built, 40% avg sales lift. Free quote in 24 hours."
+  title="Ecommerce Website Development Services | Shopify & WooCommerce | DC technolabs"
+  description="Ecommerce website development on Shopify, WooCommerce or custom code for brands across India and abroad. Payments, shipping and GST built in. Free quote."
   canonical="https://dctechnolabs.in/services/ecommerce/"
   schemaJson={schemaJson}
 
   badge="🛒 E-commerce Development"
   heroH1="E-commerce Stores That"
   heroHighlight="Turn Browsers Into Buyers"
-  heroDesc="Custom Shopify, WooCommerce, and marketplace development for Ahmedabad businesses. Payment gateways, shipping integrations, GST compliance, all built in. 100+ stores launched. Average 40% sales lift. Starting ₹50,000."
+  heroDesc="Custom Shopify, WooCommerce, and marketplace development for brands across India and abroad. Payment gateways, shipping integrations, GST compliance, all built in. 100+ stores launched. Average 40% sales lift. Starting ₹50,000."
   heroStats={[
     { value: "100+", label: "Stores Launched" },
     { value: "40%", label: "Avg Sales Lift" },
@@ -251,7 +229,7 @@ const relatedServices: RelatedService[] = [
   s3Subtitle="If any of these sound like your store right now, we can help."
 
   s4Title="Our E-commerce Build Process"
-  s4Subtitle="From product catalog to live store in 3–7 weeks."
+  s4Subtitle="From product catalog to live store in 3 to 7 weeks."
 
   s5Title="What We Deliver With Every Store"
   s5Subtitle="Everything included, no à la carte surprises."
@@ -274,7 +252,7 @@ const relatedServices: RelatedService[] = [
 
   comparisonStartingUs="₹50,000"
   comparisonStartingAgency="₹1,50,000+"
-  comparisonStartingFreelancer="₹20–40K"
+  comparisonStartingFreelancer="₹20,000 to ₹40,000"
 
   featureCards={featureCards}
   problemCards={problemCards}
@@ -286,6 +264,9 @@ const relatedServices: RelatedService[] = [
   testimonials={testimonials}
   faqItems={faqItems}
   relatedServices={relatedServices}
+  locationLinks={[
+    { label: "Ecommerce Website Development in Ahmedabad", href: "/locations/ahmedabad/ecommerce-website-development/" },
+  ]}
 
   ctaTitle="Ready to Launch Your Online Store?"
   ctaSubtitle="Get a free e-commerce consultation. We'll scope your store, recommend the right platform, and give you a fixed-price quote, no obligation."

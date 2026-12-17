@@ -6,16 +6,6 @@ import type {
   FaqItem, RelatedService
 } from '../../layouts/ServicePageLayout.astro';
 
-const schemaJson = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "Website Maintenance Services",
-  "provider": { "@type": "LocalBusiness", "name": "DC technolabs", "telephone": "+919662608986" },
-  "areaServed": { "@type": "City", "name": "Ahmedabad" },
-  "description": "Monthly website maintenance plans in Ahmedabad. Security monitoring, daily backups, speed optimization, content updates, and 24-hour support.",
-  "offers": { "@type": "Offer", "priceCurrency": "INR", "price": "8000" }
-});
-
 const featureCards: FeatureCard[] = [
   {
     iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
@@ -43,9 +33,9 @@ const featureCards: FeatureCard[] = [
     desc: "24x7 uptime monitoring with instant alerts. If your site goes down, we know before you do and we start fixing it immediately, day or night."
   },
   {
-    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>`,
-    title: "Monthly Health Reports",
-    desc: "A plain-English report every month showing uptime percentage, security scans completed, speed scores, updates applied, and any issues that were resolved."
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
+    title: "Remote Support for Any City",
+    desc: "No office visit needed. Clients in Vadodara, Surat, Gandhinagar and across India raise a ticket or message us on WhatsApp, and we fix it remotely with screen share when needed."
   },
 ];
 
@@ -62,7 +52,7 @@ const processSteps: ProcessStep[] = [
   { title: "Website Audit", desc: "We audit your site's current state: security vulnerabilities, speed scores, backup status, plugin versions, and any existing issues that need fixing before we start maintaining." },
   { title: "Onboarding and Fixes", desc: "We fix critical issues from the audit and set up monitoring tools, backup systems, and our maintenance workflow tailored to your specific site and CMS." },
   { title: "Monthly Maintenance", desc: "Scheduled monthly work: updates applied, backups verified, speed reviewed, content changes from your request queue handled, and health report delivered." },
-  { title: "Support On Demand", desc: "Outside of scheduled work, raise a ticket for urgent issues and get a response within your plan's SLA window. Priority plans get 4-hour emergency response." },
+  { title: "Remote Support On Demand", desc: "Outside of scheduled work, raise a ticket or send a WhatsApp message and get a response within your plan's support window. Everything is done remotely, so it works the same whether you are in Ahmedabad, Vadodara or another city. Priority plans get 4-hour emergency response." },
 ];
 
 const deliverables: Deliverable[] = [
@@ -171,9 +161,38 @@ const faqItems: FaqItem[] = [
   { q: "Do you support Shopify websites?", a: "Yes. Shopify needs different maintenance than WordPress but we handle theme updates, app management, speed optimization, content updates, and uptime monitoring." },
   { q: "What CMS platforms do you support?", a: "WordPress, Shopify, Wix, Webflow, and custom-coded sites. If your platform is not listed, contact us and we will assess it. Most platforms can be maintained." },
   { q: "How quickly do you respond to urgent issues?", a: "Basic plan: 48 hours. Standard plan: 24 hours. Priority plan: 4 hours. For a site that is completely down, we respond immediately on all plans regardless of the SLA." },
+  { q: "Do you offer an AMC (annual maintenance contract) or support package?", a: "Yes. Every plan can be taken as a month to month support package or as an annual maintenance contract (AMC) if you prefer one agreement and a fixed monthly price for 12 months. Plans start at ₹8,000/month for Basic, ₹15,000/month for Standard and ₹25,000/month for Priority." },
+  { q: "Can you maintain my website remotely if I am in Vadodara or another city?", a: "Yes. All maintenance is done remotely, so you do not need to be in Ahmedabad. We support businesses in Vadodara (Baroda), Surat, Gandhinagar and other cities through tickets, WhatsApp and screen sharing. Response times are the same for every location." },
   { q: "Can I cancel anytime?", a: "Yes. Month-to-month with 30 days notice. No long-term contracts, no cancellation fees. We earn your business every month with good work." },
   { q: "Is there a setup fee?", a: "There is a one-time onboarding fee of ₹3,000 that covers the initial audit, backup system setup, monitoring configuration, and documentation of your site." },
 ];
+
+const schemaJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Website Maintenance and AMC Support Packages",
+      "provider": { "@type": "LocalBusiness", "name": "DC technolabs", "telephone": "+919662608986" },
+      "areaServed": [
+        { "@type": "City", "name": "Ahmedabad" },
+        { "@type": "City", "name": "Vadodara" },
+        { "@type": "City", "name": "Surat" },
+        { "@type": "City", "name": "Gandhinagar" }
+      ],
+      "description": "Website maintenance plans and AMC support packages in Ahmedabad, with remote support for Vadodara and other cities. Security monitoring, daily backups, speed optimization, content updates, and 24-hour support.",
+      "offers": { "@type": "Offer", "priceCurrency": "INR", "price": "8000" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": faqItems.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a }
+      }))
+    }
+  ]
+});
 
 const relatedServices: RelatedService[] = [
   { href: "/services/web-design/", title: "Website Redesign", desc: "If your site needs more than maintenance, we can redesign it from scratch. Starting ₹25,000." },
@@ -183,15 +202,15 @@ const relatedServices: RelatedService[] = [
 ---
 
 <ServicePageLayout
-  title="Website Maintenance Services in Ahmedabad | Monthly Support Plans | DC technolabs"
-  description="Website maintenance in Ahmedabad. Security updates, backups, speed optimisation & content updates. 24-hour support included. Starting Rs. 8,000/month. Free site audit."
+  title="Website Maintenance and AMC Support Packages in Ahmedabad | DC technolabs"
+  description="Website maintenance and AMC support packages in Ahmedabad. Plans from Rs. 8,000/month with backups, security, updates and remote support."
   canonical="https://dctechnolabs.in/services/website-maintenance/"
   schemaJson={schemaJson}
 
   badge="🔧 Website Maintenance"
   heroH1="Your Website, Always Running."
   heroHighlight="Fast, Secure, and Updated Every Single Month."
-  heroDesc="Monthly website maintenance plans for Ahmedabad businesses. Security monitoring, plugin updates, speed optimization, backups, and content changes handled by the same team that built your site. Starting ₹8,000/month."
+  heroDesc="Monthly website maintenance plans and AMC support packages for Ahmedabad businesses, with remote support for Vadodara and other cities. Security monitoring, plugin updates, speed optimization, backups, and content changes handled by the same team that built your site. Starting ₹8,000/month."
   heroStats={[
     { value: "24hr", label: "Support Response" },
     { value: "99.9%", label: "Uptime Target" },
@@ -217,8 +236,8 @@ const relatedServices: RelatedService[] = [
   s6Title="How We Compare"
   s6Subtitle="Why Ahmedabad businesses choose a maintenance partner over DIY or freelancers."
 
-  s7Title="Maintenance Plans"
-  s7Subtitle="Simple monthly pricing. Cancel anytime with 30 days notice."
+  s7Title="Website Maintenance Plans and Support Packages"
+  s7Subtitle="Simple monthly pricing for every support package. Month to month with 30 days notice, or an annual maintenance contract (AMC) at the same monthly price."
 
   s8Title="Sites We Maintain"
   s8Subtitle="A look at the results our maintenance clients see over time."
@@ -244,6 +263,7 @@ const relatedServices: RelatedService[] = [
   testimonials={testimonials}
   faqItems={faqItems}
   relatedServices={relatedServices}
+  locationLinks={[{ label: "Website Maintenance in Vadodara", href: "/locations/vadodara/website-maintenance/" }]}
 
   ctaTitle="Ready to Stop Worrying About Your Website?"
   ctaSubtitle="Get a free website health check. We will review your security, speed, and backup status and tell you exactly what needs attention before it becomes a problem."

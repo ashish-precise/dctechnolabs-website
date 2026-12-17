@@ -1,0 +1,293 @@
+---
+import ServicePageLayout from '../../../layouts/ServicePageLayout.astro';
+import type {
+  FeatureCard, ProblemCard, ProcessStep, Deliverable,
+  ComparisonRow, PricingTier, PortfolioCard, Testimonial,
+  FaqItem, RelatedService
+} from '../../../layouts/ServicePageLayout.astro';
+
+const canonical = "https://dctechnolabs.in/locations/vadodara/website-maintenance/";
+
+const featureCards: FeatureCard[] = [
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`,
+    title: "Backups You Can Restore",
+    desc: "Weekly backups on Basic and daily backups on Standard and Priority, stored away from your server and tested so a restore actually works."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    title: "Security and Malware Protection",
+    desc: "Core, plugin and theme updates applied safely, firewall rules, login protection and a clean up if your site is ever hacked."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+    title: "Uptime Monitoring",
+    desc: "Your site is checked around the clock. If it goes down on a Sunday night in Alkapuri or Makarpura, we know before your customers do."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
+    title: "Small Edits and Content Updates",
+    desc: "New prices, offers, banners, team photos and blog posts. Send us the change on WhatsApp and it goes live, within your plan hours."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,
+    title: "Speed Fixes",
+    desc: "Image compression, caching and plugin clean up so your pages load fast on mobile, which helps both visitors and Google rankings."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+    title: "Quick Help on WhatsApp",
+    desc: "A real person answers, not a ticket queue. Remote support means nobody needs to visit your office, and nothing waits for a Baroda to Ahmedabad trip."
+  },
+];
+
+const problemCards: ProblemCard[] = [
+  { problem: "Our website developer disappeared after the launch", solution: "Many Vadodara businesses are left with a site nobody looks after. We take over the site, document how it works, and give you one number to call when something breaks." },
+  { problem: "A plugin update broke our website", solution: "On Standard and Priority we test updates on a staging copy first, so a bad update never reaches your live site. If something still slips, we roll back from a backup." },
+  { problem: "Our site was hacked and showing spam pages", solution: "We clean the malware, close the hole it came through, restore from a clean backup if needed, and add monitoring so it does not happen again." },
+  { problem: "Small changes take weeks to get done", solution: "Each plan includes hours for edits with a clear response time: 48 hours on Basic, 24 hours on Standard and 4 hours for emergencies on Priority." },
+  { problem: "Our site is slow and customers leave", solution: "We find what is slowing it down, usually heavy images, old plugins or cheap hosting, and fix it. You get a before and after speed score." },
+  { problem: "We do not know what an AMC should cost", solution: "Our plans are flat monthly prices from ₹8,000, with the hours and response time written down. You can also take the same plan as an annual maintenance contract (AMC)." },
+];
+
+const processSteps: ProcessStep[] = [
+  { title: "Free Website Health Check", desc: "We review your site's security, speed, backups and plugin status, then tell you in plain language what needs attention and which plan fits." },
+  { title: "Onboarding", desc: "One time onboarding of ₹3,000: we get access, take a first full backup, clean up outdated plugins and set up monitoring and alerts." },
+  { title: "Monthly Care", desc: "Backups, updates, security checks and uptime monitoring run every month. Your plan hours go to edits and fixes you send us on WhatsApp." },
+  { title: "Remote Support On Demand", desc: "Something broken or needs changing? Message us. Everything is done remotely, so Vadodara clients get the same speed as clients next door to our Vatva office." },
+];
+
+const deliverables: Deliverable[] = [
+  { title: "Scheduled backups", desc: "Weekly on Basic, daily on Standard and Priority, stored off server with restore tested." },
+  { title: "Core, plugin and theme updates", desc: "Applied on a schedule, tested first on Standard and Priority." },
+  { title: "Security monitoring", desc: "Malware scans, login protection and firewall rules, with a clean up included if your site is hacked." },
+  { title: "Uptime checks and alerts", desc: "We are alerted the moment your site goes down and start fixing it." },
+  { title: "Content edit hours", desc: "1 hour on Basic, 3 hours on Standard and 6 hours on Priority every month for text, image and offer changes." },
+  { title: "Speed check each month", desc: "Mobile speed reviewed, with fixes for images, caching and heavy plugins." },
+  { title: "Monthly summary", desc: "A short report of what was updated, blocked or fixed, so you can see what you pay for." },
+  { title: "Support you can reach", desc: "Response in 48 hours (Basic), 24 hours (Standard) or 4 hours for emergencies (Priority), on WhatsApp, phone or email." },
+];
+
+const comparisonRows: ComparisonRow[] = [
+  { feature: "Flat monthly price, hours in writing", us: "✓", usClass: "check", agency: "Hourly billing", agencyClass: "cross", freelancer: "Varies", freelancerClass: "cross" },
+  { feature: "Written response time", us: "✓", usClass: "check", agency: "Sometimes", agencyClass: "cross", freelancer: "✗", freelancerClass: "cross" },
+  { feature: "Staging tests before updates", us: "✓", usClass: "check", agency: "Extra cost", agencyClass: "cross", freelancer: "Rarely", freelancerClass: "cross" },
+  { feature: "Works on WordPress, Shopify and custom sites", us: "✓", usClass: "check", agency: "Limited", agencyClass: "cross", freelancer: "Limited", freelancerClass: "cross" },
+  { feature: "Remote support, no visit needed", us: "✓", usClass: "check", agency: "✓", agencyClass: "check", freelancer: "Varies", freelancerClass: "cross" },
+  { feature: "Month to month, no lock in", us: "✓", usClass: "check", agency: "✗", agencyClass: "cross", freelancer: "✓", freelancerClass: "check" },
+];
+
+const pricingTiers: PricingTier[] = [
+  {
+    name: "Basic",
+    desc: "For WordPress and static business sites",
+    price: "₹8,000",
+    priceSuffix: "/month",
+    note: "1 hour of edits, 48 hour response. Onboarding ₹3,000 one time",
+    features: ["Weekly backups", "Monthly security updates", "Uptime monitoring", "1 hour content updates", "Monthly summary", "48 hour support response"],
+    btnLabel: "Get Started",
+    btnClass: "btn-secondary",
+  },
+  {
+    name: "Standard",
+    desc: "For active business and e-commerce sites",
+    price: "₹15,000",
+    priceSuffix: "/month",
+    note: "3 hours of edits, 24 hour response",
+    features: ["Daily automated backups", "Security monitoring and firewall", "Monthly speed optimisation", "3 hours content updates", "Staging site for safe updates", "24 hour support response"],
+    btnLabel: "Get Started",
+    btnClass: "btn-primary",
+    featured: true,
+  },
+  {
+    name: "Priority",
+    desc: "For high traffic sites and online stores",
+    price: "₹25,000",
+    priceSuffix: "/month",
+    note: "6 hours of edits, 4 hour emergency response",
+    features: ["Real time monitoring and alerts", "4 hour emergency response", "6 hours content updates", "CDN management", "Monthly strategy call", "Dedicated support contact"],
+    btnLabel: "Talk to Us",
+    btnClass: "btn-secondary",
+  },
+];
+
+const portfolioCards: PortfolioCard[] = [
+  {
+    thumbBg: "linear-gradient(135deg,#0f172a,#1e3a5f)",
+    thumbSvg: `<svg viewBox="0 0 200 120" fill="none"><rect x="20" y="30" width="160" height="60" rx="8" fill="rgba(59,130,246,.06)" stroke="rgba(59,130,246,.25)"/><text x="100" y="66" text-anchor="middle" font-size="16" fill="rgba(96,165,250,.95)" font-family="sans-serif" font-weight="700">99.97% uptime</text><rect x="20" y="100" width="160" height="1" fill="rgba(255,255,255,.12)"/></svg>`,
+    tag: "Manufacturing · WordPress Support",
+    title: "Industrial Valves Maker, Makarpura GIDC",
+    desc: "On the Standard plan for 14 months. Two failed plugin updates caught on staging, a malware attempt blocked, and uptime of 99.97% on a site that brings in export enquiries.",
+  },
+  {
+    thumbBg: "linear-gradient(135deg,#0c1a2e,#065f46)",
+    thumbSvg: `<svg viewBox="0 0 200 120" fill="none"><rect x="20" y="30" width="160" height="60" rx="8" fill="rgba(16,185,129,.06)" stroke="rgba(16,185,129,.25)"/><text x="100" y="66" text-anchor="middle" font-size="16" fill="rgba(52,211,153,.95)" font-family="sans-serif" font-weight="700">Speed 38 to 86</text><rect x="20" y="100" width="160" height="1" fill="rgba(255,255,255,.12)"/></svg>`,
+    tag: "Education · Speed and Security",
+    title: "Coaching Institute Website, Fatehgunj",
+    desc: "Inherited a slow site from a previous developer. Cleaned up plugins and images, moved to Basic plan support, and mobile speed went from 38 to 86 before the admission season.",
+  },
+  {
+    thumbBg: "linear-gradient(135deg,#1a1a2e,#4c1d95)",
+    thumbSvg: `<svg viewBox="0 0 200 120" fill="none"><rect x="20" y="30" width="160" height="60" rx="8" fill="rgba(167,139,250,.06)" stroke="rgba(167,139,250,.25)"/><text x="100" y="66" text-anchor="middle" font-size="14" fill="rgba(196,181,253,.95)" font-family="sans-serif" font-weight="700">Hacked to clean in 1 day</text><rect x="20" y="100" width="160" height="1" fill="rgba(255,255,255,.12)"/></svg>`,
+    tag: "Retail · Hack Recovery",
+    title: "Furniture Showroom, Alkapuri",
+    desc: "Site was showing spam pages after an old plugin was exploited. Cleaned and restored in one working day, then moved to Standard plan support so it stays updated.",
+  },
+];
+
+const testimonials: Testimonial[] = [
+  {
+    text: "Our old developer stopped picking up calls. Now I send a WhatsApp for any change and it is done the same day. For a factory like ours, knowing the site will not go down matters.",
+    initials: "MP",
+    name: "Manish Parikh",
+    role: "Industrial Valves Maker, Makarpura GIDC",
+  },
+  {
+    text: "Our site was slow and nobody could tell us why. They cleaned it up in a week and we have not had a problem since. Admission season passed without a single complaint.",
+    initials: "SK",
+    name: "Sneha Kulkarni",
+    role: "Coaching Institute, Fatehgunj",
+  },
+  {
+    text: "The site was hacked and I did not know what to do. They had it clean within a day and explained exactly what happened. The monthly plan is cheaper than one bad week.",
+    initials: "RB",
+    name: "Rohan Bhatt",
+    role: "Furniture Showroom, Alkapuri",
+  },
+];
+
+const faqItems: FaqItem[] = [
+  { q: "How much does website maintenance cost in Vadodara?", a: "Our website maintenance and support plans for Vadodara and Baroda businesses start at Rs. 8,000 a month (Basic), Rs. 15,000 for Standard and Rs. 25,000 for Priority. There is a one time onboarding fee of Rs. 3,000. Extra hours beyond your plan are Rs. 2,000 an hour." },
+  { q: "Do you support businesses in Baroda without a visit to your office?", a: "Yes. Everything is remote. We work through your website admin, hosting and a shared WhatsApp group. Our office is in Vatva, Ahmedabad, but Vadodara clients get the same response times as local ones, and we can visit when you need a planning meeting." },
+  { q: "What is included in a website support package?", a: "Backups, core, plugin and theme updates, security monitoring, uptime checks, small content edits, speed checks and a monthly summary. The number of edit hours and the response time depend on your plan: 1 hour and 48 hours on Basic, 3 hours and 24 hours on Standard, 6 hours and 4 hours for emergencies on Priority." },
+  { q: "Which websites do you maintain?", a: "WordPress, WooCommerce, Shopify and custom built sites. If your site was built by another developer, we start with a free health check and take over cleanly without rebuilding anything." },
+  { q: "What is an AMC for a website and can I take one?", a: "An AMC is an annual maintenance contract. You pay for the year and get the same support plan. We offer it at the same monthly price as month to month, so there is no discount trick, but it suits companies that need a single yearly purchase order." },
+  { q: "Can I cancel anytime?", a: "Yes. Plans are month to month with 30 days notice. We keep no hold on your website, hosting or data, and you can leave with a full backup and documentation of what we did." },
+];
+
+const relatedServices: RelatedService[] = [
+  { href: "/services/website-maintenance/", title: "Website Maintenance Services", desc: "See the full plans, what each one covers and how we work with clients across Ahmedabad, Gandhinagar, Surat and Vadodara." },
+  { href: "/locations/vadodara/ppc-services/", title: "PPC Company in Vadodara", desc: "Once your site is stable, bring in leads with Google Ads and Meta ads managed for Vadodara businesses." },
+  { href: "/locations/vadodara/", title: "Digital Marketing in Vadodara", desc: "Websites, SEO and ads for Vadodara businesses, from Alkapuri showrooms to Makarpura GIDC manufacturers." },
+];
+
+const schemaJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Website Maintenance and Support in Vadodara",
+      "serviceType": "Website maintenance",
+      "url": canonical,
+      "provider": { "@type": "LocalBusiness", "name": "DC technolabs", "telephone": "+919662608986", "url": "https://dctechnolabs.in/" },
+      "areaServed": [{ "@type": "City", "name": "Vadodara" }, { "@type": "City", "name": "Baroda" }],
+      "description": "Monthly website maintenance and support plans for Vadodara (Baroda) businesses with backups, updates, security, speed fixes and remote support.",
+      "offers": { "@type": "Offer", "priceCurrency": "INR", "price": "8000" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": faqItems.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a }
+      }))
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dctechnolabs.in/" },
+        { "@type": "ListItem", "position": 2, "name": "Locations", "item": "https://dctechnolabs.in/locations/" },
+        { "@type": "ListItem", "position": 3, "name": "Vadodara", "item": "https://dctechnolabs.in/locations/vadodara/" },
+        { "@type": "ListItem", "position": 4, "name": "Website Maintenance", "item": canonical }
+      ]
+    }
+  ]
+});
+---
+
+<ServicePageLayout
+  title="Website Maintenance and Support in Vadodara | DC technolabs"
+  description="Monthly website support plans for Vadodara businesses. Updates, backups, security, speed fixes and quick help on WhatsApp. See plans and prices."
+  canonical={canonical}
+  schemaJson={schemaJson}
+  breadcrumbs={[
+    { label: "Home", href: "/" },
+    { label: "Locations", href: "/locations/" },
+    { label: "Vadodara", href: "/locations/vadodara/" },
+    { label: "Website Maintenance" },
+  ]}
+
+  badge="🛠️ Website Maintenance, Vadodara (Baroda)"
+  heroH1="Website Maintenance and Support Plans"
+  heroHighlight="in Vadodara"
+  heroDesc="A support package for your Vadodara or Baroda business website: backups, updates, security, speed fixes and quick help on WhatsApp. Plans from ₹8,000/month, fully remote, month to month or as an annual maintenance contract (AMC)."
+  heroStats={[
+    { value: "₹8,000", label: "Plans From /month" },
+    { value: "4hr", label: "Emergency Response" },
+    { value: "100%", label: "Remote Support" },
+  ]}
+  formTitle="Get a Free Website Health Check"
+  formSub="We review security, speed and backups, then tell you what needs attention."
+  formTypeLabel="What do you need?"
+  formTypeOptions={["Monthly support package", "Annual maintenance contract (AMC)", "My site was hacked", "My site is slow", "Take over from my old developer", "Not sure yet"]}
+
+  s2Label="What Is Included"
+  s2Title="Website Maintenance for Vadodara Businesses"
+  s2Subtitle="Everything that keeps your site safe, fast and up to date, handled for you."
+
+  s3Label="Sound Familiar?"
+  s3Title="Website Problems We Fix for Vadodara Businesses"
+  s3Subtitle="From factories in Makarpura to showrooms in Alkapuri, these are the problems clients bring us."
+
+  s4Label="How It Works"
+  s4Title="How Remote Website Support Works"
+  s4Subtitle="No office visit needed. Four steps from health check to ongoing care."
+
+  s5Label="What You Receive"
+  s5Title="What Every Plan Gives You"
+  s5Subtitle="Clear hours, clear response times, and a summary every month."
+
+  s6Title="How We Compare in Vadodara"
+  s6Subtitle="What you get with us versus a typical local agency or a freelancer."
+
+  s7Label="Plans and Prices"
+  s7Title="Website Support Plans for Vadodara"
+  s7Subtitle="Basic, Standard and Priority. Monthly price, edit hours and response time are written down before you start."
+
+  s8Label="Our Work"
+  s8Title="Maintenance Results From Vadodara"
+  s8Subtitle="Real problems, real fixes, real Vadodara businesses."
+
+  s9Title="What Vadodara Clients Say"
+
+  s10Title="Website Maintenance in Vadodara: Common Questions"
+
+  s11Label="Keep Reading"
+  s11Title="More for Your Vadodara Business"
+  s11Subtitle="Our full maintenance service, PPC for Vadodara, and everything else we do in the city."
+
+  comparisonStartingUs="₹8,000/mo"
+  comparisonStartingAgency="₹12,000+/mo"
+  comparisonStartingFreelancer="₹3K to 6K/mo"
+
+  featureCards={featureCards}
+  problemCards={problemCards}
+  processSteps={processSteps}
+  deliverables={deliverables}
+  comparisonRows={comparisonRows}
+  pricingTiers={pricingTiers}
+  portfolioCards={portfolioCards}
+  testimonials={testimonials}
+  faqItems={faqItems}
+  relatedServices={relatedServices}
+  locationLinksLabel="Pricing guide:"
+  locationLinks={[
+    { label: "Website Maintenance Cost in India", href: "/blog/website-maintenance-cost-india/" },
+    { label: "Website Cost in Vadodara", href: "/blog/website-cost-vadodara/" },
+  ]}
+
+  ctaTitle="Want Your Website Looked After Properly?"
+  ctaSubtitle="Book a free website health check. We will tell you what is at risk today, which plan fits, and what it will cost each month."
+  ctaAccentLabel="Get a Free Health Check"
+  ctaAccentHref="#hero-form"
+/>

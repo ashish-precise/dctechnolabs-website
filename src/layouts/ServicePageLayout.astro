@@ -98,6 +98,8 @@ export interface PortfolioCard {
   tag: string;
   title: string;
   desc: string;
+  href?: string;      // optional link to a full case study
+  linkLabel?: string; // link text, defaults to "Read the case study"
 }
 
 export interface Testimonial {
@@ -152,6 +154,9 @@ interface Props {
   comparisonStartingUs: string;
   comparisonStartingAgency: string;
   comparisonStartingFreelancer: string;
+  // Optional column headers and last row label, for tables that compare platforms instead of providers
+  comparisonHeaders?: [string, string, string, string];
+  comparisonStartingLabel?: string;
 
   // Section data
   featureCards: FeatureCard[];
@@ -170,6 +175,13 @@ interface Props {
   ctaSubtitle: string;
   ctaAccentLabel: string;
   ctaAccentHref: string;
+
+  // Optional visible breadcrumb above the hero badge (last item has no href)
+  breadcrumbs?: { label: string; href?: string }[];
+
+  // Optional line of city page links under the related grid, e.g. "PPC in Vadodara"
+  locationLinks?: { label: string; href: string }[];
+  locationLinksLabel?: string;
 }
 
 const {
@@ -187,10 +199,13 @@ const {
   s10Label = "FAQ", s10Title,
   s11Label = "Related Services", s11Title, s11Subtitle = "",
   comparisonStartingUs, comparisonStartingAgency, comparisonStartingFreelancer,
+  comparisonHeaders = ["Feature", "DC technolabs", "Typical Agency", "Freelancer"],
+  comparisonStartingLabel = "Starting price",
   featureCards, problemCards, processSteps, deliverables,
   comparisonRows, pricingTiers, portfolioCards, testimonials,
   faqItems, relatedServices,
   ctaTitle, ctaSubtitle, ctaAccentLabel, ctaAccentHref,
+  breadcrumbs, locationLinks, locationLinksLabel = 'Local pages:',
 } = Astro.props;
 
 // Star SVG helper
@@ -289,6 +304,10 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-display);font-weight:700;line-height:1.
 .svc-hero{padding:120px 0 clamp(3rem,6vw,5rem);background:linear-gradient(170deg,var(--white) 0%,var(--blue-50) 50%,var(--white) 100%);position:relative;overflow:hidden}
 .svc-hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(59,130,246,.06) 0%,transparent 70%);border-radius:50%}
 .svc-hero-grid{display:grid;grid-template-columns:1fr 400px;gap:3.5rem;align-items:center;position:relative;z-index:1}
+.svc-breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.85rem;color:var(--gray-500);margin-bottom:1.25rem}
+.svc-breadcrumb a{color:var(--blue-700)}
+.svc-breadcrumb a:hover{text-decoration:underline}
+.svc-breadcrumb-sep{color:var(--gray-400)}
 .svc-hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:var(--blue-50);border:1px solid var(--blue-200);border-radius:var(--radius-full);font-family:var(--font-display);font-size:.9rem;font-weight:600;color:var(--blue-700);margin-bottom:1.25rem}
 .svc-hero h1{font-size:clamp(2.25rem,4.5vw,3.25rem);letter-spacing:-.03em;line-height:1.1;margin-bottom:1rem}
 .svc-hero h1 .highlight{background:linear-gradient(135deg,var(--blue-600),var(--blue-400));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
@@ -415,6 +434,8 @@ textarea.form-input{resize:vertical;min-height:80px}
 .portfolio-tag{font-family:var(--font-display);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--blue-400);margin-bottom:.5rem}
 .portfolio-info h3{font-size:1.1rem;color:var(--white);margin-bottom:.5rem}
 .portfolio-info p{font-size:.9rem;color:var(--gray-400);line-height:1.6}
+.portfolio-link{display:inline-block;margin-top:.9rem;font-weight:600;font-size:.9rem;color:var(--blue-400);text-decoration:underline;text-underline-offset:3px}
+.portfolio-link:hover{color:var(--white)}
 
 /* ══════════════════════════════════════════════════
    SECTION 9: TESTIMONIALS
@@ -450,6 +471,9 @@ textarea.form-input{resize:vertical;min-height:80px}
 .related{padding:var(--section-pad) 0;background:var(--gray-50)}
 .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
 .related-card{background:var(--white);border-radius:var(--radius-lg);padding:2rem;border:1.5px solid var(--gray-100);transition:all .3s var(--ease);display:block;color:inherit}
+.related-locations{margin-top:2rem;text-align:center;font-size:.95rem;color:var(--gray-500)}
+.related-locations a{color:var(--blue-700);font-weight:600}
+.related-locations a:hover{text-decoration:underline}
 .related-card:hover{border-color:var(--blue-200);transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,.06)}
 .related-card h3{font-size:1.1rem;margin-bottom:.5rem}
 .related-card p{font-size:.95rem;color:var(--gray-500);line-height:1.65;margin-bottom:1rem}
@@ -532,6 +556,16 @@ textarea.form-input{resize:vertical;min-height:80px}
     <div class="svc-hero-grid">
       <!-- Left: content -->
       <div>
+        {breadcrumbs && (
+          <nav class="svc-breadcrumb" aria-label="Breadcrumb">
+            {breadcrumbs.map((b, i) => (
+              <>
+                {i > 0 && <span class="svc-breadcrumb-sep">›</span>}
+                {b.href ? <a href={b.href}>{b.label}</a> : <span>{b.label}</span>}
+              </>
+            ))}
+          </nav>
+        )}
         <div class="svc-hero-badge">{badge}</div>
         <h1>{heroH1} <span class="highlight">{heroHighlight}</span></h1>
         <p class="svc-hero-desc">{heroDesc}</p>
@@ -693,10 +727,10 @@ textarea.form-input{resize:vertical;min-height:80px}
       <table>
         <thead>
           <tr>
-            <th>Feature</th>
-            <th class="th-us">DC technolabs</th>
-            <th>Typical Agency</th>
-            <th>Freelancer</th>
+            <th>{comparisonHeaders[0]}</th>
+            <th class="th-us">{comparisonHeaders[1]}</th>
+            <th>{comparisonHeaders[2]}</th>
+            <th>{comparisonHeaders[3]}</th>
           </tr>
         </thead>
         <tbody>
@@ -709,7 +743,7 @@ textarea.form-input{resize:vertical;min-height:80px}
             </tr>
           ))}
           <tr>
-            <td>Starting price</td>
+            <td>{comparisonStartingLabel}</td>
             <td class="us-price">{comparisonStartingUs}</td>
             <td>{comparisonStartingAgency}</td>
             <td>{comparisonStartingFreelancer}</td>
@@ -772,6 +806,7 @@ textarea.form-input{resize:vertical;min-height:80px}
             <div class="portfolio-tag">{card.tag}</div>
             <h3>{card.title}</h3>
             <p>{card.desc}</p>
+            {card.href && <a class="portfolio-link" href={card.href}>{card.linkLabel ?? 'Read the case study'} &rarr;</a>}
           </div>
         </div>
       ))}
@@ -859,6 +894,14 @@ textarea.form-input{resize:vertical;min-height:80px}
         </a>
       ))}
     </div>
+    {locationLinks && locationLinks.length > 0 && (
+      <p class="related-locations">
+        {locationLinksLabel}{' '}
+        {locationLinks.map((l, i) => (
+          <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>
+        ))}
+      </p>
+    )}
   </div>
 </section>
 
@@ -928,6 +971,7 @@ textarea.form-input{resize:vertical;min-height:80px}
           <a href="/locations/gandhinagar/">Gandhinagar</a>
           <a href="/locations/surat/">Surat</a>
           <a href="/locations/vadodara/">Vadodara</a>
+          <a href="/locations/vadodara/website-maintenance/">Vadodara Maintenance</a>
         </div>
         <div class="footer-col">
           <h4>Industries</h4>

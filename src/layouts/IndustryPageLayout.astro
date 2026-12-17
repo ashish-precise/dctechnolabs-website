@@ -99,6 +99,7 @@ interface Props {
   s11Label?: string;
   s11Title: string;
   faqItems: FaqItem[];
+  relatedIndustry?: { href: string; title: string; desc: string; more?: { href: string; title: string }[] };
 
   /* S12 CTA */
   ctaTitle: string;
@@ -118,7 +119,7 @@ const {
   caseStudy,
   s9Label = "Client Reviews", s9Title, testimonials,
   s10Label = "Investment", s10Title, s10Subtitle = "Transparent, fixed pricing. No hidden fees. Every package includes onboarding, strategy, and ongoing support.", pricingTiers,
-  s11Label = "FAQ", s11Title, faqItems,
+  s11Label = "FAQ", s11Title, faqItems, relatedIndustry,
   ctaTitle, ctaSubtitle,
 } = Astro.props;
 
@@ -457,6 +458,13 @@ const breadcrumbSchema = JSON.stringify({
           </div>
         ))}
       </div>
+      {relatedIndustry && (
+        <p class="ind-related-link">
+          {relatedIndustry.desc}{' '}
+          <a href={relatedIndustry.href} style="color:var(--blue-300);font-weight:700">{relatedIndustry.title}</a>
+          {relatedIndustry.more?.map((m) => (<>{' | '}<a href={m.href} style="color:var(--blue-300);font-weight:700">{m.title}</a></>))}
+        </p>
+      )}
     </div>
   </section>
 
@@ -983,6 +991,7 @@ textarea.form-input { resize: vertical; min-height: 80px; }
   background: var(--gray-900);
 }
 .ind-faq-list { max-width: 800px; margin: 0 auto; }
+.ind-related-link { max-width: 800px; margin: 2rem auto 0; text-align: center; color: rgba(255,255,255,.85); font-size: .95rem; line-height: 1.6; }
 .ind-faq-item {
   border-bottom: 1px solid rgba(255,255,255,.08);
 }

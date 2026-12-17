@@ -1,0 +1,305 @@
+---
+import ServicePageLayout from '../../../layouts/ServicePageLayout.astro';
+import type {
+  FeatureCard, ProblemCard, ProcessStep, Deliverable,
+  ComparisonRow, PricingTier, PortfolioCard, Testimonial,
+  FaqItem, RelatedService
+} from '../../../layouts/ServicePageLayout.astro';
+
+const canonical = "https://dctechnolabs.in/locations/ahmedabad/website-development/";
+
+const featureCards: FeatureCard[] = [
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`,
+    title: "Business Websites That Bring Enquiries",
+    desc: "Clear service pages, strong calls to action and forms placed where customers actually decide. Built for shops, clinics, builders and factories, not for show."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>`,
+    title: "Mobile First Design",
+    desc: "Most Ahmedabad customers search on a phone, often standing in a shop or sitting in traffic on SG Highway. Every page is designed for the phone screen first."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>`,
+    title: "Ready for Google",
+    desc: "Clean page structure, meta tags, schema markup, Google Analytics and Search Console set up on launch day, so Google can understand your business from the first crawl."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,
+    title: "Fast Loading Pages",
+    desc: "Compressed WebP images, lean code and good hosting advice, because a site that takes five seconds to load loses the customer before the page appears."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>`,
+    title: "WordPress, Shopify or Custom",
+    desc: "We pick the platform that suits your business and your team. You get a site you can edit yourself, with no lock in to us."
+  },
+  {
+    iconPath: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    title: "Secure From Day One",
+    desc: "SSL, firewall rules, login protection and backups configured before launch. Optional monthly support keeps it that way."
+  },
+];
+
+const problemCards: ProblemCard[] = [
+  { problem: "Our website looks old and customers do not trust it", solution: "A modern, clean design with real photos, clear prices where possible and visible reviews tells a new visitor that you are an established business." },
+  { problem: "The site does not show up when people search in Ahmedabad", solution: "We build with local search in mind: proper page titles, service and area pages, Google Business Profile links and schema markup for your Ahmedabad address." },
+  { problem: "We get visitors but no calls or enquiries", solution: "We add click to call and WhatsApp buttons, short forms and clear offers, then track which pages produce enquiries so we can improve them." },
+  { problem: "Our website is slow on mobile", solution: "We rebuild heavy pages, compress images and use lean code. You get a before and after speed score so you can see the change." },
+  { problem: "A previous developer took the money and disappeared", solution: "You own your domain, hosting and code. Payment is milestone based, so you pay as work is delivered, and you get a written handover." },
+  { problem: "We were quoted ₹8,000 by one agency and ₹1,50,000 by another", solution: "We send an itemised written proposal showing pages, features and support, so you can compare quotes on what is actually included." },
+];
+
+const processSteps: ProcessStep[] = [
+  { title: "Discovery Call", desc: "We learn about your business, customers and competitors. If you are in Ahmedabad we can meet at your office or ours in Vatva, otherwise it is a video call." },
+  { title: "Proposal and Sitemap", desc: "You receive a written proposal with pages, features, timeline and fixed price, plus a simple sitemap showing how the site will be organised." },
+  { title: "Design and Approval", desc: "We design the key pages first. You review, give feedback and approve before any development begins. Payment: 40% upfront, 40% at design approval." },
+  { title: "Development and Testing", desc: "We build, add your content, connect forms and tracking, and test on real phones, tablets and browsers, including the slow connections customers often use." },
+  { title: "Launch and Handover", desc: "We launch, submit the site to Google, train your team to make edits and give you 30 days of support. The final 20% is due at launch." },
+];
+
+const deliverables: Deliverable[] = [
+  { title: "Custom or semi custom design", desc: "Designed around your brand and your customers, not a copied template with your logo dropped in." },
+  { title: "Up to 12 pages on business plans", desc: "Home, about, services, contact, portfolio, blog and more, depending on your plan." },
+  { title: "Mobile responsive layout", desc: "Tested on phones, tablets and desktops." },
+  { title: "On page SEO setup", desc: "Titles, meta descriptions, headings, image alt text, schema markup and a sitemap." },
+  { title: "Forms with WhatsApp and call buttons", desc: "Enquiries reach your inbox and phone instantly." },
+  { title: "Google Analytics and Search Console", desc: "Set up and verified so you see traffic and enquiries from day one." },
+  { title: "Speed and security setup", desc: "SSL, compressed images, caching and basic firewall rules." },
+  { title: "30 days of launch support", desc: "Fixes, small edits and a team training session after go live." },
+];
+
+const comparisonRows: ComparisonRow[] = [
+  { feature: "Fixed price in a written proposal", us: "✓", usClass: "check", agency: "Sometimes", agencyClass: "cross", freelancer: "Varies", freelancerClass: "cross" },
+  { feature: "Mobile first design and speed testing", us: "✓", usClass: "check", agency: "✓", agencyClass: "check", freelancer: "Varies", freelancerClass: "cross" },
+  { feature: "SEO and schema setup included", us: "✓", usClass: "check", agency: "Extra cost", agencyClass: "cross", freelancer: "Rarely", freelancerClass: "cross" },
+  { feature: "Milestone based payment", us: "✓", usClass: "check", agency: "✓", agencyClass: "check", freelancer: "Often full upfront", freelancerClass: "cross" },
+  { feature: "You own domain, hosting and code", us: "✓", usClass: "check", agency: "Sometimes", agencyClass: "cross", freelancer: "Varies", freelancerClass: "cross" },
+  { feature: "Ongoing support plans available", us: "✓", usClass: "check", agency: "✓", agencyClass: "check", freelancer: "✗", freelancerClass: "cross" },
+];
+
+const pricingTiers: PricingTier[] = [
+  {
+    name: "Starter",
+    desc: "For small businesses and new shops",
+    price: "₹25,000",
+    priceSuffix: "one time",
+    note: "Best for: New businesses needing an online presence",
+    features: ["Up to 5 pages", "Mobile responsive", "Contact form and WhatsApp button", "Basic SEO setup", "SSL certificate", "15 days support"],
+    btnLabel: "Get a Quote",
+    btnClass: "btn-secondary",
+  },
+  {
+    name: "Professional",
+    desc: "For clinics, builders and growing firms",
+    price: "₹50,000",
+    priceSuffix: "one time",
+    note: "Best for: Businesses that want enquiries from Google",
+    features: ["Up to 10 pages", "Custom UI and UX design", "Advanced forms and calls to action", "Full SEO foundation and schema", "Speed optimisation", "WordPress or Shopify CMS", "30 days support"],
+    btnLabel: "Get a Quote",
+    btnClass: "btn-primary",
+    featured: true,
+  },
+  {
+    name: "Enterprise",
+    desc: "For factories and established companies",
+    price: "₹1,00,000",
+    priceSuffix: "and above",
+    note: "Best for: Large sites, custom features, online stores",
+    features: ["Unlimited pages", "Custom functionality", "E-commerce integration", "Multilingual options", "Priority support", "Performance goals in writing", "60 days support"],
+    btnLabel: "Talk to Us",
+    btnClass: "btn-secondary",
+  },
+];
+
+const portfolioCards: PortfolioCard[] = [
+  {
+    thumbBg: "linear-gradient(135deg,#0f172a,#1e3a5f)",
+    thumbSvg: `<svg viewBox="0 0 200 120" fill="none"><rect x="20" y="30" width="160" height="60" rx="8" fill="rgba(59,130,246,.06)" stroke="rgba(59,130,246,.25)"/><text x="100" y="66" text-anchor="middle" font-size="16" fill="rgba(96,165,250,.95)" font-family="sans-serif" font-weight="700">3x appointments</text><rect x="20" y="100" width="160" height="1" fill="rgba(255,255,255,.12)"/></svg>`,
+    tag: "Healthcare · Website Redesign",
+    title: "LifeCare Clinic, Ahmedabad",
+    desc: "A redesigned clinic website with online booking and local SEO. Appointment bookings tripled within 90 days and the clinic reached number 1 on local search in Ahmedabad.",
+  },
+  {
+    thumbBg: "linear-gradient(135deg,#0c1a2e,#065f46)",
+    thumbSvg: `<svg viewBox="0 0 200 120" fill="none"><rect x="20" y="30" width="160" height="60" rx="8" fill="rgba(16,185,129,.06)" stroke="rgba(16,185,129,.25)"/><text x="100" y="66" text-anchor="middle" font-size="16" fill="rgba(52,211,153,.95)" font-family="sans-serif" font-weight="700">1,200+ orders/mo</text><rect x="20" y="100" width="160" height="1" fill="rgba(255,255,255,.12)"/></svg>`,
+    tag: "Retail · WooCommerce Store",
+    title: "FreshBasket, Ahmedabad",
+    desc: "A WooCommerce grocery store built for local delivery. It scaled to over 1,200 orders a month and ₹8 lakh in monthly revenue within five months of launch.",
+  },
+  {
+    thumbBg: "linear-gradient(135deg,#1a1a2e,#4c1d95)",
+    thumbSvg: `<svg viewBox="0 0 200 120" fill="none"><rect x="20" y="30" width="160" height="60" rx="8" fill="rgba(167,139,250,.06)" stroke="rgba(167,139,250,.25)"/><text x="100" y="66" text-anchor="middle" font-size="16" fill="rgba(196,181,253,.95)" font-family="sans-serif" font-weight="700">+340% traffic</text><rect x="20" y="100" width="160" height="1" fill="rgba(255,255,255,.12)"/></svg>`,
+    tag: "Real Estate · Multilingual Site",
+    title: "CRONA Group",
+    desc: "A real estate website rebuilt in three languages. Organic traffic grew 340% and qualified leads grew five times within six months.",
+  },
+];
+
+const testimonials: Testimonial[] = [
+  {
+    text: "Our old site looked like it was made in 2012. The new one loads quickly on phones and we now get two or three enquiries a week from Google. The price was exactly what was written in the proposal.",
+    initials: "NP",
+    name: "Nilesh Patel",
+    role: "Builder, SG Highway, Ahmedabad",
+  },
+  {
+    text: "They explained every step in simple language and delivered on the date they promised. Patients now book from their phones and our front desk is far less busy on the phone.",
+    initials: "DS",
+    name: "Dr. Shreya Desai",
+    role: "Clinic Owner, Satellite, Ahmedabad",
+  },
+  {
+    text: "We make industrial parts in Vatva and had no real website. Now buyers from other states find us and send drawings straight through the enquiry form.",
+    initials: "KT",
+    name: "Kiran Trivedi",
+    role: "Manufacturer, Vatva GIDC",
+  },
+];
+
+const faqItems: FaqItem[] = [
+  { q: "How much does website development cost in Ahmedabad?", a: "Business websites in Ahmedabad start from ₹25,000 for a 5 page Starter site, ₹50,000 for a Professional lead generating site of up to 10 pages, and ₹1,00,000 and above for larger or custom builds. Online stores usually start around ₹45,000. Every quote is in writing with the pages and features listed." },
+  { q: "How long does it take to build a business website?", a: "A Starter site usually takes 2 to 3 weeks. A Professional site takes 4 to 6 weeks, and larger projects take 8 weeks or more. The biggest delay is usually content and photos from the client, so sending those early speeds up launch." },
+  { q: "Which platform do you use: WordPress, Shopify or custom code?", a: "We choose based on your business. WordPress suits most service businesses, Shopify suits product businesses that want a simple store, and custom code suits sites with special features. You will always be able to edit your own content." },
+  { q: "Will my website show on Google?", a: "We set up titles, meta descriptions, schema markup, a sitemap, Google Analytics and Search Console on every site, so Google can find and understand it. Ranking well for competitive searches takes ongoing SEO, which we also offer, but your site starts with a proper foundation." },
+  { q: "Where is your office, and can we meet in person?", a: "Our office is at B-18, Sainik Society, Near Urmijeevan Society, Vinzol Road, Vatva, Ahmedabad 382445. We are open Monday to Saturday, 9 AM to 7 PM. Clients in Ahmedabad and Gandhinagar are welcome to meet us in person or by video call." },
+  { q: "Do you offer support after the website is live?", a: "Yes. Every plan includes launch support for 15 to 60 days. After that you can take a monthly website maintenance plan from ₹8,000 for backups, updates, security and quick edits, or call us only when you need help." },
+];
+
+const relatedServices: RelatedService[] = [
+  { href: "/services/website-maintenance/", title: "Website Maintenance Plans", desc: "Backups, updates, security and quick edits for your site after launch, from ₹8,000 a month." },
+  { href: "/portfolio/", title: "Our Portfolio", desc: "See websites we have built for clinics, retailers, real estate firms and manufacturers across Gujarat." },
+  { href: "/blog/website-cost-ahmedabad-2025/", title: "Website Cost in Ahmedabad", desc: "A plain breakdown of what business websites cost in Ahmedabad and what drives the price." },
+  { href: "/locations/ahmedabad/", title: "Digital Marketing in Ahmedabad", desc: "Websites, SEO and ads for businesses across SG Highway, Satellite, Vastrapur, Navrangpura and more." },
+  { href: "/services/web-design/", title: "Web Design Services", desc: "Our design process, pricing and examples for businesses that want a site that looks as good as the work they do." },
+  { href: "/services/web-development/", title: "Web Application Development", desc: "Custom web apps, portals and SaaS products for companies that need more than a business website." },
+];
+
+const schemaJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Website Development in Ahmedabad",
+      "serviceType": "Website development",
+      "url": canonical,
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "DC technolabs",
+        "telephone": "+919662608986",
+        "url": "https://dctechnolabs.in/",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "B-18, Sainik Society, Near Urmijeevan Society, Vinzol Road, Vatva",
+          "addressLocality": "Ahmedabad",
+          "addressRegion": "Gujarat",
+          "postalCode": "382445",
+          "addressCountry": "IN"
+        }
+      },
+      "areaServed": { "@type": "City", "name": "Ahmedabad" },
+      "description": "Business website development for Ahmedabad companies: fast, mobile friendly websites with SEO setup, clear pricing and post launch support.",
+      "offers": { "@type": "Offer", "priceCurrency": "INR", "price": "25000" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": faqItems.map(f => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a }
+      }))
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dctechnolabs.in/" },
+        { "@type": "ListItem", "position": 2, "name": "Locations", "item": "https://dctechnolabs.in/locations/" },
+        { "@type": "ListItem", "position": 3, "name": "Ahmedabad", "item": "https://dctechnolabs.in/locations/ahmedabad/" },
+        { "@type": "ListItem", "position": 4, "name": "Website Development", "item": canonical }
+      ]
+    }
+  ]
+});
+---
+
+<ServicePageLayout
+  title="Website Development Company in Ahmedabad | DC technolabs"
+  description="Business websites built in Ahmedabad. Fast, mobile friendly and ready for Google. See prices, past work and timelines. Get a free quote today."
+  canonical={canonical}
+  schemaJson={schemaJson}
+  breadcrumbs={[
+    { label: "Home", href: "/" },
+    { label: "Locations", href: "/locations/" },
+    { label: "Ahmedabad", href: "/locations/ahmedabad/" },
+    { label: "Website Development" },
+  ]}
+
+  badge="💻 Website Development, Ahmedabad"
+  heroH1="Website Development Company"
+  heroHighlight="in Ahmedabad"
+  heroDesc="Business websites for Ahmedabad shops, clinics, builders and factories. Fast on mobile, set up for Google and priced in writing before we start. Packages from ₹25,000, with an office in Vatva."
+  heroStats={[
+    { value: "₹25,000", label: "Websites From" },
+    { value: "2 to 6", label: "Weeks To Launch" },
+    { value: "30 days", label: "Launch Support" },
+  ]}
+  formTitle="Get a Free Website Quote"
+  formSub="Tell us about your business and we will send a written quote within one working day."
+  formTypeLabel="What do you need?"
+  formTypeOptions={["New business website", "Website redesign", "Online store", "Website for a clinic or school", "Website for a factory or B2B company", "Not sure yet"]}
+
+  s2Label="What You Get"
+  s2Title="Website Development for Ahmedabad Businesses"
+  s2Subtitle="Built for shops, clinics, builders and factories that want enquiries, not just a pretty page."
+
+  s3Label="Sound Familiar?"
+  s3Title="Website Problems Ahmedabad Businesses Bring Us"
+  s3Subtitle="From Satellite clinics to Vatva factories, these are the most common reasons people call us."
+
+  s4Label="How It Works"
+  s4Title="Our Website Development Process"
+  s4Subtitle="Five clear steps from first call to launch, with approvals before each payment."
+
+  s5Label="What You Receive"
+  s5Title="What Every Website Includes"
+  s5Subtitle="The same solid foundation on every project, so nothing important is an extra."
+
+  s6Title="How We Compare in Ahmedabad"
+  s6Subtitle="What you get with us versus a typical agency or a freelancer."
+
+  s7Label="Prices"
+  s7Title="Website Development Prices in Ahmedabad"
+  s7Subtitle="Three packages with the price, pages and support written down before you commit. See our full guide to website cost in Ahmedabad for what drives each range."
+
+  s8Label="Our Work"
+  s8Title="Websites We Have Built in Gujarat"
+  s8Subtitle="Three projects from our portfolio, with the results they produced."
+
+  s9Title="What Ahmedabad Clients Say"
+
+  s10Title="Website Development in Ahmedabad: Common Questions"
+
+  s11Label="Keep Reading"
+  s11Title="More for Your Ahmedabad Business"
+  s11Subtitle="Prices, past work, support plans and everything else we do in the city."
+
+  comparisonStartingUs="₹25,000"
+  comparisonStartingAgency="₹40,000+"
+  comparisonStartingFreelancer="₹8K to 15K"
+
+  featureCards={featureCards}
+  problemCards={problemCards}
+  processSteps={processSteps}
+  deliverables={deliverables}
+  comparisonRows={comparisonRows}
+  pricingTiers={pricingTiers}
+  portfolioCards={portfolioCards}
+  testimonials={testimonials}
+  faqItems={faqItems}
+  relatedServices={relatedServices}
+
+  ctaTitle="Ready for a Website That Brings Enquiries?"
+  ctaSubtitle="Get a free written quote. We will tell you what your website needs, what it will cost and how long it will take, with no pressure to commit."
+  ctaAccentLabel="Get a Free Quote"
+  ctaAccentHref="#hero-form"
+/>

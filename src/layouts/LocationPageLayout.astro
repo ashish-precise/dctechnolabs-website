@@ -28,6 +28,7 @@ export interface ResponseCard  { time: string; title: string; desc: string }
 export interface Testimonial   { text: string; initials: string; name: string; role: string }
 export interface FaqItem       { q: string; a: string }
 export interface OverviewParagraphs { p1: string; p2: string; p3: string }
+export interface LocalService { tag: string; title: string; desc: string; example: string; href: string; cta: string }
 export interface MapInfo {
   title: string; address: string; phone: string; email: string;
   hours: string; mapsEmbedSrc: string; directionsHref: string;
@@ -59,6 +60,7 @@ interface Props {
   mapInfo: MapInfo;
   ctaTitle: string; ctaSubtitle: string;
   citySlug?: string;
+  localServices?: LocalService[]; localServicesTitle?: string; localServicesSubtitle?: string;
 }
 
 const {
@@ -76,6 +78,7 @@ const {
   s11Label = "Find Us", s11Title, mapInfo,
   ctaTitle, ctaSubtitle,
   citySlug = 'ahmedabad',
+  localServices = [], localServicesTitle = "Services We Run Locally", localServicesSubtitle = "",
 } = Astro.props;
 const canonical = rawCanonical.endsWith('/') ? rawCanonical : rawCanonical + '/';
 const emailSubject = `New Lead: ${title.split('|')[0].trim()} — DC technolabs`;
@@ -183,6 +186,13 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-display);font-weight:700;line-height:1.
 .why-card-icon{width:48px;height:48px;border-radius:12px;background:var(--blue-100);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;font-size:1.3rem}
 .why-card h3{font-size:1.1rem;margin-bottom:.6rem}.why-card p{font-size:.9rem;color:var(--gray-500);line-height:1.7}
 
+.local-services{padding:var(--section-pad) 0;background:var(--white)}
+.ls-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.ls-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:2rem;display:flex;flex-direction:column;gap:.75rem}
+.ls-card h3{font-size:1.2rem}.ls-card p{font-size:.95rem;color:var(--gray-600);line-height:1.7}
+.ls-example{background:var(--blue-50);border-left:3px solid var(--blue-600);border-radius:8px;padding:.85rem 1rem;font-size:.9rem;color:var(--gray-700);line-height:1.6}
+.ls-link{margin-top:auto;font-weight:600;color:var(--blue-700)}
+@media(max-width:768px){.ls-grid{grid-template-columns:1fr}}
 /* §7 STATS BAR */
 .stats-bar{padding:4rem 0;background:var(--gray-900);position:relative;overflow:hidden}
 .stats-bar::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(37,99,235,.1) 0%,transparent 50%,rgba(245,158,11,.05) 100%)}
@@ -379,6 +389,29 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-display);font-weight:700;line-height:1.
     </div>
   </div>
 </section>
+
+{localServices.length > 0 && (
+<section class="local-services reveal">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="section-label">Services in {cityName}</span>
+      <h2 class="section-title">{localServicesTitle}</h2>
+      {localServicesSubtitle && <p class="section-subtitle">{localServicesSubtitle}</p>}
+    </div>
+    <div class="ls-grid">
+      {localServices.map(s => (
+        <div class="ls-card">
+          <div class="hub-card-tag">{s.tag}</div>
+          <h3>{s.title}</h3>
+          <p>{s.desc}</p>
+          <div class="ls-example">{s.example}</div>
+          <a class="ls-link" href={s.href}>{s.cta} &rarr;</a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+)}
 
 <!-- §7 STATS BAR -->
 <section class="stats-bar reveal">

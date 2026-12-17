@@ -2,7 +2,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 
 const title = "Pricing & Packages | Transparent Digital Marketing Prices | DC technolabs";
-const description = "See exact pricing for web design, SEO, PPC and Shopify projects. No hidden fees, compare packages and pick what fits your budget. Free quote available.";
+const description = "Website design from Rs 25,000, maintenance from Rs 8,000 a month, SEO from Rs 30,000 and Google Ads from Rs 35,000 a month. Fixed prices, GST invoices.";
 const canonical = "https://dctechnolabs.in/pricing/";
 
 const breadcrumbSchema = JSON.stringify({
@@ -13,10 +13,36 @@ const breadcrumbSchema = JSON.stringify({
     { "@type": "ListItem", "position": 2, "name": "Pricing", "item": "https://dctechnolabs.in/pricing/" }
   ]
 });
+
+const faqItems = [
+  { q: "How much does a website cost at DC technolabs?", a: "Business websites start at ₹25,000 for a 5 page Starter site. A Professional site built for lead generation is ₹50,000, and larger custom builds start at ₹1,00,000. Online stores start at ₹50,000. Every website is a fixed price with a written scope before you pay." },
+  { q: "How much does website maintenance cost per month?", a: "Maintenance plans start at ₹8,000 a month for the Basic plan. Standard is ₹15,000 a month and Priority is ₹25,000 a month. There is a one-time onboarding fee of ₹3,000, and an annual maintenance contract (AMC) is billed at the same monthly rate." },
+  { q: "How much does SEO cost per month?", a: "SEO retainers start at ₹30,000 a month, with Growth SEO at ₹55,000 and Authority SEO at ₹1,00,000, on a 3 month minimum. If you only need Google Maps and near me rankings for one location, Local SEO plans start at ₹25,000 a month." },
+  { q: "How much does Google Ads management cost?", a: "Our PPC management fee starts at ₹35,000 a month, with Growth at ₹60,000 and Performance Max at ₹1,20,000. Ad spend is separate and paid straight to Google from your own account. Most Starter clients spend ₹30,000 to ₹75,000 a month on ads." },
+  { q: "Are these prices all-inclusive or are there additional costs?", a: "The prices listed are our delivery and management fees. Ad spend for PPC, and for the Social Media Authority package, is paid directly to Google or Meta from your own account. The only setup charge is the one-time ₹3,000 onboarding fee on website maintenance plans, and it is shown upfront." },
+  { q: "Do you offer discounts for bundling multiple services?", a: "Yes. Clients taking 2 or more services get bundled pricing with shared onboarding and unified reporting. Ask us for a bundled quote." },
+  { q: "Can I upgrade or downgrade my package?", a: "Yes. Upgrade anytime (effective next billing month). Downgrade with 30 days notice once your minimum commitment period is complete." },
+  { q: "What payment terms do you offer?", a: "One-time projects: 50% upfront, 50% on delivery. Monthly retainers: full month in advance, due on the 1st. Bank transfer and UPI accepted. GST invoice provided immediately." },
+  { q: "Do you offer a money-back guarantee?", a: "For one-time projects, unlimited revisions within agreed scope. For monthly services, if we don't deliver what's promised, next month is at 50% fee." },
+  { q: "Are prices the same for Surat and Vadodara clients?", a: "Yes. No out-of-city premium, no travel surcharge. Same price regardless of your city." },
+  { q: "What's included in the post-launch support period?", a: "Bug fixes, minor content updates (text changes, image swaps), and technical questions. Major new features or pages are scoped separately." },
+  { q: "Can I pay in installments for larger projects?", a: "Yes. Projects above ₹1 lakh get 3-part payment: 40% on start, 30% at design approval, 30% on delivery." },
+];
+
+const faqSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqItems.map((item) => ({
+    "@type": "Question",
+    "name": item.q,
+    "acceptedAnswer": { "@type": "Answer", "text": item.a }
+  }))
+});
 ---
 
 <PageLayout title={title} description={description} canonical={canonical} salesHubForms>
   <script type="application/ld+json" set:html={breadcrumbSchema} />
+  <script type="application/ld+json" set:html={faqSchema} />
 
   <style>
     /* PRICING PAGE v3 */
@@ -68,6 +94,15 @@ const breadcrumbSchema = JSON.stringify({
       gap: 0.4rem;
     }
     .pricing-hero-trust svg { color: var(--blue-600); }
+    .price-glance-title { font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-900) !important; margin: 1.75rem 0 0.75rem !important; }
+    .price-glance { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .pg-card { display: flex; flex-direction: column; gap: 0.2rem; background: var(--white); border: 1px solid var(--gray-100); border-radius: var(--radius-lg); padding: 0.9rem 1rem; text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s; }
+    .pg-card:hover { border-color: var(--blue-200); box-shadow: 0 4px 16px rgba(37,99,235,0.08); }
+    .pg-label { font-size: 0.8rem; color: var(--gray-500); }
+    .pg-price { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; color: var(--gray-900); }
+    .pg-price small { font-size: 0.78rem; font-weight: 600; color: var(--gray-500); }
+    .pg-note { font-size: 0.75rem; color: var(--blue-700); }
+    .pricing-panel-header p a { color: var(--blue-700); text-decoration: underline; }
     .pricing-hero-form {
       background: var(--white);
       border-radius: var(--radius-lg);
@@ -522,6 +557,29 @@ const breadcrumbSchema = JSON.stringify({
               GST invoices included
             </span>
           </div>
+          <p class="price-glance-title">Starting prices</p>
+          <div class="price-glance" aria-label="Starting prices">
+            <a href="/services/web-design/" class="pg-card">
+              <span class="pg-label">Website design</span>
+              <span class="pg-price">&#8377;25,000 <small>one time</small></span>
+              <span class="pg-note">Fixed price, written scope</span>
+            </a>
+            <a href="/services/website-maintenance/" class="pg-card">
+              <span class="pg-label">Website maintenance</span>
+              <span class="pg-price">&#8377;8,000 <small>a month</small></span>
+              <span class="pg-note">Backups, updates, security</span>
+            </a>
+            <a href="/services/seo/" class="pg-card">
+              <span class="pg-label">SEO</span>
+              <span class="pg-price">&#8377;30,000 <small>a month</small></span>
+              <span class="pg-note">Local SEO from &#8377;25,000</span>
+            </a>
+            <a href="/services/ppc/" class="pg-card">
+              <span class="pg-label">Google Ads management</span>
+              <span class="pg-price">&#8377;35,000 <small>a month</small></span>
+              <span class="pg-note">Ad spend paid to Google</span>
+            </a>
+          </div>
         </div>
         <!-- Right: contact form -->
         <div class="pricing-hero-form">
@@ -552,6 +610,7 @@ const breadcrumbSchema = JSON.stringify({
                 <option>PPC / Google Ads</option>
                 <option>E-commerce Development</option>
                 <option>WordPress Development</option>
+                <option>Website Maintenance</option>
                 <option>Social Media Marketing</option>
                 <option>Multiple Services (bundle)</option>
               </select>
@@ -608,6 +667,7 @@ const breadcrumbSchema = JSON.stringify({
       </div>
       <div class="pricing-tabs">
         <button class="ptab active" data-tab="web-design">Web Design</button>
+        <button class="ptab" data-tab="maintenance">Maintenance</button>
         <button class="ptab" data-tab="seo">SEO</button>
         <button class="ptab" data-tab="ppc">PPC / Ads</button>
         <button class="ptab" data-tab="ecommerce">E-commerce</button>
@@ -650,12 +710,12 @@ const breadcrumbSchema = JSON.stringify({
             <div class="tier-badge">Most Popular</div>
             <div class="tier-header">
               <span class="tier-name">Professional</span>
-              <div class="tier-price">&#8377;55,000</div>
+              <div class="tier-price">&#8377;50,000</div>
               <div class="tier-period">one-time</div>
             </div>
             <div class="tier-best-for">Best for: Growing businesses, clinics, agencies, service companies</div>
             <ul class="tier-features">
-              <li>&#10003; Up to 12 custom pages</li>
+              <li>&#10003; Up to 10 custom pages</li>
               <li>&#10003; Advanced mobile + speed optimization</li>
               <li>&#10003; Blog system setup</li>
               <li>&#10003; Full on-page SEO (all pages)</li>
@@ -671,7 +731,7 @@ const breadcrumbSchema = JSON.stringify({
           <div class="pricing-tier">
             <div class="tier-header">
               <span class="tier-name">Premium</span>
-              <div class="tier-price">&#8377;1,20,000+</div>
+              <div class="tier-price">&#8377;1,00,000+</div>
               <div class="tier-period">one-time</div>
             </div>
             <div class="tier-best-for">Best for: Large businesses, multi-location brands, enterprises</div>
@@ -692,11 +752,75 @@ const breadcrumbSchema = JSON.stringify({
         </div>
       </div>
 
+      <!-- MAINTENANCE PANEL -->
+      <div class="pricing-panel" id="tab-maintenance">
+        <div class="pricing-panel-header">
+          <h2>Website Maintenance Pricing</h2>
+          <p>Monthly plans for backups, updates, security and small content changes. Annual maintenance contracts (AMC) are billed at the same monthly rate. Full details on our <a href="/services/website-maintenance/">website maintenance page</a>.</p>
+        </div>
+        <div class="pricing-tiers">
+          <div class="pricing-tier">
+            <div class="tier-header">
+              <span class="tier-name">Basic</span>
+              <div class="tier-price">&#8377;8,000<span class="tier-slash">/mo</span></div>
+              <div class="tier-period">+ &#8377;3,000 one-time onboarding</div>
+            </div>
+            <div class="tier-best-for">Best for: WordPress and static business websites</div>
+            <ul class="tier-features">
+              <li>&#10003; Weekly backups</li>
+              <li>&#10003; Security updates monthly</li>
+              <li>&#10003; Uptime monitoring</li>
+              <li>&#10003; 1 hour of content updates</li>
+              <li>&#10003; Monthly health report</li>
+              <li>&#10003; 48-hour support response</li>
+            </ul>
+            <a href="/contact/" class="btn btn-secondary">Get Started &rarr;</a>
+          </div>
+          <div class="pricing-tier pricing-tier--featured">
+            <div class="tier-badge">Most Popular</div>
+            <div class="tier-header">
+              <span class="tier-name">Standard</span>
+              <div class="tier-price">&#8377;15,000<span class="tier-slash">/mo</span></div>
+              <div class="tier-period">billed monthly</div>
+            </div>
+            <div class="tier-best-for">Best for: Active business and e-commerce sites that bring in leads daily</div>
+            <ul class="tier-features">
+              <li>&#10003; Daily automated backups</li>
+              <li>&#10003; Security monitoring and firewall</li>
+              <li>&#10003; Monthly speed optimization</li>
+              <li>&#10003; 3 hours of content updates</li>
+              <li>&#10003; Priority 24-hour response</li>
+              <li>&#10003; Staging environment for updates</li>
+              <li>&#10003; Full monthly dashboard</li>
+            </ul>
+            <a href="/contact/" class="btn btn-primary">Get Started &rarr;</a>
+          </div>
+          <div class="pricing-tier">
+            <div class="tier-header">
+              <span class="tier-name">Priority</span>
+              <div class="tier-price">&#8377;25,000<span class="tier-slash">/mo</span></div>
+              <div class="tier-period">billed monthly</div>
+            </div>
+            <div class="tier-best-for">Best for: High-traffic sites and online stores where downtime costs money</div>
+            <ul class="tier-features">
+              <li>&#10003; Real-time monitoring and alerts</li>
+              <li>&#10003; 4-hour emergency response</li>
+              <li>&#10003; 6 hours of content updates</li>
+              <li>&#10003; CDN management</li>
+              <li>&#10003; Monthly strategy call</li>
+              <li>&#10003; Database and query optimization</li>
+              <li>&#10003; Dedicated support contact</li>
+            </ul>
+            <a href="/contact/" class="btn btn-secondary">Talk to Us &rarr;</a>
+          </div>
+        </div>
+      </div>
+
       <!-- SEO PANEL -->
       <div class="pricing-panel" id="tab-seo">
         <div class="pricing-panel-header">
           <h2>SEO Pricing</h2>
-          <p>Monthly retainers. Minimum 3-month engagement (results take time). Month-to-month after that.</p>
+          <p>Monthly retainers. Minimum 3-month engagement (results take time). Month-to-month after that. Only need Google Maps rankings for one location? <a href="/services/local-seo/">Local SEO plans</a> start at &#8377;25,000 a month.</p>
         </div>
         <div class="pricing-tiers">
           <div class="pricing-tier">
@@ -778,7 +902,7 @@ const breadcrumbSchema = JSON.stringify({
               <li>&#10003; Keyword research &amp; setup</li>
               <li>&#10003; Conversion tracking setup</li>
               <li>&#10003; Monthly performance report</li>
-              <li>&#10003; Recommended ad spend: &#8377;30K to &#8377;60K/mo</li>
+              <li>&#10003; Recommended ad spend: &#8377;30K to &#8377;75K/mo</li>
             </ul>
             <a href="/contact/" class="btn btn-secondary">Get Started &rarr;</a>
           </div>
@@ -798,7 +922,7 @@ const breadcrumbSchema = JSON.stringify({
               <li>&#10003; GA4 + Search Console integration</li>
               <li>&#10003; Weekly performance updates</li>
               <li>&#10003; Monthly strategy call</li>
-              <li>&#10003; Recommended ad spend: &#8377;60K to &#8377;1.5L/mo</li>
+              <li>&#10003; Recommended ad spend: &#8377;75K to &#8377;2L/mo</li>
             </ul>
             <a href="/contact/" class="btn btn-primary">Get Started &rarr;</a>
           </div>
@@ -817,7 +941,7 @@ const breadcrumbSchema = JSON.stringify({
               <li>&#10003; Multi-channel attribution setup</li>
               <li>&#10003; Bi-weekly strategy calls</li>
               <li>&#10003; Dedicated PPC strategist</li>
-              <li>&#10003; Recommended ad spend: &#8377;1.5L+/mo</li>
+              <li>&#10003; Recommended ad spend: &#8377;2L+/mo</li>
             </ul>
             <a href="/contact/" class="btn btn-secondary">Contact for Quote &rarr;</a>
           </div>
@@ -1174,16 +1298,16 @@ const breadcrumbSchema = JSON.stringify({
           <div class="bundle-badge">🚀 Most Popular</div>
           <h3>Web Design + SEO</h3>
           <div class="bundle-card-services">Website built for search from day one</div>
-          <div class="bundle-card-price">&#8377;50,000 + &#8377;25,000/mo</div>
-          <div class="bundle-card-savings">Save &#8377;5,000 on web design</div>
+          <div class="bundle-card-price">&#8377;45,000 + &#8377;30,000/mo</div>
+          <div class="bundle-card-savings">Save &#8377;5,000 on the Professional website</div>
           <div class="bundle-result"><strong>Typical result:</strong> Page 1 rankings within 3 to 5 months</div>
         </div>
         <div class="bundle-card">
           <div class="bundle-badge">⚡ Fastest Leads</div>
           <h3>Web Design + PPC</h3>
           <div class="bundle-card-services">High-converting site + targeted ads</div>
-          <div class="bundle-card-price">&#8377;50,000 + &#8377;30,000/mo</div>
-          <div class="bundle-card-savings">Save &#8377;5,000 on web design</div>
+          <div class="bundle-card-price">&#8377;45,000 + &#8377;35,000/mo</div>
+          <div class="bundle-card-savings">Save &#8377;5,000 on the Professional website</div>
           <div class="bundle-result"><strong>Typical result:</strong> First leads within 48 hours of campaign launch</div>
         </div>
         <div class="bundle-card">
@@ -1379,78 +1503,17 @@ const breadcrumbSchema = JSON.stringify({
         <h2 class="section-title">Common Pricing Questions</h2>
       </div>
       <div class="faq-grid">
-        <div class="faq-item">
-          <button class="faq-question">
-            Are these prices all-inclusive or are there additional costs?
-            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">The prices listed are our management/delivery fees. For PPC, ad spend is paid directly to Google. For Social Media Authority package, Meta Ads spend is separate. No hidden setup fees or onboarding charges.</div>
+        {faqItems.map((item) => (
+          <div class="faq-item">
+            <button class="faq-question">
+              {item.q}
+              <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">{item.a}</div>
+            </div>
           </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">
-            Do you offer discounts for bundling multiple services?
-            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Yes. Clients taking 2 or more services get bundled pricing with shared onboarding and unified reporting. Ask us for a bundled quote.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">
-            Can I upgrade or downgrade my package?
-            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Yes. Upgrade anytime (effective next billing month). Downgrade with 30 days notice once your minimum commitment period is complete.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">
-            What payment terms do you offer?
-            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">One-time projects: 50% upfront, 50% on delivery. Monthly retainers: full month in advance, due on the 1st. Bank transfer and UPI accepted. GST invoice provided immediately.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">
-            Do you offer a money-back guarantee?
-            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">For one-time projects, unlimited revisions within agreed scope. For monthly services, if we don't deliver what's promised, next month is at 50% fee.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">
-            Are prices the same for Surat and Vadodara clients?
-            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Yes. No out-of-city premium, no travel surcharge. Same price regardless of your city.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">
-            What's included in the post-launch support period?
-            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Bug fixes, minor content updates (text changes, image swaps), and technical questions. Major new features or pages are scoped separately.</div>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">
-            Can I pay in installments for larger projects?
-            <span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">Yes. Projects above &#8377;1 lakh get 3-part payment: 40% on start, 30% at design approval, 30% on delivery.</div>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   </section>

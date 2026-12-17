@@ -59,6 +59,14 @@ const schemaJson = JSON.stringify({
         },
         {
           "@type": "Question",
+          "name": "What do I get in the free PPC audit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We review your Google Ads account, or your market if you have not started yet. You get a list of wasted spend, missing conversion tracking, weak keywords and a plan for the first 30 days, with expected cost per lead for your industry. There is no lock in and no obligation to hire us afterwards."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Do I own my Google Ads account if I hire a PPC agency?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -179,14 +187,14 @@ const portfolioCards: PortfolioCard[] = [
     thumbSvg: `<svg viewBox="0 0 200 120" fill="none"><rect x="20" y="15" width="160" height="90" rx="8" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.1)"/><rect x="30" y="25" width="80" height="10" rx="5" fill="rgba(16,185,129,.3)"/><rect x="30" y="45" width="140" height="8" rx="4" fill="rgba(255,255,255,.08)"/><rect x="30" y="62" width="60" height="30" rx="4" fill="rgba(16,185,129,.15)" stroke="rgba(16,185,129,.3)"/><text x="60" y="81" text-anchor="middle" font-size="10" fill="rgba(16,185,129,.9)" font-family="system-ui">6.2x ROI</text><rect x="100" y="62" width="70" height="30" rx="4" fill="rgba(255,255,255,.05)"/></svg>`,
     tag: "Real Estate · Search Ads",
     title: "Property Developer, SG Highway",
-    desc: "₹80,000/month ad spend generating ₹5,00,000+ in broker fees monthly. 6.2x ROAS within 90 days.",
+    desc: "₹80,000/month ad spend generating ₹5,00,000+ in broker fees monthly. 6.2x ROAS within 90 days, with every enquiry tracked from click to site visit.",
   },
   {
     thumbBg: "linear-gradient(135deg,#0c1a2e,#1d4ed8)",
     thumbSvg: `<svg viewBox="0 0 200 120" fill="none"><path d="M20 90 L45 55 L70 68 L95 35 L120 48 L145 18 L170 28" stroke="rgba(59,130,246,.7)" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="145" cy="18" r="6" fill="rgba(59,130,246,.9)"/><rect x="20" y="95" width="160" height="1" fill="rgba(255,255,255,.1)"/><text x="100" y="112" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.4)" font-family="system-ui">Cost per lead: -48% in 60 days</text></svg>`,
     tag: "Healthcare · Local Ads",
     title: "Multi-Speciality Clinic, Ahmedabad",
-    desc: "Cost per appointment dropped from ₹850 to ₹440 in 60 days. Now generating 80+ qualified appointments/month.",
+    desc: "On ₹60,000/month ad spend, cost per appointment dropped from ₹850 to ₹440 in 60 days. Now generating 80+ qualified appointments every month.",
   },
   {
     thumbBg: "linear-gradient(135deg,#1e1b4b,#7c3aed)",
@@ -228,19 +236,20 @@ const faqItems: FaqItem[] = [
   { q: "Can you take over my existing Google Ads account?", a: "Yes. We start with a full account audit, identify where money is being wasted, fix the campaign structure, and typically reduce cost-per-lead by 30–50% within 60 days." },
   { q: "What industries do you specialize in?", a: "Real estate, healthcare, legal, education, e-commerce, SaaS, hospitality, and manufacturing. We have proven campaign templates and landing pages for each vertical that dramatically cut the 'learning curve.'" },
   { q: "How do you track results?", a: "We set up Google Analytics 4, conversion tracking for forms and calls, and a custom reporting dashboard. You see spend, leads, cost-per-lead, and ROAS in real time, not just at end of month." },
+  { q: "What do I get in the free PPC audit?", a: "We review your Google Ads account, or your market if you have not started yet. You get a list of wasted spend, missing conversion tracking, weak keywords and a plan for the first 30 days, with expected cost per lead for your industry. There is no lock in and no obligation to hire us afterwards." },
   { q: "Do you run Facebook Ads too?", a: "Yes. We manage Meta Ads (Facebook + Instagram) as an add-on. For most Ahmedabad businesses, Google Search delivers higher-intent leads, so we recommend starting there." },
 ];
 
 const relatedServices: RelatedService[] = [
   { href: "/services/seo/", title: "SEO Services", desc: "While PPC delivers immediate leads, SEO builds long-term organic traffic. Run both for maximum lead flow. Starting ₹30,000/month." },
   { href: "/services/web-design/", title: "Web Design", desc: "Great ads need great landing pages. We design high-converting pages that turn your ad clicks into customers. Starting ₹25,000." },
-  { href: "/services/social-media/", title: "Social Media Marketing", desc: "Complement PPC with brand awareness on Instagram and Facebook. Starting ₹20,000/month." },
+  { href: "/blog/google-ads-cost-india/", title: "Google Ads Cost in India (2026)", desc: "Real cost per click by industry, daily budgets and management fees, so you know what to expect before you spend." },
 ];
 ---
 
 <ServicePageLayout
   title="PPC Management Company in Ahmedabad | Search, Display & Remarketing | DC technolabs"
-  description="PPC management company in Ahmedabad. 150+ campaigns managed, 6x avg ROI. Search, Display & Remarketing. Campaigns live in 48 hrs. Free audit."
+  description="PPC management company in Ahmedabad. Free ads account check, campaigns live in 48 hours, clear monthly reports and no lock in. Book yours today."
   canonical="https://dctechnolabs.in/services/ppc/"
   schemaJson={schemaJson}
 
@@ -300,6 +309,7 @@ const relatedServices: RelatedService[] = [
   testimonials={testimonials}
   faqItems={faqItems}
   relatedServices={relatedServices}
+  locationLinks={[{ label: "PPC Company in Vadodara", href: "/locations/vadodara/ppc-services/" }]}
 
   ctaTitle="Ready to Get Leads From Google Tomorrow?"
   ctaSubtitle="Get a free PPC audit or a proposal for a new campaign. We'll show you exactly what we'll do, what it'll cost, and what results to expect."
