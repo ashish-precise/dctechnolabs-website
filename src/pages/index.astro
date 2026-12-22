@@ -1,50 +1,6 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 
-const localBusinessSchema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "DC technolabs",
-  "url": "https://dctechnolabs.in/",
-  "logo": "https://dctechnolabs.in/images/logo.webp",
-  "image": "https://dctechnolabs.in/images/og-image.webp",
-  "description": "Digital marketing agency in Ahmedabad offering web design, SEO, Google Ads, and social media marketing. 8+ years, 945+ projects delivered.",
-  "telephone": "+91-9662608986",
-  "email": "hello@dctechnolabs.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Ahmedabad",
-    "addressLocality": "Ahmedabad",
-    "addressRegion": "Gujarat",
-    "postalCode": "380001",
-    "addressCountry": "IN"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": "23.0225",
-    "longitude": "72.5714"
-  },
-  "areaServed": [
-    { "@type": "City", "name": "Ahmedabad" },
-    { "@type": "City", "name": "Gandhinagar" },
-    { "@type": "City", "name": "Surat" },
-    { "@type": "City", "name": "Vadodara" }
-  ],
-  "sameAs": [
-    "https://www.facebook.com/dctechnolabs",
-    "https://www.linkedin.com/company/dc-technolabs/",
-    "https://x.com/DCtechnolabs",
-    "https://www.instagram.com/dc_technolabs/"
-  ],
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-    "opens": "09:00",
-    "closes": "19:00"
-  },
-  "priceRange": "₹₹"
-});
-
 const websiteSchema = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -82,7 +38,6 @@ const faqSchema = JSON.stringify({
   description="Web design, SEO, PPC and Shopify projects for clients across Gujarat and worldwide. 8+ years, 945+ projects. Get a free quote today."
 >
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={localBusinessSchema} />
     <script type="application/ld+json" set:html={websiteSchema} />
     <script type="application/ld+json" set:html={faqSchema} />
   </Fragment>
@@ -120,7 +75,7 @@ const faqSchema = JSON.stringify({
         <p class="hero-form-sub">Tell us about your project. We respond within 24 hours.</p>
         <form id="heroForm" class="saleshub-form" data-saleshub-name="Homepage hero enquiry">
           <input type="hidden" name="access_key" value="0141be72-7ed9-4e67-bd38-e0154c164ba6">
-          <input type="hidden" name="subject" value="New Lead: Homepage — DC technolabs">
+          <input type="hidden" name="subject" value="New Lead: Homepage | DC technolabs">
           <input type="hidden" name="from_page" value="/">
           <div class="form-row">
             <div class="form-group">

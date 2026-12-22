@@ -214,7 +214,7 @@ const checkSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" st
 const arrowSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
 const plusSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
 const canonical = rawCanonical.endsWith('/') ? rawCanonical : rawCanonical + '/';
-const emailSubject = `New Lead: ${title.split('|')[0].trim()} — DC technolabs`;
+const emailSubject = `New Lead: ${title.split('|')[0].trim()} | DC technolabs`;
 const fromPage = Astro.url.pathname;
 import Header from '../components/Header.astro';
 import CookieBanner from '../components/CookieBanner.astro';
@@ -964,6 +964,9 @@ textarea.form-input{resize:vertical;min-height:80px}
           <a href="/blog/">Blog</a>
           <a href="/pricing/">Pricing</a>
           <a href="/contact/">Contact</a>
+          <a href="/faq/">FAQ</a>
+          <a href="/free-website-audit/">Free Website Audit</a>
+          <a href="/free-seo-audit/">Free SEO Audit</a>
         </div>
         <div class="footer-col">
           <h4>Locations</h4>
@@ -975,12 +978,22 @@ textarea.form-input{resize:vertical;min-height:80px}
         </div>
         <div class="footer-col">
           <h4>Industries</h4>
-          <a href="#">Healthcare</a>
-          <a href="#">Real Estate</a>
-          <a href="#">E-commerce</a>
-          <a href="#">Education</a>
-          <a href="#">SaaS & Tech</a>
-          <a href="#">Manufacturing</a>
+          <a href="/industries/">All Industries</a>
+          <a href="/industries/healthcare/">Healthcare</a>
+          <a href="/industries/dental/">Dental</a>
+          <a href="/industries/real-estate/">Real Estate</a>
+          <a href="/industries/ecommerce/">E-commerce</a>
+          <a href="/industries/education/">Education</a>
+          <a href="/industries/saas/">SaaS &amp; Tech</a>
+          <a href="/industries/manufacturing/">Manufacturing</a>
+          <a href="/industries/restaurants/">Restaurants</a>
+          <a href="/industries/legal/">Legal</a>
+          <a href="/industries/construction/">Construction</a>
+          <a href="/industries/finance/">Finance</a>
+          <a href="/industries/travel/">Travel</a>
+          <a href="/industries/automotive/">Automotive</a>
+          <a href="/industries/fashion/">Fashion</a>
+          <a href="/industries/ngo/">NGO</a>
         </div>
       </div>
     </div>
@@ -1008,7 +1021,7 @@ textarea.form-input{resize:vertical;min-height:80px}
       <div class="footer-bottom-inner">
         <span>© <span id="currentYear"></span> DC technolabs. All rights reserved.</span>
         <span>Built with ❤️ in Ahmedabad, Gujarat</span>
-        <span><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a></span>
+        <span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></span>
       </div>
     </div>
   </div>
