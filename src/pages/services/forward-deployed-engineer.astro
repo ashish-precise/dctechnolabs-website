@@ -1,0 +1,523 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+
+const title = "FDE Services in Ahmedabad: Forward Deployed Engineers";
+const description = "Our engineer visits your office, learns how your team works, and builds the software or AI tool that fixes the problem. Serving Ahmedabad and all of India.";
+const canonical = "https://dctechnolabs.in/services/forward-deployed-engineer/";
+const whatsapp = "https://wa.me/919662608986?text=Hi%20DC%20technolabs%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services.";
+
+const problems = [
+  { icon: "💬", title: "WhatsApp orders typed in again and again", desc: "Orders arrive on WhatsApp. Someone types them into Excel, then again into Tally. Every retype is a chance for a wrong quantity or a missed order." },
+  { icon: "🧾", title: "Quotations that take a day", desc: "A quote needs prices from one sheet, stock from another and a nod from the owner. The customer waits a day for something that could take minutes." },
+  { icon: "📦", title: "Stock numbers that do not match", desc: "The godown count, the Tally figure and the sales sheet show three different numbers. Nobody trusts any of them, so people call the godown instead." },
+  { icon: "📊", title: "Weekly reports made by hand", desc: "Someone spends Friday afternoon copying figures into a report. By the time it reaches the owner, the numbers are already old." },
+  { icon: "🔁", title: "The same customer questions all day", desc: "Your team answers the same questions about price, delivery and order status many times a day, on calls and on WhatsApp." },
+  { icon: "🔌", title: "Tools that do not share data", desc: "Billing software, spreadsheets and the website each hold part of the picture. Staff move data between them by hand." },
+];
+
+const steps = [
+  { title: "Visit and observe", desc: "We spend time with the people who do the work. We watch, ask questions and note every step, including the workarounds nobody has written down." },
+  { title: "Agree on one problem and how to measure success", desc: "We pick one problem together. We write down how we will both know it is fixed, for example orders entered once instead of twice, or a quote sent the same day." },
+  { title: "Build a small version", desc: "We build the smallest tool that solves that one problem. Where we can, it works with the tools you already use." },
+  { title: "Test it with your staff", desc: "Your team uses it on real work. We see where it gets in the way and change it until it fits how they work." },
+  { title: "Train and hand over", desc: "We train the people who will use it, write the documentation and hand over access, so the tool does not depend on us." },
+];
+
+const deliverables = [
+  { icon: "🗺️", title: "A written workflow map", desc: "A plain description of how the work happens today, where the time goes and what we changed. Useful even beyond this project." },
+  { icon: "🛠️", title: "A working tool", desc: "Software, an automation or an AI tool that solves the agreed problem and runs on real data, not a demo." },
+  { icon: "👩‍🏫", title: "Training for your staff", desc: "Hands-on sessions with the people who will use it every day." },
+  { icon: "📘", title: "Documentation", desc: "How the tool works, how to use it, what it connects to and what to do when something goes wrong." },
+  { icon: "🔑", title: "Code and access", desc: "Code ownership and account access are handed over as agreed in the contract, written down before work starts." },
+];
+
+const locations = [
+  { href: "/locations/ahmedabad/", city: "Ahmedabad", note: "Office visits across the city, from Vatva and Maninagar to SG Highway." },
+  { href: "/locations/gandhinagar/", city: "Gandhinagar", note: "Office visits, including GIFT City, InfoCity and the sectors." },
+  { href: "/locations/surat/", city: "Surat", note: "Visits agreed per project. Day to day work over video calls." },
+  { href: "/locations/vadodara/", city: "Vadodara", note: "Visits agreed per project. Day to day work over video calls." },
+];
+
+const compareRows = [
+  { label: "How they learn your problem", fde: "By watching your team at work", agency: "From a written brief and meetings", inhouse: "Over months of working with you" },
+  { label: "Time spent with your team", fde: "High during the project", agency: "Low, mostly meetings", inhouse: "Full time" },
+  { label: "How you pay", fde: "Fixed quote for one problem", agency: "Fixed quote for one project", inhouse: "Monthly salary, plus hiring time" },
+  { label: "Best for", fde: "A messy process that is hard to describe", agency: "A clear project like a website or app", inhouse: "Steady work that never ends" },
+];
+
+const lockIn = [
+  { title: "Tools chosen to fit the problem", desc: "We pick the tools that suit your problem and your budget. Sometimes that is a simple sheet automation, sometimes custom software or an AI model." },
+  { title: "Monthly costs explained up front", desc: "If the tool needs paid software, hosting or an AI service every month, we tell you the expected cost before you agree to build it." },
+  { title: "Documentation and access handed over", desc: "You get the documentation, the logins and the code as agreed. Another developer can pick it up if you ever move on from us." },
+];
+
+const dataRules = [
+  { title: "Only the access the work needs", desc: "We ask for access to the systems involved in the agreed problem, nothing more." },
+  { title: "You stay in control", desc: "Access is given through your own accounts, and you can remove it at any time." },
+  { title: "NDA available", desc: "We are happy to sign a non-disclosure agreement before the first visit." },
+];
+
+const faqs = [
+  { q: "What is an FDE?", a: "FDE stands for forward deployed engineer. It is a software engineer who works closely with your team, often in your office, learns how the work is done and builds a tool that fixes the slowest part of it." },
+  { q: "Do you visit our office?", a: "Yes, for businesses in Ahmedabad and Gandhinagar. For Surat, Vadodara and the rest of India, visits are agreed per project and much of the work happens over video calls and screen sharing." },
+  { q: "Do we need to know about AI?", a: "No. You need to know your own business, which you already do. We explain any tool we suggest in plain language, and we only use AI where it is the right fit." },
+  { q: "Can you work with Tally, Excel and WhatsApp?", a: "Yes, these are often where the problem lives. We work with the tools your team already uses where we can, rather than asking everyone to switch to something new." },
+  { q: "How is this different from hiring a developer?", a: "A full time developer is a long commitment with a monthly salary. An FDE works on one agreed problem for a fixed quote. If you have steady work for years, hiring may suit you better." },
+  { q: "Do you work with US companies?", a: "Yes, remote first. We work over video calls and screen sharing. Travel is agreed per project. We do not have a US office." },
+  { q: "Who looks after the tool once it is live?", a: "That is written in the quote before we start: who looks after it, for how long and at what cost. You can have us maintain it, or your own team can take over using the documentation." },
+  { q: "Are we tied to one AI company?", a: "No. We are a service company, not an AI platform, and we have no partnership with any AI company. We choose tools to fit your problem and explain any monthly costs up front." },
+];
+
+const breadcrumbSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dctechnolabs.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://dctechnolabs.in/services/" },
+    { "@type": "ListItem", "position": 3, "name": "Forward Deployed Engineers", "item": canonical }
+  ]
+});
+
+const serviceSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": canonical + "#service",
+  "name": "Forward Deployed Engineer (FDE) Services",
+  "serviceType": "Forward deployed engineering",
+  "description": "An engineer visits your office, learns how your team works, and builds the software or AI tool that fixes one agreed problem, then trains your staff and hands it over.",
+  "url": canonical,
+  "provider": { "@id": "https://dctechnolabs.in" },
+  "areaServed": [
+    { "@type": "City", "name": "Ahmedabad" },
+    { "@type": "City", "name": "Gandhinagar" },
+    { "@type": "City", "name": "Surat" },
+    { "@type": "City", "name": "Vadodara" },
+    { "@type": "Country", "name": "India" },
+    { "@type": "Country", "name": "United States" }
+  ]
+});
+
+const faqSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(f => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a }
+  }))
+});
+---
+
+<PageLayout salesHubForms title={title} description={description} canonical={canonical}>
+<script type="application/ld+json" set:html={serviceSchema} />
+<script type="application/ld+json" set:html={breadcrumbSchema} />
+<script type="application/ld+json" set:html={faqSchema} />
+
+{/* SECTION 1: HERO */}
+<section class="fde-hero">
+  <div class="container">
+    <nav class="fde-crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <a href="/services/">Services</a> <span>/</span> <span>Forward Deployed Engineers</span>
+    </nav>
+    <div class="fde-hero-grid">
+      <div>
+        <span class="section-label">FDE Services, Ahmedabad and India</span>
+        <h1>Forward deployed engineers who work <span class="highlight">inside your business</span></h1>
+        <p class="fde-hero-desc">A forward deployed engineer (FDE) from DC technolabs comes to your office, watches how your team works and builds the software or AI tool that fixes the slow part. We start with one problem, so you can judge the result before you commit to more.</p>
+        <div class="fde-hero-actions">
+          <a href="#fdeHeroForm" class="btn btn-primary">Book a workflow visit →</a>
+          <a href={whatsapp} class="btn btn-secondary" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <div class="fde-hero-form">
+        <div class="hero-form-card">
+          <h2 class="hero-form-title">Book a workflow visit</h2>
+          <p class="hero-form-sub">Tell us which task takes your team the most time.</p>
+          <form id="fdeHeroForm" class="saleshub-form" data-saleshub-name="FDE service page enquiry">
+            <input type="hidden" name="access_key" value="0141be72-7ed9-4e67-bd38-e0154c164ba6">
+            <input type="hidden" name="subject" value="FDE Services Enquiry | DC technolabs">
+            <input type="hidden" name="service" value="Forward Deployed Engineer">
+            <div class="form-group">
+              <label for="fdeName">Your Name</label>
+              <input id="fdeName" type="text" name="name" class="form-input" placeholder="Raj Patel" required>
+            </div>
+            <div class="form-group">
+              <label for="fdePhone">Phone</label>
+              <input id="fdePhone" type="tel" name="phone" class="form-input" placeholder="+91 98765 43210" required>
+            </div>
+            <div class="form-group">
+              <label for="fdeEmail">Email</label>
+              <input id="fdeEmail" type="email" name="email" class="form-input" placeholder="raj@business.com" required>
+            </div>
+            <div class="form-group">
+              <label for="fdeLocation">Where is your business?</label>
+              <select id="fdeLocation" name="location" class="form-input" required>
+                <option value="">Select a location</option>
+                <option>Ahmedabad</option>
+                <option>Gandhinagar</option>
+                <option>Surat</option>
+                <option>Vadodara</option>
+                <option>Elsewhere in India</option>
+                <option>United States</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fdeMessage">What slows your team down?</label>
+              <textarea id="fdeMessage" name="message" class="form-input" rows="3" placeholder="For example: we type WhatsApp orders into Tally by hand" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit">Book a workflow visit →</button>
+          </form>
+          <div id="fdeFormSuccess" style="display:none;padding:1.5rem;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;text-align:center;margin-top:1rem">
+            <p style="color:#166534;font-weight:600;margin:0">Thank you! We will get back to you within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* SECTION 2: WHAT AN FDE DOES */}
+<section class="fde-section fde-dark">
+  <div class="container fde-narrow">
+    <span class="section-label">The Short Answer</span>
+    <h2 class="section-title">What does a forward deployed engineer do?</h2>
+    <p class="fde-answer">A forward deployed engineer is a software engineer who works with your team, often in your office, instead of building from a distance. The engineer watches how the work gets done, finds the step that wastes the most time, and builds a tool that fixes it. Then the engineer stays until your staff use it.</p>
+    <p>Most software agencies ask you to write down what you want. That is hard when the problem lives in daily habits: a sheet passed around on WhatsApp, a number typed twice, a report someone builds every Friday. An FDE skips the long brief. We learn the work by seeing it, and we build around the tools you already use.</p>
+    <p>The term comes from large software and AI companies that send engineers to sit with their customers. We use the same way of working for businesses in Gujarat and across India. We are a service company. We do not sell our own AI platform, and we have no partnership with any AI company.</p>
+    <p><a href="/blog/what-is-fde/" class="fde-link-light">Read the full guide: what is an FDE? →</a></p>
+  </div>
+</section>
+
+{/* SECTION 3: PROBLEMS */}
+<section class="fde-section">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="section-label">Problems We Can Work On</span>
+      <h2 class="section-title">Slow, manual work that costs your team hours</h2>
+      <p class="section-subtitle">These are common problems we can take on. Every business is different, so we confirm the real problem on the first visit.</p>
+    </div>
+    <div class="fde-grid-3">
+      {problems.map(p => (
+        <div class="fde-card">
+          <div class="fde-card-icon" aria-hidden="true">{p.icon}</div>
+          <h3>{p.title}</h3>
+          <p>{p.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+{/* SECTION 4: HOW IT WORKS */}
+<section class="fde-section fde-dark">
+  <div class="container fde-narrow">
+    <span class="section-label">How It Works</span>
+    <h2 class="section-title">Five steps, one problem at a time</h2>
+    <ol class="fde-steps">
+      {steps.map((s, i) => (
+        <li>
+          <span class="fde-step-num">{i + 1}</span>
+          <div>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+{/* SECTION 5: WHAT YOU RECEIVE */}
+<section class="fde-section">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="section-label">What You Receive</span>
+      <h2 class="section-title">What you get at the end of the work</h2>
+    </div>
+    <div class="fde-grid-3">
+      {deliverables.map(d => (
+        <div class="fde-card">
+          <div class="fde-card-icon" aria-hidden="true">{d.icon}</div>
+          <h3>{d.title}</h3>
+          <p>{d.desc}</p>
+        </div>
+      ))}
+      <a href="#fdeHeroForm" class="fde-card fde-card-cta">
+        <h3>Not sure where to start?</h3>
+        <p>Tell us which task your team complains about most. That is usually the right first problem.</p>
+        <span class="fde-card-link">Book a workflow visit →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{/* SECTION 6: ON SITE OR REMOTE */}
+<section class="fde-section fde-dark">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="section-label">On Site or Remote</span>
+      <h2 class="section-title">Where we can work with you</h2>
+      <p class="section-subtitle">We visit offices in Ahmedabad and Gandhinagar. For Surat, Vadodara and the rest of India, visits are agreed per project, and much of the work happens over video calls and screen sharing.</p>
+    </div>
+    <div class="fde-grid-4">
+      {locations.map(l => (
+        <a href={l.href} class="fde-loc">
+          <h3>{l.city}</h3>
+          <p>{l.note}</p>
+          <span class="fde-card-link">See our {l.city} page →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+{/* SECTION 7: US COMPANIES */}
+<section class="fde-section">
+  <div class="container fde-narrow">
+    <span class="section-label">For US Companies</span>
+    <h2 class="section-title">Working with companies in the United States</h2>
+    <p>We work with US companies remote first. We meet over video, watch your team work through screen sharing and agree on overlap hours that suit both time zones. If the work needs someone on site, travel is agreed per project and written into the quote.</p>
+    <p>We do not have a US office. Contract terms and payment are agreed in writing before any work starts.</p>
+  </div>
+</section>
+
+{/* SECTION 8: COMPARISON */}
+<section class="fde-section fde-dark">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="section-label">Honest Comparison</span>
+      <h2 class="section-title">FDE vs software agency vs in-house hire</h2>
+    </div>
+    <div class="fde-table-wrap">
+      <table class="fde-table">
+        <thead>
+          <tr><th scope="col"></th><th scope="col">FDE</th><th scope="col">Software agency</th><th scope="col">In-house hire</th></tr>
+        </thead>
+        <tbody>
+          {compareRows.map(r => (
+            <tr><th scope="row">{r.label}</th><td>{r.fde}</td><td>{r.agency}</td><td>{r.inhouse}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="fde-not-right">
+      <h3>When an FDE is not the right choice</h3>
+      <p>If you already know exactly what you need, a software agency working from a clear brief is usually cheaper. If ready-made software already solves your problem, buy it. If you need someone working on your systems every day for years, hire in-house.</p>
+      <p><a href="/blog/fde-vs-software-agency-vs-in-house/" class="fde-link-light">Read the full comparison →</a></p>
+    </div>
+  </div>
+</section>
+
+{/* SECTION 9: PRICING */}
+<section class="fde-section">
+  <div class="container fde-narrow">
+    <span class="section-label">Pricing</span>
+    <h2 class="section-title">How pricing works</h2>
+    <p>We do not publish a fixed price, because the cost depends on the problem. We start with a visit or a call. After that, we send a fixed written quote for one problem. It says what we will build, what it will cost and what is included.</p>
+    <p>You decide whether to go ahead once you have seen the quote. If you want to understand what changes the price of FDE work in general, read our guide.</p>
+    <p><a href="/blog/forward-deployed-engineer-cost-india/" class="fde-link">Forward deployed engineer cost in India →</a></p>
+  </div>
+</section>
+
+{/* SECTION 10: AFTER IT GOES LIVE */}
+<section class="fde-section fde-dark">
+  <div class="container fde-narrow">
+    <span class="section-label">After It Goes Live</span>
+    <h2 class="section-title">Done means your staff use it every day</h2>
+    <p>We do not treat the work as finished when the code is written. It is finished when your staff use the tool in their daily work without needing us in the room.</p>
+    <p>Who looks after the tool, for how long and at what cost is written in the quote before we start. You can ask us to maintain it, or your own team can take over using the documentation we hand over.</p>
+  </div>
+</section>
+
+{/* SECTION 11: NO LOCK-IN */}
+<section class="fde-section">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="section-label">No Lock-In</span>
+      <h2 class="section-title">You are not tied to us or to any one tool</h2>
+    </div>
+    <div class="fde-grid-3">
+      {lockIn.map(c => (
+        <div class="fde-card">
+          <h3>{c.title}</h3>
+          <p>{c.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+{/* SECTION 12: DATA AND ACCESS */}
+<section class="fde-section fde-dark">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="section-label">Data and Access</span>
+      <h2 class="section-title">Your data stays under your control</h2>
+    </div>
+    <div class="fde-grid-3">
+      {dataRules.map(c => (
+        <div class="fde-card fde-card-dark">
+          <h3>{c.title}</h3>
+          <p>{c.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+{/* SECTION 13: FAQ */}
+<section class="fde-section fde-faq">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="section-label">Questions</span>
+      <h2 class="section-title">Questions about FDE services</h2>
+    </div>
+    <div class="faq-list">
+      {faqs.map((faq, i) => (
+        <div class="faq-item" id={`fde-faq-${i}`}>
+          <button class="faq-question" type="button" onclick={`toggleFaq('fde-faq-${i}')`}>
+            {faq.q}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer"><p>{faq.a}</p></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+{/* SECTION 14: FINAL CTA */}
+<section class="fde-cta">
+  <div class="container">
+    <div class="fde-cta-inner">
+      <span class="section-label" style="color:var(--blue-300);display:block;margin-bottom:1rem">Start With One Problem</span>
+      <h2>Show us the task that slows your team down</h2>
+      <p>Book a workflow visit, call us or send a WhatsApp message. We will listen first and tell you honestly whether an FDE is the right fit.</p>
+      <div class="fde-cta-actions">
+        <a href="#fdeHeroForm" class="btn btn-accent">Book a workflow visit →</a>
+        <a href="tel:+919662608986" class="btn btn-outline-light">Call +91 9662608986</a>
+        <a href={whatsapp} class="btn btn-outline-light" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+      <p class="fde-cta-address">B-18, Sainik Society, Near Urmijeevan Society, Vinzol Road, Vatva, Ahmedabad 382445 · <a href="mailto:hello@dctechnolabs.com">hello@dctechnolabs.com</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.fde-hero { padding: 120px 0 clamp(3rem, 6vw, 5rem); background: linear-gradient(170deg, var(--white) 0%, var(--blue-50) 50%, var(--white) 100%); }
+.fde-crumbs { font-size: .85rem; color: var(--gray-500); margin-bottom: 1.5rem; }
+.fde-crumbs a { color: var(--blue-700); }
+.fde-crumbs span { margin: 0 .25rem; }
+.fde-hero-grid { display: grid; grid-template-columns: 1fr 420px; gap: 4rem; align-items: start; }
+.fde-hero h1 { font-size: clamp(2.1rem, 4.5vw, 3.25rem); letter-spacing: -.03em; line-height: 1.1; margin-bottom: 1.25rem; }
+.fde-hero h1 .highlight { background: linear-gradient(135deg, var(--blue-600), var(--blue-400)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.fde-hero-desc { font-size: 1.1rem; color: var(--gray-600); line-height: 1.75; margin-bottom: 2rem; }
+.fde-hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.fde-hero-form { position: sticky; top: 100px; }
+.hero-form-card { background: var(--white); border-radius: var(--radius-lg); padding: 2rem; box-shadow: 0 20px 60px rgba(0,0,0,.08); border: 1px solid var(--gray-100); }
+.hero-form-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; margin-bottom: .25rem; }
+.hero-form-sub { font-size: .9rem; color: var(--gray-500); margin-bottom: 1.5rem; }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-family: var(--font-display); font-size: .85rem; font-weight: 600; color: var(--gray-600); margin-bottom: 6px; }
+.form-input { width: 100%; padding: 12px 16px; border: 1.5px solid var(--gray-200); border-radius: var(--radius); font-family: var(--font-body); font-size: .95rem; color: var(--gray-800); background: var(--gray-50); }
+.form-input:focus { outline: none; border-color: var(--blue-500); background: var(--white); box-shadow: 0 0 0 3px rgba(59,130,246,.1); }
+.form-submit { width: 100%; padding: 14px; margin-top: .5rem; display: flex; align-items: center; justify-content: center; }
+
+.fde-section { padding: var(--section-pad) 0; background: var(--white); }
+.fde-narrow { max-width: 800px; }
+.fde-section p { color: var(--gray-600); font-size: 1.02rem; line-height: 1.8; margin-bottom: 1rem; }
+.fde-dark { background: var(--gray-900); }
+.fde-dark .section-title, .fde-dark h3 { color: var(--white); }
+.fde-dark .section-label { color: var(--blue-300); }
+.fde-dark p, .fde-dark .section-subtitle { color: var(--gray-300); }
+.fde-answer { font-size: 1.15rem !important; color: var(--white) !important; border-left: 3px solid var(--blue-400); padding-left: 1.25rem; }
+.fde-link { color: var(--blue-700); font-weight: 600; }
+.fde-link-light { color: var(--blue-300); font-weight: 600; }
+
+.fde-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.fde-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.fde-card { background: var(--gray-50); border: 1px solid var(--gray-100); border-radius: var(--radius-lg); padding: 1.75rem; }
+.fde-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--gray-900); margin-bottom: .6rem; }
+.fde-card p { font-size: .92rem; line-height: 1.7; margin: 0; }
+.fde-card-icon { font-size: 1.8rem; margin-bottom: .9rem; }
+.fde-card-dark { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); }
+.fde-card-cta { background: var(--gray-900); border-color: var(--gray-900); display: block; }
+.fde-card-cta h3 { color: var(--white); }
+.fde-card-cta p { color: var(--gray-300); margin-bottom: 1rem; }
+.fde-card-link { display: inline-block; margin-top: .9rem; font-family: var(--font-display); font-size: .88rem; font-weight: 600; color: #fb923c; }
+.fde-loc { display: block; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius-lg); padding: 1.5rem; transition: border-color .2s var(--ease); }
+.fde-loc:hover { border-color: #fb923c; }
+.fde-loc p { font-size: .9rem; margin: 0; }
+
+.fde-steps { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-direction: column; gap: 1.5rem; }
+.fde-steps li { display: flex; gap: 1.25rem; align-items: flex-start; }
+.fde-step-num { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--blue-600); color: var(--white); font-family: var(--font-display); font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.fde-steps h3 { font-size: 1.1rem; margin-bottom: .35rem; }
+.fde-steps p { margin: 0; }
+
+.fde-table-wrap { overflow-x: auto; }
+.fde-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.fde-table th, .fde-table td { padding: 1rem; text-align: left; border-bottom: 1px solid rgba(255,255,255,.12); font-size: .95rem; color: var(--gray-200); vertical-align: top; }
+.fde-table thead th { color: var(--white); font-family: var(--font-display); font-weight: 700; }
+.fde-table tbody th { color: var(--white); font-weight: 600; }
+.fde-not-right { max-width: 800px; margin: 2.5rem auto 0; }
+
+.fde-faq { background: var(--gray-50); }
+.faq-list { max-width: 800px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid var(--gray-200); }
+.faq-question { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.5rem 0; font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--gray-900); background: none; border: none; cursor: pointer; text-align: left; min-height: 48px; }
+.faq-question svg { flex-shrink: 0; transition: transform .3s var(--ease); color: var(--blue-600); }
+.faq-item.open .faq-question svg { transform: rotate(180deg); }
+.faq-answer { overflow: hidden; max-height: 0; transition: max-height .4s var(--ease); }
+.faq-item.open .faq-answer { max-height: 400px; }
+.faq-answer p { padding: 0 0 1.5rem; font-size: .95rem; color: var(--gray-600); line-height: 1.75; margin: 0; }
+
+.fde-cta { padding: var(--section-pad) 0; background: var(--gray-900); }
+.fde-cta-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+.fde-cta h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 800; color: var(--white); letter-spacing: -.02em; margin-bottom: 1rem; }
+.fde-cta p { color: var(--gray-300); font-size: 1.05rem; line-height: 1.75; margin-bottom: 2rem; }
+.fde-cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+.fde-cta-address { font-size: .9rem !important; margin: 0 !important; }
+.fde-cta-address a { color: var(--blue-300); }
+
+@media (max-width: 1024px) {
+  .fde-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .fde-hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .fde-hero-form { position: static; }
+  .fde-grid-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .fde-grid-4 { grid-template-columns: 1fr; }
+  .fde-hero { padding: 110px 0 var(--section-pad); }
+  .fde-hero-actions .btn, .fde-cta-actions .btn { width: 100%; justify-content: center; }
+  .fde-cta-actions { flex-direction: column; }
+}
+</style>
+
+<script>
+  function toggleFaq(id: string) {
+    const item = document.getElementById(id);
+    if (!item) return;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+  (window as any).toggleFaq = toggleFaq;
+
+  const form = document.getElementById('fdeHeroForm') as HTMLFormElement | null;
+  const successMsg = document.getElementById('fdeFormSuccess');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    fd.delete('saleshub_hp');
+    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
+    if (res.ok) {
+      form.style.display = 'none';
+      if (successMsg) successMsg.style.display = 'block';
+    }
+  });
+</script>
+</PageLayout>

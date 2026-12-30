@@ -439,6 +439,8 @@ Each section should have a clear purpose. No filler sections. Pattern:
    - **Blog index:** 33 cards paginated 9 / 9 / 9 / 6 across 4 pages (pagination is data-attribute driven, so new cards only need the right `data-page`; keep 9 per page).
    - **Open:** "945+ projects" and "100+ Clutch awards" claims unverified by Ashish; the SalesHub script still points at the staging host; Core Web Vitals not measured; recheck audit around 2027-01-21.
 
+41. ✅ Forward deployed engineer (FDE) service and 3 posts: DONE (December 2026). `/services/forward-deployed-engineer/` (PageLayout, custom 14 sections, Service + BreadcrumbList + FAQPage, no prices, stats, portfolio or testimonials) plus `/blog/what-is-fde/`, `/blog/forward-deployed-engineer-cost-india/`, `/blog/fde-vs-software-agency-vs-in-house/`. Standing rules for FDE content: never invent FDE clients, results, prices or experience; examples are labelled made-up; no reuse of Clutch or project counts; first use reads "forward deployed engineer (FDE)"; outside facts only from sources opened and checked. Linked from services hub (17 cards plus CTA tile), all footers, custom web development, Ahmedabad and Gandhinagar `localServices`, healthcare and manufacturing `relatedIndustry`. Blog index is 36 cards, 9 per page over 4 pages. Open: faq.astro and pricing.astro still say 8 services; ServicePageLayout forces 5 columns on mobile when a page has 5 process steps (overflows custom web development at 375px).
+
 ---
 
 ## Cookie Consent Architecture
